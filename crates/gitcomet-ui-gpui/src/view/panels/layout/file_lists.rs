@@ -358,9 +358,9 @@ impl DetailsPaneView {
         );
 
         let label = if self.commit_is_stash(&details.id) {
-            "Stashed files"
+            crate::tr!("core_tables.stashed_files")
         } else {
-            "Committed files"
+            crate::tr!("core_tables.committed_files")
         };
         let heading = div()
             .flex()

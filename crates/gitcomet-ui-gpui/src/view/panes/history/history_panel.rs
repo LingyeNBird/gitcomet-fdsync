@@ -1130,7 +1130,7 @@ impl HistoryView {
                 format!("Focused on {focused_on} · History mode: {history_mode_label}").into(),
             ),
             None => (
-                history_mode_label.into(),
+                history_mode_label.clone(),
                 format!("History mode: {history_mode_label}").into(),
             ),
         };

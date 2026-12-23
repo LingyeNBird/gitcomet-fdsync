@@ -6,6 +6,7 @@ rust_i18n::i18n!("locales", fallback = "en");
 pub mod i18n;
 
 mod app;
+pub(crate) mod avatars;
 mod browser_requests;
 pub use browser_requests::{
     BrowserRequestClosed, BrowserRequestReceiver, BrowserRequestSender, browser_request_channel,

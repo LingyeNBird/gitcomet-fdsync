@@ -16,7 +16,9 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
         .unwrap_or_default();
 
     let mut items = vec![
-        ContextMenuItem::Header(crate::menu_labels::OPEN_REMOTE_IN_BROWSER.into()),
+        ContextMenuItem::Header(
+            crate::menu_labels::tr_menu_label(crate::menu_labels::OPEN_REMOTE_IN_BROWSER).into(),
+        ),
         ContextMenuItem::Separator,
     ];
     // The remotes can change under an open picker.

@@ -67,7 +67,7 @@ pub(super) fn submenu(
             }),
         },
     ]);
-    ContextMenuItem::submenu("Export", "icons/arrow_down_to_line.svg", menu)
+    ContextMenuItem::submenu(crate::tr!("ctx.export"), "icons/arrow_down_to_line.svg", menu)
 }
 
 fn read_changes(

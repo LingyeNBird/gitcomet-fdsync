@@ -104,7 +104,9 @@ pub(crate) fn commit_from_decoded<'a>(
     next_commit_id_cache: &mut NextCommitIdCache,
     author_filter: Option<&AuthorFilter>,
 ) -> Result<Option<Commit>> {
-    let author_name = commit.author().map(|author| author.name).ok();
+    let author_sig = commit.author().ok();
+    let author_name = author_sig.map(|author| author.name);
+    let author_email = author_sig.map(|author| author.email);
     if let Some(filter) = author_filter
         && !author_name.is_some_and(|name| filter.matches(name.as_ref()))
     {
@@ -124,6 +126,11 @@ pub(crate) fn commit_from_decoded<'a>(
     let time = unix_seconds_to_system_time_or_epoch(seconds);
 
     let commit_id = next_commit_id_cache.reuse_or_new(id, || CommitId(oid_to_arc_str(id)));
+    if let Some(email) = author_email
+        && let Ok(email_str) = std::str::from_utf8(email.as_ref())
+    {
+        gitcomet_core::author_emails::record(commit_id.as_ref(), author.as_ref(), email_str);
+    }
 
     let mut ids = CommitParentIds::new();
     ids.reserve(parent_ids.len());

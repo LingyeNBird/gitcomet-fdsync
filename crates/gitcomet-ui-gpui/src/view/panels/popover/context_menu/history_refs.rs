@@ -32,7 +32,7 @@ pub(super) fn model(
     let commit = commit::model(this, repo_id, commit_id, refs);
     let sha = commit_id.as_ref();
     let mut model = ContextMenuModel::new(vec![ContextMenuItem::Header(
-        format!("Commit {}", sha.get(..8).unwrap_or(sha)).into(),
+        crate::tr!("ctx.commit_short", short = sha.get(..8).unwrap_or(sha)).into(),
     )]);
     if let Some(ContextMenuItem::Label(summary)) = commit.items.get(1) {
         model.items.push(ContextMenuItem::Label(summary.clone()));
@@ -71,20 +71,24 @@ pub(super) fn model(
         let expanded = this.expanded_history_ref.as_ref() == Some(&target);
         let label = match &target {
             HistoryMenuRef::Branch(BranchMenuTarget::Local { name }) => {
-                format!("Local branch {name}")
+                crate::tr!("ctx.local_branch_named", name = name.as_str())
             }
             HistoryMenuRef::Branch(BranchMenuTarget::Remote { remote, branch }) => {
-                format!("Remote branch {remote}/{branch}")
+                crate::tr!(
+                    "ctx.remote_branch_named",
+                    remote = remote.as_str(),
+                    branch = branch.as_str()
+                )
             }
-            HistoryMenuRef::Tag(name) => format!("Tag {name}"),
+            HistoryMenuRef::Tag(name) => crate::tr!("ctx.tag_named", name = name.as_str()),
         };
         let index = model.items.len();
         model
             .entry_debug_selectors
             .insert(index, format!("history_ref_group_{target:?}").into());
-        model.entry_tooltips.insert(index, label.clone().into());
+        model.entry_tooltips.insert(index, label.clone());
         model.items.push(ContextMenuItem::Entry {
-            label: label.into(),
+            label,
             icon: Some(
                 if expanded {
                     "icons/chevron_down.svg"
@@ -119,7 +123,7 @@ pub(super) fn model(
     if tags_wanted && !matches!(&repo.tags, Loadable::Ready(_)) {
         model.items.push(ContextMenuItem::Label(match &repo.tags {
             Loadable::Error(error) => format!("Tags unavailable: {error}").into(),
-            _ => "Loading tags…".into(),
+            _ => crate::tr!("ctx.loading_tags").into(),
         }));
         model.items.push(ContextMenuItem::Separator);
     }

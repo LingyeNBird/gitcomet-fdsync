@@ -23,7 +23,7 @@ pub(super) fn worktree_submenu(
 fn branch_entry(
     label: impl Into<SharedString>,
     icon: &'static str,
-    disabled_reason: Option<&'static str>,
+    disabled_reason: Option<impl Into<SharedString>>,
     action: ContextMenuAction,
 ) -> ContextMenuItem {
     ContextMenuItem::Entry {
@@ -53,14 +53,14 @@ fn build_menu(
     };
     let (header, checkout) = match target {
         BranchMenuTarget::Local { name } => (
-            "Local branch",
+            crate::tr!("ctx.local_branch"),
             ContextMenuAction::CheckoutBranch {
                 repo_id,
                 name: name.to_string(),
             },
         ),
         BranchMenuTarget::Remote { remote, branch } => (
-            "Remote branch",
+            crate::tr!("ctx.remote_branch"),
             ContextMenuAction::OpenPopover {
                 kind: PopoverKind::CheckoutRemoteBranchPrompt {
                     repo_id,
@@ -80,18 +80,18 @@ fn build_menu(
     };
     items.push(ContextMenuItem::Separator);
     items.push(branch_entry(
-        "Checkout",
+        crate::tr!("ctx.checkout"),
         "icons/git_branch.svg",
-        None,
+        None::<SharedString>,
         checkout,
     ));
     // A click can outlive a prune. Never resolve a missing remote by
     // display name, which may now identify an unrelated local branch.
     if let Some(reference) = reference.as_deref() {
         items.push(branch_entry(
-            "Create branch",
+            crate::tr!("ctx.create_branch"),
             "icons/plus.svg",
-            None,
+            None::<SharedString>,
             ContextMenuAction::OpenPopover {
                 kind: PopoverKind::CreateBranchFromRefPrompt {
                     repo_id,
@@ -112,9 +112,9 @@ fn build_menu(
     }
     if let BranchMenuTarget::Local { name } = target {
         items.push(branch_entry(
-            "Rename branch",
+            crate::tr!("ctx.rename_branch"),
             "icons/pencil.svg",
-            None,
+            None::<SharedString>,
             ContextMenuAction::OpenPopover {
                 kind: PopoverKind::RenameBranchPrompt {
                     repo_id,
@@ -148,10 +148,9 @@ fn build_menu(
         BranchMenuTarget::Local { name } => {
             items.extend(super::git_flow::branch_entries(repo_id, repo, name));
             items.push(branch_entry(
-                "Delete branch",
+                crate::tr!("ctx.delete_branch"),
                 "icons/trash.svg",
-                is_current
-                    .then_some("Switch to another branch before deleting the current branch."),
+                is_current.then(|| crate::tr!("ctx.delete_current_branch_disabled")),
                 ContextMenuAction::DeleteBranch {
                     repo_id,
                     name: name.to_string(),
@@ -195,17 +194,21 @@ fn push_view_entries(
     items.extend(super::ref_menu::entries(this, repo_id, extension_target));
     items.push(super::focus::entry(this, repo_id, target.history_focus()));
     items.push(branch_entry(
-        "Copy branch name",
+        crate::tr!("ctx.copy_branch_name"),
         "icons/copy.svg",
-        None,
+        None::<SharedString>,
         ContextMenuAction::copy_text("Branch name", name.to_owned()),
     ));
     let key = target.key();
     let pinned = this.is_sidebar_item_pinned(repo_id, &key);
     items.push(branch_entry(
-        if pinned { "Unpin branch" } else { "Pin branch" },
+        if pinned {
+            crate::tr!("ctx.unpin_branch")
+        } else {
+            crate::tr!("ctx.pin_branch")
+        },
         "icons/pin.svg",
-        None,
+        None::<SharedString>,
         ContextMenuAction::ToggleSidebarPin { repo_id, key },
     ));
 }
@@ -219,12 +222,12 @@ fn branch_update_menu(repo_id: RepoId, repo: &RepoState, name: &str) -> ContextM
         .and_then(|local| local.configured_upstream())
         .map(|upstream| format!("{}/{}", upstream.remote, upstream.branch));
     for (label, fetch) in [
-        ("Fast-forward to upstream", false),
-        ("Fetch and fast-forward", true),
+        (crate::tr!("ctx.fast_forward_upstream"), false),
+        (crate::tr!("ctx.fetch_and_fast_forward"), true),
     ] {
         let offer = branch_ops::fast_forward(repo, name, fetch);
         let mut detail = upstream.as_ref().map_or_else(
-            || format!("No upstream for {name}"),
+            || crate::tr_string!("ctx.no_upstream_for", name = name),
             |source| format!("{source} → {name}"),
         );
         if let Ok(request) = &offer
@@ -241,13 +244,13 @@ fn branch_update_menu(repo_id: RepoId, repo: &RepoState, name: &str) -> ContextM
         ));
     }
     let destination = upstream.map_or_else(
-        || format!("Choose a destination for {name}…"),
+        || crate::tr_string!("ctx.choose_destination_for", name = name),
         |remote| format!("{name} → {remote}"),
     );
     details.insert(items.len(), destination.into());
     items.push(branch_op_entry(
         repo_id,
-        "Push branch",
+        crate::tr!("ctx.push_branch"),
         "icons/arrow_up.svg",
         branch_ops::push_branch(repo, name).map(BranchOp::Push),
     ));
@@ -255,29 +258,29 @@ fn branch_update_menu(repo_id: RepoId, repo: &RepoState, name: &str) -> ContextM
         items.push(ContextMenuItem::Separator);
         let label = if let Some(upstream) = local.configured_upstream() {
             let status = if local.upstream.is_some() {
-                "Tracks"
+                crate::tr!("ctx.tracks")
             } else {
-                "Missing"
+                crate::tr!("ctx.missing")
             };
             details.insert(
                 items.len(),
                 format!("{status} {}/{}", upstream.remote, upstream.branch).into(),
             );
-            "Change upstream branch"
+            crate::tr!("ctx.change_upstream_branch")
         } else {
-            "Set upstream branch"
+            crate::tr!("ctx.set_upstream_branch")
         };
         items.push(branch_entry(
             label,
             "icons/link.svg",
-            None,
+            None::<SharedString>,
             ContextMenuAction::OpenPopover {
                 kind: PopoverKind::upstream_picker(repo_id, local.name.clone()),
             },
         ));
     }
     ContextMenuItem::submenu(
-        format!("Update or push “{name}”"),
+        crate::tr!("ctx.update_or_push", name = name),
         "icons/refresh.svg",
         ContextMenuModel::new(items)
             .with_entry_tooltips(details.clone())
@@ -301,7 +304,7 @@ fn push_integration_entries(
             .pull_branch_unavailable()
     });
     items.push(branch_entry(
-        "Pull into current",
+        crate::tr!("ctx.pull_into_current"),
         "icons/arrow_down.svg",
         pull_blocker,
         ContextMenuAction::PullBranch {
@@ -317,9 +320,9 @@ fn push_integration_entries(
     );
     let mut merge = Vec::new();
     for (label, fast_forward) in [
-        ("Merge into current", MergeFastForward::Allow),
+        (crate::tr!("ctx.merge_into_current"), MergeFastForward::Allow),
         (
-            "Merge into current (no fast-forward)",
+            crate::tr!("ctx.merge_into_current_no_ff"),
             MergeFastForward::Never,
         ),
     ] {
@@ -335,7 +338,7 @@ fn push_integration_entries(
         ));
     }
     merge.push(branch_entry(
-        "Squash into current",
+        crate::tr!("ctx.squash_into_current"),
         "icons/arrow_right.svg",
         merge_blocker,
         ContextMenuAction::SquashRef {
@@ -344,7 +347,7 @@ fn push_integration_entries(
         },
     ));
     items.push(ContextMenuItem::submenu(
-        "Merge",
+        crate::tr!("ctx.merge"),
         "icons/git_merge.svg",
         ContextMenuModel::new(merge),
     ));
@@ -352,7 +355,7 @@ fn push_integration_entries(
         .and_then(|r| r.head_branch.ready())
         .map_or("HEAD", String::as_str);
     items.push(branch_entry(
-        format!("Rebase {current} onto {name}"),
+        crate::tr!("ctx.rebase_onto", current = current, target = name),
         "icons/arrow_up.svg",
         repo.and_then(history_rewrite_disabled_reason),
         ContextMenuAction::OpenPopover {
@@ -374,9 +377,9 @@ fn push_remote_entries(
 ) {
     items.push(ContextMenuItem::Separator);
     items.push(branch_entry(
-        "Delete remote branch",
+        crate::tr!("ctx.delete_remote_branch"),
         "icons/trash.svg",
-        None,
+        None::<SharedString>,
         ContextMenuAction::OpenPopover {
             kind: PopoverKind::remote(
                 repo_id,
@@ -393,10 +396,10 @@ fn push_remote_entries(
     if let Some(current) = current {
         if let Some(upstream) = current.configured_upstream() {
             items.push(branch_entry(
-                "Unlink upstream branch",
+                crate::tr!("ctx.unlink_upstream_branch"),
                 "icons/unlink.svg",
                 (upstream.remote != remote || upstream.branch != branch)
-                    .then_some("This is not the upstream of the current branch."),
+                    .then(|| crate::tr!("ctx.not_upstream_of_current")),
                 ContextMenuAction::BranchOp {
                     repo_id,
                     op: Some(BranchOp::UnsetUpstream {
@@ -406,9 +409,9 @@ fn push_remote_entries(
             ));
         } else if tip_loaded {
             items.push(branch_entry(
-                "Set as tracking upstream",
+                crate::tr!("ctx.set_as_tracking_upstream"),
                 "icons/link.svg",
-                None,
+                None::<SharedString>,
                 ContextMenuAction::BranchOp {
                     repo_id,
                     op: Some(BranchOp::SetUpstream {
@@ -424,21 +427,21 @@ fn push_remote_entries(
     }
     items.push(ContextMenuItem::Separator);
     items.push(branch_entry(
-        "Fetch all",
+        crate::tr!("ctx.fetch_all"),
         "icons/arrow_down.svg",
-        None,
+        None::<SharedString>,
         ContextMenuAction::FetchAll { repo_id },
     ));
     items.push(branch_entry(
-        "Prune merged branches",
+        crate::tr!("ctx.prune_merged_branches"),
         "icons/broom.svg",
-        None,
+        None::<SharedString>,
         ContextMenuAction::PruneMergedBranches { repo_id },
     ));
     items.push(branch_entry(
-        "Prune local tags",
+        crate::tr!("ctx.prune_local_tags"),
         "icons/tag.svg",
-        None,
+        None::<SharedString>,
         ContextMenuAction::PruneLocalTags { repo_id },
     ));
 }

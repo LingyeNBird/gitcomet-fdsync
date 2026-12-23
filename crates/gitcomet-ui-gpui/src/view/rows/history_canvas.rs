@@ -565,11 +565,36 @@ fn history_chip_visual(
     }
 }
 
+#[cfg_attr(not(test), allow(dead_code))]
 pub(super) fn paint_history_author_node(
     theme: AppTheme,
     bounds: Bounds<Pixels>,
     row: HistoryRowVisual,
     author: &HistoryAuthorVm,
+    initials_reveal: f32,
+    // On no remote branch: its dot is a ring, where a pushed commit's is solid.
+    local_only: bool,
+    window: &mut Window,
+) {
+    paint_history_author_node_with_avatar(
+        theme,
+        bounds,
+        row,
+        author,
+        None,
+        initials_reveal,
+        local_only,
+        window,
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn paint_history_author_node_with_avatar(
+    theme: AppTheme,
+    bounds: Bounds<Pixels>,
+    row: HistoryRowVisual,
+    author: &HistoryAuthorVm,
+    author_avatar: Option<std::sync::Arc<gpui::RenderImage>>,
     initials_reveal: f32,
     // On no remote branch: its dot is a ring, where a pushed commit's is solid.
     local_only: bool,
@@ -582,16 +607,29 @@ pub(super) fn paint_history_author_node(
     let outline = if local_only { 1.0 } else { initials_reveal };
     let background = crate::theme::mix_colors(row.lane, disc, outline);
     let foreground = readable_chip_foreground(theme, background, theme.colors.foreground.primary);
+    let ring_w = super::history_node::ring_width(scale, window.scale_factor()) * outline;
     super::history_shapes::paint_rounded_rect(
         bounds,
         bounds.size.width * 0.5,
         background,
-        super::history_node::ring_width(scale, window.scale_factor()) * outline,
+        ring_w,
         row.lane,
         window,
     );
     let text_opacity = ((initials_reveal - 0.5) * 2.0).clamp(0.0, 1.0);
     if text_opacity == 0.0 {
+        return;
+    }
+    if let Some(avatar) = author_avatar {
+        let inset = ring_w.min(bounds.size.width * 0.25);
+        let inner = Bounds::new(
+            point(bounds.left() + inset, bounds.top() + inset),
+            size(
+                (bounds.size.width - inset * 2.0).max(px(1.0)),
+                (bounds.size.height - inset * 2.0).max(px(1.0)),
+            ),
+        );
+        crate::avatars::paint_circular_avatar(inner, avatar, window);
         return;
     }
     paint_author_initials(
@@ -1120,6 +1158,7 @@ fn paint_history_chip(
     line_height: Pixels,
     icons: &[HistoryBranchChipIcon],
     counts: &[gpui::ShapedLine],
+    remote_avatar: Option<&std::sync::Arc<gpui::RenderImage>>,
     icon_size: Pixels,
     combined_icon_size: Pixels,
     text_icon_gap: Pixels,
@@ -1161,6 +1200,18 @@ fn paint_history_chip(
             point(icon_x, chip_bounds.top()),
             size(painted_icon_size, chip_bounds.size.height),
         );
+        if matches!(icon, HistoryBranchChipIcon::Remote)
+            && let Some(avatar) = remote_avatar
+        {
+            let avatar_top = cell.top() + (cell.size.height - painted_icon_size).max(px(0.0)) * 0.5;
+            let avatar_bounds = Bounds::new(
+                point(icon_x, avatar_top),
+                size(painted_icon_size, painted_icon_size),
+            );
+            crate::avatars::paint_rounded_avatar(avatar_bounds, px(2.0), std::sync::Arc::clone(avatar), window);
+            icon_x += painted_icon_size;
+            continue;
+        }
         super::diff_canvas::paint_centered_svg_icon(
             icon.path(),
             cell,
@@ -1282,6 +1333,7 @@ struct HistoryRefChipPaint {
     icons: HistoryBranchChipIcons,
     /// One count per arrow in `icons`, in order.
     counts: SmallVec<[gpui::ShapedLine; 2]>,
+    remote_avatar: Option<std::sync::Arc<gpui::RenderImage>>,
 }
 
 #[derive(Default)]
@@ -1370,6 +1422,7 @@ fn history_message_after_inline_refs(
 }
 
 #[allow(clippy::too_many_arguments)]
+#[cfg_attr(not(test), allow(dead_code))]
 fn layout_history_ref_chips(
     theme: AppTheme,
     row_visual: HistoryRowVisual,
@@ -1381,6 +1434,43 @@ fn layout_history_ref_chips(
     branch_colors: &BranchLaneColors,
     selected_branch: Option<&SelectedHistoryBranch>,
     active_context_menu_invoker: Option<&SharedString>,
+    base_style: &gpui::TextStyle,
+    xxs_font: Pixels,
+    xxs_line_height: Pixels,
+    window: &mut Window,
+) -> HistoryRefsPaintLayout {
+    layout_history_ref_chips_with_avatars(
+        theme,
+        row_visual,
+        content_bounds,
+        repo_id,
+        commit_id,
+        tag_names,
+        branch_chips,
+        branch_colors,
+        selected_branch,
+        active_context_menu_invoker,
+        None,
+        base_style,
+        xxs_font,
+        xxs_line_height,
+        window,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn layout_history_ref_chips_with_avatars(
+    theme: AppTheme,
+    row_visual: HistoryRowVisual,
+    content_bounds: Bounds<Pixels>,
+    repo_id: RepoId,
+    commit_id: &CommitId,
+    tag_names: &[HistoryTextVm],
+    branch_chips: &[HistoryBranchChipVm],
+    branch_colors: &BranchLaneColors,
+    selected_branch: Option<&SelectedHistoryBranch>,
+    active_context_menu_invoker: Option<&SharedString>,
+    remote_avatars: Option<&rustc_hash::FxHashMap<String, std::sync::Arc<gpui::RenderImage>>>,
     base_style: &gpui::TextStyle,
     xxs_font: Pixels,
     xxs_line_height: Pixels,
@@ -1499,21 +1589,43 @@ fn layout_history_ref_chips(
         } else {
             px(0.0)
         };
-        let (name, icons, style_kind, target, chip_row) = match entry {
+        let (name, icons, style_kind, target, chip_row, remote_avatar) = match entry {
             ChipEntry::Tag(name) => (
                 name,
                 smallvec::smallvec![HistoryBranchChipIcon::Tag],
                 HistoryChipStyleKind::Tag,
                 HistoryMenuChip::Tag(name.shared().clone()),
                 row_visual,
+                None,
             ),
-            ChipEntry::Branch(chip) => (
-                &chip.text,
-                history_branch_chip_icons(chip),
-                history_branch_chip_style_kind(chip, selected_branch),
-                HistoryMenuChip::Branch(chip.text.shared().clone()),
-                row_visual.for_chip(theme, chip, commit_id, branch_colors),
-            ),
+            ChipEntry::Branch(chip) => {
+                let remote_avatar = remote_avatars.and_then(|map| {
+                    let HistoryBranchChipKind::Branch { targets, .. } = &chip.kind else {
+                        return None;
+                    };
+                    targets.iter().find_map(|target| match target {
+                        BranchMenuTarget::Remote { remote, .. } => map.get(remote.as_str()).cloned(),
+                        BranchMenuTarget::Local { .. } => None,
+                    })
+                });
+                let mut icons = history_branch_chip_icons(chip);
+                if remote_avatar.is_some()
+                    && let Some(pos) = icons
+                        .iter()
+                        .position(|icon| matches!(icon, HistoryBranchChipIcon::LocalRemote))
+                {
+                    icons[pos] = HistoryBranchChipIcon::Local;
+                    icons.insert(pos + 1, HistoryBranchChipIcon::Remote);
+                }
+                (
+                    &chip.text,
+                    icons,
+                    history_branch_chip_style_kind(chip, selected_branch),
+                    HistoryMenuChip::Branch(chip.text.shared().clone()),
+                    row_visual.for_chip(theme, chip, commit_id, branch_colors),
+                    remote_avatar,
+                )
+            }
         };
         let visual =
             history_chip_visual(theme, chip_row, style_kind, open_chip == Some(target.key()));
@@ -1581,6 +1693,7 @@ fn layout_history_ref_chips(
             shaped,
             icons,
             counts,
+            remote_avatar,
         });
         shown += 1;
         x += chip_w + chip_gap;
@@ -1621,6 +1734,7 @@ fn layout_history_ref_chips(
             shaped,
             icons: SmallVec::new(),
             counts: SmallVec::new(),
+            remote_avatar: None,
         });
     }
     HistoryRefsPaintLayout {
@@ -1677,6 +1791,7 @@ fn paint_history_ref_chips(layout: &HistoryRefsPaintLayout, window: &mut Window,
                     m.line_height,
                     &chip.icons,
                     &chip.counts,
+                    chip.remote_avatar.as_ref(),
                     m.icon_size,
                     m.combined_icon_size,
                     m.text_icon_gap,
@@ -2313,7 +2428,30 @@ pub(super) fn history_commit_row_canvas(
                 );
             }
 
-            let refs = layout_history_ref_chips(
+            let remote_avatars = if !branch_chips.is_empty() {
+                let remote_urls: Vec<(String, String)> = view
+                    .read(cx)
+                    .active_repo()
+                    .and_then(|repo| repo.remotes.ready())
+                    .map(|remotes| {
+                        remotes
+                            .iter()
+                            .filter_map(|remote| Some((remote.name.clone(), remote.url.clone()?)))
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                let mut map = rustc_hash::FxHashMap::default();
+                for (name, url) in remote_urls {
+                    if let Some(avatar) = crate::avatars::avatar_for_remote_url(&url, cx) {
+                        map.insert(name, avatar);
+                    }
+                }
+                (!map.is_empty()).then_some(map)
+            } else {
+                None
+            };
+
+            let refs = layout_history_ref_chips_with_avatars(
                 theme,
                 row_visual,
                 branch_content_bounds,
@@ -2324,6 +2462,7 @@ pub(super) fn history_commit_row_canvas(
                 &branch_colors,
                 selected_branch.as_ref(),
                 active_context_menu_invoker.as_ref(),
+                remote_avatars.as_ref(),
                 &base_style,
                 xxs_font,
                 xxs_line_height,
@@ -2356,7 +2495,19 @@ pub(super) fn history_commit_row_canvas(
                 }
             }
 
+            let author_avatar = if !author.is_empty() {
+                crate::avatars::avatar_for_commit_author(
+                    Some(commit_id.as_ref()),
+                    author.as_ref(),
+                    None,
+                    cx,
+                )
+            } else {
+                None
+            };
+
             if let (Some(grid), Some(node_bounds)) = (graph_grid, graph_node) {
+                let node_avatar = author_avatar.clone();
                 window.with_content_mask(
                     Some(ContentMask {
                         bounds: graph_bounds,
@@ -2364,7 +2515,7 @@ pub(super) fn history_commit_row_canvas(
                     }),
                     |window| {
                         window.paint_layer(graph_bounds, |window| {
-                            super::history_graph_paint::paint_history_graph(
+                            super::history_graph_paint::paint_history_graph_with_avatar(
                                 theme,
                                 graph_row,
                                 &graph_layout,
@@ -2374,6 +2525,7 @@ pub(super) fn history_commit_row_canvas(
                                 selected_lane.as_ref(),
                                 row_visual,
                                 &author,
+                                node_avatar,
                                 initials_reveal,
                                 selection,
                                 graph_bounds,
@@ -2465,21 +2617,27 @@ pub(super) fn history_commit_row_canvas(
                 if !visible.graph && author_bounds.size.width >= avatar_d + cell_pad_x * 2.0 {
                     let avatar_top = author_bounds.top()
                         + (author_bounds.size.height - avatar_d).max(px(0.0)) * 0.5;
-                    let avatar = super::history_shapes::paint_disc(
-                        Bounds::new(point(avatar_left, avatar_top), size(avatar_d, avatar_d)),
-                        with_alpha(identity_color, 0.22),
-                        window,
-                    );
+                    let avatar_bounds =
+                        Bounds::new(point(avatar_left, avatar_top), size(avatar_d, avatar_d));
+                    if let Some(avatar_img) = author_avatar {
+                        crate::avatars::paint_circular_avatar(avatar_bounds, avatar_img, window);
+                    } else {
+                        let avatar = super::history_shapes::paint_disc(
+                            avatar_bounds,
+                            with_alpha(identity_color, 0.22),
+                            window,
+                        );
 
-                    paint_author_initials(
-                        avatar,
-                        &author,
-                        scale.ui_text(components::AVATAR_FONT_PX),
-                        avatar_d,
-                        identity_color,
-                        1.0,
-                        window,
-                    );
+                        paint_author_initials(
+                            avatar,
+                            &author,
+                            scale.ui_text(components::AVATAR_FONT_PX),
+                            avatar_d,
+                            identity_color,
+                            1.0,
+                            window,
+                        );
+                    }
                 }
 
                 // Signature badge, parked at the trailing edge of the author
@@ -2738,19 +2896,35 @@ pub(super) fn history_commit_row_canvas(
                                     Some(this.full_commit_time_text(commit_time))
                                 }
                                 Some(HistoryRowHoverArea::Author) => {
+                                    let email = gitcomet_core::author_emails::lookup(
+                                        Some(commit_id.as_ref()),
+                                        hover_author.as_ref(),
+                                    );
                                     Some(if hover_author.trim().is_empty() {
-                                        "Unknown author".into()
+                                        email.map_or_else(
+                                            || crate::tr!("core_tables.unknown_author"),
+                                            |email| SharedString::from(email),
+                                        )
+                                    } else if let Some(email) = email {
+                                        format!("{hover_author}\n{email}").into()
                                     } else {
                                         hover_author.clone()
                                     })
                                 }
                                 Some(HistoryRowHoverArea::Worktree) => {
                                     use std::fmt::Write as _;
+                                    let email = gitcomet_core::author_emails::lookup(
+                                        Some(commit_id.as_ref()),
+                                        hover_author.as_ref(),
+                                    );
                                     let mut tooltip = if hover_author.trim().is_empty() {
-                                        "Unknown author".to_owned()
+                                        crate::tr_string!("core_tables.unknown_author")
                                     } else {
                                         hover_author.to_string()
                                     };
+                                    if let Some(email) = email {
+                                        let _ = write!(tooltip, "\n{email}");
+                                    }
                                     for worktree in &node_worktrees {
                                         let _ = write!(tooltip, "\n{worktree}");
                                     }

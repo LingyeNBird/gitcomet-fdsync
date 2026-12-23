@@ -398,6 +398,17 @@ impl DetailsPaneView {
         let secondary = theme.colors.foreground.secondary;
         // Local branches, remote branches and tags may share a display
         // name. Keep their menus and truncated-label state independent.
+        let remote_avatar = match &item {
+            CardRef::Branch(BranchMenuTarget::Remote { remote, .. }) => {
+                let remote_url = self
+                    .active_repo()
+                    .and_then(|repo| repo.remotes.ready())
+                    .and_then(|remotes| remotes.iter().find(|r| r.name == *remote))
+                    .and_then(|r| r.url.clone());
+                remote_url.and_then(|url| crate::avatars::avatar_for_remote_url(&url, cx))
+            }
+            _ => None,
+        };
         let (name, key, icon, label_color, menu) = match item {
             CardRef::Branch(target) => {
                 let name = target.label();
@@ -465,7 +476,28 @@ impl DetailsPaneView {
             .text_size(text_size)
             .text_color(label_color)
             .whitespace_nowrap()
-            .child(svg_icon(icon, secondary, ui_scale.px(REF_ICON_PX)))
+            .child(if let Some(avatar) = remote_avatar {
+                let icon_px = ui_scale.px(REF_ICON_PX);
+                div()
+                    .flex_none()
+                    .w(icon_px)
+                    .h(icon_px)
+                    .child(gpui::canvas(
+                        |_bounds, _window, _cx| {},
+                        move |bounds, (), window, _cx| {
+                            crate::avatars::paint_rounded_avatar(
+                                bounds,
+                                px(2.0),
+                                std::sync::Arc::clone(&avatar),
+                                window,
+                            );
+                        },
+                    )
+                    .size_full())
+                    .into_any_element()
+            } else {
+                svg_icon(icon, secondary, ui_scale.px(REF_ICON_PX)).into_any_element()
+            })
             .child(
                 components::TruncatedText::new(name, text_size)
                     .profile(components::TextTruncationProfile::RefLeaf)
@@ -759,6 +791,49 @@ impl DetailsPaneView {
             cx,
         );
 
+        let commit_author_avatar = crate::avatars::avatar_for_commit_author(
+            Some(details.id.as_ref()),
+            &details.author_name,
+            Some(details.author_email.as_str()),
+            cx,
+        );
+        let author_avatar_el = if let Some(avatar) = commit_author_avatar {
+            let diameter = ui_scale.px(components::AVATAR_DIAMETER_PX);
+            div()
+                .flex_none()
+                .w(diameter)
+                .h(diameter)
+                .rounded(diameter * 0.5)
+                .child(gpui::canvas(
+                    |_bounds, _window, _cx| {},
+                    move |bounds, (), window, _cx| {
+                        crate::avatars::paint_circular_avatar(
+                            bounds,
+                            std::sync::Arc::clone(&avatar),
+                            window,
+                        );
+                    },
+                )
+                .size_full())
+        } else {
+            components::author_avatar(theme, ui_scale, &display_name)
+        };
+        let author_email_el =
+            (!details.author_name.is_empty() && !details.author_email.is_empty()).then(|| {
+                let email: SharedString = details.author_email.clone().into();
+                div()
+                    .id("commit_card_author_email")
+                    .debug_selector(|| "commit_card_author_email".to_string())
+                    .flex_1()
+                    .min_w(px(0.0))
+                    .text_size(theme.ui_text(12.0))
+                    .text_color(theme.colors.foreground.secondary)
+                    .line_clamp(1)
+                    .truncate()
+                    .unicode_bidi(gpui::UnicodeBidi::Plaintext)
+                    .child(email.clone())
+                    .gitcomet_tooltip(theme, email)
+            });
         let author = div()
             .debug_selector(|| "commit_card_author".to_string())
             .flex()
@@ -766,7 +841,7 @@ impl DetailsPaneView {
             .items_center()
             .gap_2()
             .min_w(px(0.0))
-            .child(components::author_avatar(theme, ui_scale, &display_name))
+            .child(author_avatar_el)
             .child(
                 div()
                     .flex()
@@ -775,15 +850,25 @@ impl DetailsPaneView {
                     .min_w(px(0.0))
                     .child(
                         div()
-                            .text_size(theme.ui_text(14.0))
-                            .font_weight(FontWeight::MEDIUM)
-                            .line_clamp(1)
-                            .truncate()
-                            .unicode_bidi(gpui::UnicodeBidi::Plaintext)
+                            .flex()
+                            .items_baseline()
+                            .gap_1p5()
+                            .min_w(px(0.0))
                             .child(
-                                gpui::StyledText::new(display_name)
-                                    .with_highlights(name_highlights),
-                            ),
+                                div()
+                                    .flex_none()
+                                    .max_w_full()
+                                    .text_size(theme.ui_text(14.0))
+                                    .font_weight(FontWeight::MEDIUM)
+                                    .line_clamp(1)
+                                    .truncate()
+                                    .unicode_bidi(gpui::UnicodeBidi::Plaintext)
+                                    .child(
+                                        gpui::StyledText::new(display_name)
+                                            .with_highlights(name_highlights),
+                                    ),
+                            )
+                            .children(author_email_el),
                     )
                     .child(
                         div()
@@ -828,9 +913,9 @@ impl DetailsPaneView {
                     .text_size(theme.ui_text(12.0))
                     .text_color(theme.colors.foreground.secondary)
                     .child(if details.parent_ids.len() > 1 {
-                        "Parents"
+                        crate::tr!("core_tables.commit_parents")
                     } else {
-                        "Parent"
+                        crate::tr!("core_tables.commit_parent")
                     }),
             );
         if details.parent_ids.is_empty() {

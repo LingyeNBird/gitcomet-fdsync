@@ -11,8 +11,8 @@ pub(super) fn model(
         .filter(|_| section == BranchSection::Local)
         .map(super::git_flow::section_entry);
     let header: SharedString = match section {
-        BranchSection::Local => "Local".into(),
-        BranchSection::Remote => "Remote".into(),
+        BranchSection::Local => crate::tr!("ctx.local_section"),
+        BranchSection::Remote => crate::tr!("ctx.remote_section"),
     };
     let mut items = vec![ContextMenuItem::Header(header.into())];
     items.push(ContextMenuItem::Separator);
@@ -32,7 +32,7 @@ pub(super) fn model(
     // checked-out one, or a remote.
     let (add_label, add_prompt) = match section {
         BranchSection::Local => (
-            "Add branch",
+            crate::tr!("ctx.add_branch"),
             PopoverKind::CreateBranchFromRefPrompt {
                 repo_id,
                 target: super::branch_group::current_branch_target(this, repo_id),
@@ -41,12 +41,12 @@ pub(super) fn model(
             },
         ),
         BranchSection::Remote => (
-            "Add remote",
+            crate::tr!("ctx.add_remote"),
             PopoverKind::remote(repo_id, RemotePopoverKind::AddPrompt),
         ),
     };
     items.push(ContextMenuItem::Entry {
-        label: add_label.into(),
+        label: add_label,
         icon: Some("icons/plus.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -83,12 +83,11 @@ pub(super) fn model(
     }
 
     items.push(ContextMenuItem::Separator);
-    let section_name = match section {
-        BranchSection::Local => "local",
-        BranchSection::Remote => "remote",
-    };
     items.push(ContextMenuItem::Entry {
-        label: format!("Unpin all {section_name} ({pins})").into(),
+        label: match section {
+            BranchSection::Local => crate::tr!("ctx.unpin_all_local", count = pins),
+            BranchSection::Remote => crate::tr!("ctx.unpin_all_remote", count = pins),
+        },
         icon: Some("icons/pin.svg".into()),
         shortcut: None,
         disabled_reason: (pins == 0)

@@ -122,7 +122,7 @@ fn push_up_to_entry(
 ) -> ContextMenuItem {
     branch_op_entry(
         repo_id,
-        "Push up to here",
+        crate::tr!("ctx.push_up_to_here"),
         "icons/arrow_up.svg",
         offer.map(gitcomet_state::msg::BranchOp::Push),
     )
@@ -217,7 +217,7 @@ fn model_with_header(
     let mut items = Vec::new();
     if include_header {
         let header_text: SharedString = match branch_names.as_slice() {
-            [] => format!("Commit {short}").into(),
+            [] => crate::tr!("ctx.commit_short", short = short.as_ref()),
             [name] => name.clone().into(),
             names => names.join(", ").into(),
         };
@@ -253,7 +253,7 @@ fn model_with_header(
         repo.history_squash_plan()
     });
     if let Some(plan) = squash_plan {
-        let label = format!("Squash {} commits", plan.commit_count).into();
+        let label = crate::tr!("ctx.squash_commits", count = plan.commit_count);
         items.push(ContextMenuItem::Entry {
             label,
             // The branch menu's "Squash into current" icon.
@@ -265,7 +265,7 @@ fn model_with_header(
         items.push(ContextMenuItem::Separator);
     }
     if !is_head_commit && let Some((entries, source_colors)) = multi_cherry_pick_plan {
-        let label = format!("Cherry-pick {} commits", entries.len()).into();
+        let label = crate::tr!("ctx.cherry_pick_commits", count = entries.len());
         items.push(ContextMenuItem::Entry {
             label,
             icon: Some("icons/arrow_up.svg".into()),
@@ -310,9 +310,9 @@ fn model_with_header(
         for name in names {
             items.push(ContextMenuItem::Entry {
                 label: if single {
-                    "Copy branch name".into()
+                    crate::tr!("ctx.copy_branch_name")
                 } else {
-                    format!("Copy branch name {name}").into()
+                    crate::tr!("ctx.copy_branch_name_named", name = name.as_str())
                 },
                 icon: Some("icons/copy.svg".into()),
                 shortcut: None,
@@ -353,9 +353,7 @@ fn model_with_header(
         label: crate::tr!("ui.add_tag_e0db29"),
         icon: Some("icons/tag.svg".into()),
         shortcut: Some("T".into()),
-        disabled_reason: add_tag_disabled.then_some(
-            "Enable “Show tags in history view” in Global Settings > Git log to add tags.".into(),
-        ),
+        disabled_reason: add_tag_disabled.then(|| crate::tr!("ctx.enable_tags_to_add")),
         action: Box::new(ContextMenuAction::OpenPopover {
             kind: PopoverKind::CreateTagPrompt {
                 repo_id,
@@ -400,7 +398,7 @@ fn model_with_header(
         });
     }
     items.push(ContextMenuItem::Entry {
-        label: format!("Revert {short}").into(),
+        label: crate::tr!("ctx.revert_short", short = short.as_ref()),
         icon: Some("icons/undo.svg".into()),
         shortcut: Some("R".into()),
         disabled_reason: history_blocker.map(Into::into),
@@ -418,7 +416,11 @@ fn model_with_header(
         let target_label: SharedString = first_branch.as_deref().unwrap_or(&short).into();
         let onto_ref = first_branch.unwrap_or_else(|| sha.clone());
         let rebase = ContextMenuItem::Entry {
-            label: format!("Rebase {current_branch} onto {target_label}").into(),
+            label: crate::tr!(
+                "ctx.rebase_onto",
+                current = current_branch.as_ref(),
+                target = target_label.as_ref()
+            ),
             icon: Some("icons/arrow_up.svg".into()),
             shortcut: Some("B".into()),
             disabled_reason: history_blocker.map(Into::into),
@@ -430,11 +432,16 @@ fn model_with_header(
             }),
         };
         let irebase_label: SharedString = match actions.linear_distance {
-            Some(count) => {
-                let noun = if count == 1 { "child" } else { "children" };
-                format!("Interactive rebase {count} {noun} of {short}").into()
-            }
-            None => format!("Interactive rebase {current_branch} onto {target_label}").into(),
+            Some(count) => crate::tr!(
+                "ctx.irebase_children",
+                count = count,
+                short = short.as_ref()
+            ),
+            None => crate::tr!(
+                "ctx.irebase_onto",
+                current = current_branch.as_ref(),
+                target = target_label.as_ref()
+            ),
         };
         let interactive = ContextMenuItem::Entry {
             label: irebase_label,
@@ -447,37 +454,45 @@ fn model_with_header(
             }),
         };
         items.push(ContextMenuItem::submenu(
-            "Rebase",
+            crate::tr!("ctx.rebase"),
             "icons/arrow_up.svg",
             ContextMenuModel::new(vec![rebase, interactive]),
         ));
     }
 
-    let merge_blocker = super::super::merge_commit_confirm::merge_commit_disabled_reason(
-        repo,
-        &this.state.large_file_settings,
-    )
-    .or(actions
-        .in_head
-        .then_some("This commit is already part of the current history."));
+    let merge_blocker: Option<SharedString> =
+        super::super::merge_commit_confirm::merge_commit_disabled_reason(
+            repo,
+            &this.state.large_file_settings,
+        )
+        .map(Into::into)
+        .or_else(|| actions.in_head.then(|| crate::tr!("ctx.commit_already_in_head")));
     let mut merge = Vec::new();
     for (label, shortcut, fast_forward) in [
         (
-            format!("Merge {short} into {current_branch}"),
+            crate::tr!(
+                "ctx.merge_short_into",
+                short = short.as_ref(),
+                current = current_branch.as_ref()
+            ),
             "M",
             MergeFastForward::Allow,
         ),
         (
-            format!("Merge {short} (no fast-forward) into {current_branch}"),
+            crate::tr!(
+                "ctx.merge_short_no_ff_into",
+                short = short.as_ref(),
+                current = current_branch.as_ref()
+            ),
             "N",
             MergeFastForward::Never,
         ),
     ] {
         merge.push(ContextMenuItem::Entry {
-            label: label.into(),
+            label,
             icon: Some("icons/swap.svg".into()),
             shortcut: Some(shortcut.into()),
-            disabled_reason: merge_blocker.map(Into::into),
+            disabled_reason: merge_blocker.clone(),
             action: Box::new(ContextMenuAction::OpenPopover {
                 kind: PopoverKind::MergeCommitConfirm {
                     repo_id,
@@ -489,7 +504,7 @@ fn model_with_header(
     }
 
     items.push(ContextMenuItem::submenu(
-        "Merge",
+        crate::tr!("ctx.merge"),
         "icons/git_merge.svg",
         ContextMenuModel::new(merge),
     ));

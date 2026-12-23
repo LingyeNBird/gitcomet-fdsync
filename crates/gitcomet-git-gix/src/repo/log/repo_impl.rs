@@ -611,7 +611,7 @@ impl GixRepo {
             // of each record, inside its hash field.
             .arg("--no-show-signature")
             .arg("--date=unix")
-            .arg("--pretty=format:%H%x1f%P%x1f%an%x1f%ct%x1f%s%x1e");
+            .arg("--pretty=format:%H%x1f%P%x1f%an%x1f%ct%x1f%s%x1f%ae%x1e");
         if let Some(max_count) = max_count {
             cmd.arg(format!("-n{max_count}"));
         }

@@ -22,8 +22,8 @@ pub(super) fn entry(host: &PopoverHost, repo_id: RepoId, target: HistoryFocus) -
         &active_focus(host, repo_id),
         repo_id,
         target,
-        "Focus".into(),
-        "Stop focus".into(),
+        crate::tr!("ctx.focus"),
+        crate::tr!("ctx.stop_focus"),
     )
 }
 

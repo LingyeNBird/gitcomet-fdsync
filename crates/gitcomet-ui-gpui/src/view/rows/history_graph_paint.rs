@@ -123,7 +123,48 @@ pub(super) fn graph_node_bounds(
 }
 
 #[allow(clippy::too_many_arguments)]
+#[cfg_attr(not(test), allow(dead_code))]
 pub(super) fn paint_history_graph(
+    theme: AppTheme,
+    row: &history_graph::GraphRow,
+    layout: &history_graph::RowLayout,
+    connector: Option<WorktreeConnector>,
+    draw_reserved: bool,
+    is_stash_node: bool,
+    selected_lane: Option<&SelectedLane>,
+    row_visual: history_canvas::HistoryRowVisual,
+    author: &HistoryAuthorVm,
+    initials_reveal: f32,
+    selection: f32,
+    bounds: Bounds<Pixels>,
+    grid: GraphGrid,
+    node_bounds: Bounds<Pixels>,
+    window: &mut Window,
+    cx: &mut App,
+) {
+    paint_history_graph_with_avatar(
+        theme,
+        row,
+        layout,
+        connector,
+        draw_reserved,
+        is_stash_node,
+        selected_lane,
+        row_visual,
+        author,
+        None,
+        initials_reveal,
+        selection,
+        bounds,
+        grid,
+        node_bounds,
+        window,
+        cx,
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn paint_history_graph_with_avatar(
     theme: AppTheme,
     row: &history_graph::GraphRow,
     layout: &history_graph::RowLayout,
@@ -137,6 +178,7 @@ pub(super) fn paint_history_graph(
     // their lane tint over it so they match hovered, selected and browsed rows.
     row_visual: history_canvas::HistoryRowVisual,
     author: &HistoryAuthorVm,
+    author_avatar: Option<std::sync::Arc<gpui::RenderImage>>,
     initials_reveal: f32,
     selection: f32,
     bounds: Bounds<Pixels>,
@@ -371,11 +413,12 @@ pub(super) fn paint_history_graph(
                 cx,
             );
         } else {
-            history_canvas::paint_history_author_node(
+            history_canvas::paint_history_author_node_with_avatar(
                 theme,
                 node_bounds,
                 row_visual,
                 author,
+                author_avatar,
                 initials_reveal,
                 row.node_dotted,
                 window,

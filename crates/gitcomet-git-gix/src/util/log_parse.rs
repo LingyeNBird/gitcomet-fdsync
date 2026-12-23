@@ -25,6 +25,7 @@ impl GitLogPrettyParseState {
             .and_then(|s| s.trim().parse::<i64>().ok())
             .unwrap_or(0);
         let summary = parts.next().unwrap_or_default();
+        let author_email = parts.next();
 
         let time = unix_seconds_to_system_time_or_epoch(time_secs);
 
@@ -52,6 +53,10 @@ impl GitLogPrettyParseState {
             self.repeated_author = Some(Arc::clone(&author));
             author
         };
+
+        if let Some(email) = author_email {
+            gitcomet_core::author_emails::record(id.as_ref(), author.as_ref(), email);
+        }
 
         commits.push(Commit {
             id,

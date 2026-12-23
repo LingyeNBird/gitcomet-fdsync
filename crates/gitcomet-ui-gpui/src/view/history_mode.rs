@@ -51,10 +51,12 @@ pub(crate) fn history_mode_ui_specs() -> &'static [HistoryModeUiSpec] {
     &HISTORY_MODE_UI_SPECS
 }
 
-pub(crate) fn history_mode_label(mode: HistoryMode) -> &'static str {
-    history_mode_ui_specs()
-        .iter()
-        .find(|spec| spec.mode == mode)
-        .map(|spec| spec.label)
-        .unwrap_or("Unknown")
+pub(crate) fn history_mode_label(mode: HistoryMode) -> gpui::SharedString {
+    match mode {
+        HistoryMode::FullReachable => crate::tr!("core_tables.history_mode_full_reachable"),
+        HistoryMode::FirstParent => crate::tr!("core_tables.history_mode_first_parent"),
+        HistoryMode::NoMerges => crate::tr!("core_tables.history_mode_no_merges"),
+        HistoryMode::MergesOnly => crate::tr!("core_tables.history_mode_merges_only"),
+        HistoryMode::AllBranches => crate::tr!("core_tables.history_mode_all_branches"),
+    }
 }

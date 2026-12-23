@@ -67,7 +67,7 @@ mod worktree_section;
 
 fn branch_op_entry(
     repo_id: RepoId,
-    label: &'static str,
+    label: impl Into<SharedString>,
     icon: &'static str,
     offer: crate::view::branch_ops::Offer<gitcomet_state::msg::BranchOp>,
 ) -> ContextMenuItem {
@@ -117,7 +117,7 @@ fn file_history_entry(repo_id: RepoId, path: &std::path::Path) -> ContextMenuIte
 
 /// The menu entry that compares a commit against the mark named `label`.
 pub(in crate::view) fn compare_with_mark_label(label: &str) -> SharedString {
-    format!("Compare with {label}").into()
+    crate::tr!("ctx.compare_with", label = label)
 }
 
 fn comparison_submenu(
@@ -129,7 +129,7 @@ fn comparison_submenu(
 ) -> ContextMenuItem {
     let mut items = vec![
         ContextMenuItem::Entry {
-            label: format!("Mark {label} for comparison").into(),
+            label: crate::tr!("ctx.mark_for_comparison", label = label),
             icon: Some(icon.into()),
             shortcut: None,
             disabled_reason: None,
@@ -159,7 +159,7 @@ fn comparison_submenu(
         mark.map(|mark| (&mark.commit_id, mark.label.as_str())),
     ));
     ContextMenuItem::submenu(
-        "Compare",
+        crate::tr!("ctx.compare"),
         "icons/git_compare.svg",
         ContextMenuModel::new(items),
     )
@@ -303,9 +303,9 @@ pub(super) fn context_menu_entry_debug_selector(label: &str) -> String {
 
 fn reset_submenu(repo_id: RepoId, target: &str) -> ContextMenuItem {
     let entries = [
-        ("Reset soft", "icons/refresh.svg", ResetMode::Soft),
-        ("Reset mixed", "icons/refresh.svg", ResetMode::Mixed),
-        ("Reset hard", "icons/warning.svg", ResetMode::Hard),
+        (crate::tr!("ctx.reset_soft"), "icons/refresh.svg", ResetMode::Soft),
+        (crate::tr!("ctx.reset_mixed"), "icons/refresh.svg", ResetMode::Mixed),
+        (crate::tr!("ctx.reset_hard"), "icons/warning.svg", ResetMode::Hard),
     ]
     .into_iter()
     .map(|(label, icon, mode)| ContextMenuItem::Entry {

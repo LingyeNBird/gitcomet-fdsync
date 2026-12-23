@@ -72,10 +72,11 @@ impl DetailsPaneView {
             |id: &'static str,
              icon: &'static str,
              direction: i8,
-             disabled_reason: Option<&'static str>,
-             tooltip: &'static str,
+             disabled_reason: Option<SharedString>,
+             tooltip: SharedString,
              command: crate::view::commands::Command| {
-                components::nav_arrow_button(id, icon, theme, ui_scale, disabled_reason)
+                components::nav_arrow_button(id, icon, theme, ui_scale, None)
+                    .disabled_reason(disabled_reason)
                     .tooltip_keyed(
                         tooltip,
                         crate::view::command_palette::shortcut_label(command)
@@ -92,16 +93,16 @@ impl DetailsPaneView {
                 "commit_details_previous_commit",
                 "icons/chevron_up.svg",
                 -1,
-                (!can_step_previous).then_some("There is no previous commit in this view."),
-                "Previous commit",
+                (!can_step_previous).then(|| crate::tr!("ctx.no_previous_commit")),
+                crate::tr!("ctx.previous_commit"),
                 crate::view::commands::Command::PreviousCommit,
             ),
             step_button(
                 "commit_details_next_commit",
                 "icons/chevron_down.svg",
                 1,
-                (!can_step_next).then_some("There is no next commit in this view."),
-                "Next commit",
+                (!can_step_next).then(|| crate::tr!("ctx.no_next_commit")),
+                crate::tr!("ctx.next_commit"),
                 crate::view::commands::Command::NextCommit,
             ),
         ]
@@ -123,9 +124,9 @@ impl DetailsPaneView {
             .is_some_and(|s| s.repo_id == repo_id && s.commit_id == selected_id && s.show_loading);
 
         let (header_title, close_tooltip) = if self.commit_is_stash(&selected_id) {
-            ("Stash details", "Close stash details")
+            (crate::tr!("ctx.stash_details"), crate::tr!("ctx.close_stash_details"))
         } else {
-            ("Commit details", "Close commit details")
+            (crate::tr!("ctx.commit_details"), crate::tr!("ctx.close_commit_details"))
         };
         let header = div()
             .flex()

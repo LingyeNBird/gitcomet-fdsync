@@ -44,7 +44,11 @@ pub(super) fn model(
 
     let pinned = this.is_sidebar_item_pinned(repo_id, &collapse_key);
     items.push(ContextMenuItem::Entry {
-        label: if pinned { "Unpin group" } else { "Pin group" }.into(),
+        label: if pinned {
+            crate::tr!("ctx.unpin_group")
+        } else {
+            crate::tr!("ctx.pin_group")
+        },
         icon: Some("icons/pin.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -55,7 +59,11 @@ pub(super) fn model(
     });
 
     items.push(ContextMenuItem::Entry {
-        label: if collapsed { "Expand" } else { "Collapse" }.into(),
+        label: if collapsed {
+            crate::tr!("ctx.expand")
+        } else {
+            crate::tr!("ctx.collapse")
+        },
         icon: Some(
             if collapsed {
                 "icons/chevron_down.svg"
@@ -72,11 +80,11 @@ pub(super) fn model(
         }),
     });
     for (label, icon, collapsed) in [
-        ("Expand all under here", "icons/chevron_down.svg", false),
-        ("Collapse all under here", "icons/chevron_up.svg", true),
+        (crate::tr!("ctx.expand_all_under"), "icons/chevron_down.svg", false),
+        (crate::tr!("ctx.collapse_all_under"), "icons/chevron_up.svg", true),
     ] {
         items.push(ContextMenuItem::Entry {
-            label: label.into(),
+            label,
             icon: Some(icon.into()),
             shortcut: None,
             disabled_reason: None,
@@ -98,7 +106,7 @@ pub(super) fn model(
     if section == BranchSection::Local {
         items.push(ContextMenuItem::Separator);
         items.push(ContextMenuItem::Entry {
-            label: format!("Create branch in {group_label}").into(),
+            label: crate::tr!("ctx.create_branch_in", group = group_label.as_str()),
             icon: Some("icons/plus.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -147,7 +155,11 @@ fn delete_group_entry(
     };
 
     ContextMenuItem::Entry {
-        label: format!("Delete {count_label} in {group_label}").into(),
+        label: crate::tr!(
+            "ctx.delete_group_in",
+            count = count_label.as_str(),
+            group = group_label.as_str()
+        ),
         icon: Some("icons/trash.svg".into()),
         shortcut: None,
         disabled_reason: (deletable_count == 0)
