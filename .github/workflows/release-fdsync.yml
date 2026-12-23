@@ -1,0 +1,123 @@
+name: Release GitComet fdsync (Linux x86_64)
+
+on:
+  push:
+    tags:
+      - "v*-fdsync.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v0.3.6-fdsync.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-fdsync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build_and_release:
+    name: Build & Publish Linux amd64
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release tag and version
+        id: meta
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TAG}" ]; then
+            TAG="${INPUT_TAG}"
+          elif [ "${REF_TYPE}" = "tag" ]; then
+            TAG="${REF_NAME}"
+          else
+            echo "error: tag could not be determined" >&2
+            exit 1
+          fi
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Resolved TAG=${TAG}, VERSION=${VERSION}"
+
+      - name: Install Linux native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang \
+            pkg-config \
+            libxkbcommon-dev \
+            libfontconfig1-dev \
+            libfreetype6-dev
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+
+      - name: Install mold linker
+        uses: ./.github/actions/setup-mold
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Build release binary
+        run: cargo build -p gitcomet --release --locked --features ui-gpui,gix --bin gitcomet
+
+      - name: Verify binary and glibc baseline
+        run: |
+          set -euo pipefail
+          ls -lh target/release/gitcomet
+          ./target/release/gitcomet --version
+          ldd target/release/gitcomet
+          GLIBC_MAX="$(readelf -V target/release/gitcomet | grep -oE 'GLIBC_[0-9]+(\.[0-9]+)+' | sed 's/^GLIBC_//' | LC_ALL=C sort -uV | tail -n1 || true)"
+          echo "Highest glibc symbol version: ${GLIBC_MAX:-none}"
+
+      - name: Package release tarball
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          STAGE_DIR="${RUNNER_TEMP}/gitcomet-fdsync-stage"
+          rm -rf "${STAGE_DIR}" dist
+          mkdir -p "${STAGE_DIR}" dist
+          install -m 755 target/release/gitcomet "${STAGE_DIR}/gitcomet"
+          printf '%s\n' "${VERSION}" > "${STAGE_DIR}/VERSION"
+          install -m 644 assets/gitcomet-512.png "${STAGE_DIR}/gitcomet.png"
+          install -m 644 assets/gitcomet_logo.svg "${STAGE_DIR}/gitcomet.svg"
+          tar -czf dist/gitcomet-fdsync-linux-amd64.tar.gz -C "${STAGE_DIR}" .
+          (
+            cd dist
+            sha256sum gitcomet-fdsync-linux-amd64.tar.gz > gitcomet-fdsync-linux-amd64.tar.gz.sha256
+          )
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" \
+              dist/gitcomet-fdsync-linux-amd64.tar.gz \
+              dist/gitcomet-fdsync-linux-amd64.tar.gz.sha256 \
+              --clobber
+          else
+            gh release create "${TAG}" \
+              dist/gitcomet-fdsync-linux-amd64.tar.gz \
+              dist/gitcomet-fdsync-linux-amd64.tar.gz.sha256 \
+              --title "GitComet fdsync ${TAG}" \
+              --notes "Prebuilt Linux x86_64 (Wayland) release for GitComet fdsync ${VERSION}." \
+              --latest
+          fi
