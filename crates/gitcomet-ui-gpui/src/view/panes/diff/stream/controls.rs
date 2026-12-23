@@ -406,7 +406,7 @@ impl DiffStreamView {
                         .on_activate(false, ControlActivation::Nested, move |_, window, cx| {
                             crate::view::file_paths::copy_absolute_path(&path, window, cx)
                         })
-                        .gitcomet_tooltip(theme, "Copy absolute path".into()),
+                        .gitcomet_tooltip(theme, crate::tr!("ui.copy_absolute_path_b96d42")),
                 )
             })
     }
@@ -459,7 +459,7 @@ impl DiffStreamView {
             let menu = if layout.compact() {
                 self.heading_icon(name, "icons/more_vertical.svg", scale)
             } else {
-                let button = components::Button::new(name, "View")
+                let button = components::Button::new(name, crate::tr!("ui.view_69bd4e"))
                     .end_slot(svg_icon(
                         "icons/chevron_down.svg",
                         theme.colors.foreground.secondary,
@@ -476,7 +476,7 @@ impl DiffStreamView {
                     this.open_view_menu(view, event.position(), window, cx);
                 }),
             )
-            .gitcomet_tooltip(theme, "File view options".into());
+            .gitcomet_tooltip(theme, crate::tr!("ui.file_view_options_8043df"));
             return Some(controls.child(menu).into_any_element());
         }
         for (pair, selected) in tools.groups {
@@ -500,7 +500,7 @@ impl DiffStreamView {
             } else {
                 components::Button::new(name, action.label())
                     .borderless()
-                    .tooltip("Load all remote images in this file")
+                    .tooltip(crate::tr!("ui.load_all_remote_images_in_this_file_8eae79"))
             };
             let button = button.on_click(theme, cx, move |this, _, _, cx| {
                 this.choose(view, action, cx);

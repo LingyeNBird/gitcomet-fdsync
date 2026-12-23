@@ -28,7 +28,7 @@ impl PopoverHost {
 pub(super) fn menu(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
     let repo = this.state.repos.iter().find(|repo| repo.id == repo_id);
     ContextMenuModel::new(vec![ContextMenuItem::Entry {
-        label: "Disable bare mode".into(),
+        label: crate::tr!("ui.disable_bare_mode_e8572e"),
         icon: None,
         shortcut: None,
         disabled_reason: match repo {

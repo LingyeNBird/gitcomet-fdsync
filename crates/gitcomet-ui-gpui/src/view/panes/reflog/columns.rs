@@ -164,7 +164,7 @@ impl ReflogPaneView {
                     .overflow_hidden()
                     .whitespace_nowrap()
                     .pr(components::Scrollbar::gutter())
-                    .child("Message"),
+                    .child(crate::tr!("ui.message_68f414")),
             )
             .into_any()
     }

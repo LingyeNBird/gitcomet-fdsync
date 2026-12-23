@@ -17,10 +17,10 @@ pub(super) fn model(host: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
 
 fn model_for_visibility(repo_id: RepoId, hidden: bool, ignored: bool) -> ContextMenuModel {
     ContextMenuModel::new(vec![
-        ContextMenuItem::Header("Files".into()),
+        ContextMenuItem::Header(crate::tr!("ui.files_6ce6c5").into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Show hidden files".into(),
+            label: crate::tr!("ui.show_hidden_files_37f9c1"),
             icon: hidden.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -31,7 +31,7 @@ fn model_for_visibility(repo_id: RepoId, hidden: bool, ignored: bool) -> Context
             }),
         },
         ContextMenuItem::Entry {
-            label: "Show ignored files".into(),
+            label: crate::tr!("ui.show_ignored_files_3e437c"),
             icon: ignored.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,

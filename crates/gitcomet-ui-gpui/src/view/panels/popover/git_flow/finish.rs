@@ -536,9 +536,9 @@ fn tag_rows(
         cx,
     )];
     if let Some(tag) = &options.tag {
-        rows.push(input_label(theme, "Tag name").into_any_element());
+        rows.push(input_label(theme, crate::tr!("ui.tag_name_fcf2d5")).into_any_element());
         rows.push(field(&form.tag_name).into_any_element());
-        rows.push(input_label(theme, "Tag message").into_any_element());
+        rows.push(input_label(theme, crate::tr!("ui.tag_message_ec1389")).into_any_element());
         rows.push(field(&form.tag_message).into_any_element());
         let signed = matches!(tag.signing, TagSigning::Sign { .. });
         rows.push(check(
@@ -639,7 +639,7 @@ fn more_rows(
     rows.push(input_label(theme, label).into_any_element());
     rows.push(field(message).into_any_element());
     if !form.update_focus.is_empty() {
-        rows.push(input_label(theme, "Update message").into_any_element());
+        rows.push(input_label(theme, crate::tr!("ui.update_message_3bbdf5")).into_any_element());
         rows.push(field(&form.update_message).into_any_element());
     }
     rows.push(check(
@@ -674,7 +674,7 @@ fn option_sections(
         _ => format!("Into {target}"),
     };
     sections.push(popover_detail(theme, destination).into_any_element());
-    sections.push(input_label(theme, "Merge method").into_any_element());
+    sections.push(input_label(theme, crate::tr!("ui.merge_method_3ea74d")).into_any_element());
     sections.push(method_pills(options.method, theme, cx).into_any_element());
     sections.push(check(
         form,

@@ -68,7 +68,7 @@ pub(super) fn model(
         }
         items.push(ContextMenuItem::Separator);
         items.push(ContextMenuItem::Entry {
-            label: "Open submodule summary".into(),
+            label: crate::tr!("ui.open_submodule_summary_42920b"),
             icon: Some(crate::view::icons::SUBMODULE_ICON_PATH.into()),
             shortcut: None,
             disabled_reason: None,
@@ -78,7 +78,7 @@ pub(super) fn model(
             }),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Open submodule".into(),
+            label: crate::tr!("ui.open_submodule_b45598"),
             icon: Some(crate::view::icons::SUBMODULE_ICON_PATH.into()),
             shortcut: None,
             disabled_reason: submodule_state.disabled_reason(),
@@ -88,7 +88,7 @@ pub(super) fn model(
         });
         if this.external_editor_available() {
             items.push(ContextMenuItem::Entry {
-                label: "Open in code editor".into(),
+                label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
                 icon: Some("icons/open_external.svg".into()),
                 shortcut: Some(secondary_shortcut("E").into()),
                 disabled_reason: submodule_state.disabled_reason(),
@@ -100,7 +100,7 @@ pub(super) fn model(
         }
         if submodule_state.show_load {
             items.push(ContextMenuItem::Entry {
-                label: "Load submodule".into(),
+                label: crate::tr!("ui.load_submodule_bf0322"),
                 icon: Some("icons/plus.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -116,7 +116,7 @@ pub(super) fn model(
 
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Open file".into(),
+        label: crate::tr!("ui.open_file_f11b87"),
         icon: Some("icons/file.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -133,7 +133,7 @@ pub(super) fn model(
         cx,
     ));
     items.push(ContextMenuItem::Entry {
-        label: "Open file location".into(),
+        label: crate::tr!("ui.open_file_location_3e3e6f"),
         icon: Some("icons/folder.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -147,7 +147,7 @@ pub(super) fn model(
     }
     items.push(external_diff_entry(repo_id, target.clone(), kind));
     items.push(ContextMenuItem::Entry {
-        label: "File history".into(),
+        label: crate::tr!("ui.file_history_72a912"),
         icon: Some("icons/history.svg".into()),
         shortcut: Some("H".into()),
         disabled_reason: None,
@@ -181,7 +181,7 @@ pub(super) fn model(
         }
     }) {
         items.push(ContextMenuItem::Entry {
-            label: "Copy file permalink".into(),
+            label: crate::tr!("ui.copy_file_permalink_225ae0"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,

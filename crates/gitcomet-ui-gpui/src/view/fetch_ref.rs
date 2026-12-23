@@ -53,14 +53,14 @@ impl Render for FetchRefPrompt {
             self.theme = root.read(cx).theme;
         }
         div().flex().flex_col().gap_2()
-            .child("Remote")
+            .child(crate::tr!("ui.remote_c93f65"))
             .child(self.remote.clone())
-            .child("Ref or refspec")
+            .child(crate::tr!("ui.ref_or_refspec_71bdf4"))
             .child(self.refspec.clone())
             .child(div().text_color(self.theme.colors.foreground.secondary)
-                .child("For example, refs/heads/main or refs/tags/v1.0. The fetched commit is recorded in FETCH_HEAD."))
+                .child(crate::tr!("ui.for_example_refs_heads_main_or_refs_1c0669")))
             .children(self.error.clone())
-            .child(components::Button::new("fetch_ref_submit", "Fetch")
+            .child(components::Button::new("fetch_ref_submit", crate::tr!("ui.fetch_d48aaf"))
                 .style(components::ButtonStyle::Filled)
                 .on_click(self.theme, cx, |this, _, window, cx| this.submit(window, cx)))
     }

@@ -129,14 +129,16 @@ fn clone_command_label(url: &str, dest: &Path) -> String {
 /// `--` keeps a URL or destination that starts with `-` from being parsed as
 /// a `git clone` option (`--upload-pack=<cmd>` would run `<cmd>` locally).
 fn build_clone_command(url: &str, dest: &Path) -> Command {
-    let mut cmd = git_command();
-    cmd.arg("-c")
-        .arg("color.ui=false")
-        .arg("clone")
-        .arg("--progress")
-        .arg("--")
-        .arg(url)
-        .arg(dest);
+    let mut cmd = if let Some(fdsync_cmd) =
+        gitcomet_core::process::fdsync_git_subcommand_command("clone")
+    {
+        fdsync_cmd
+    } else {
+        let mut cmd = git_command();
+        cmd.arg("-c").arg("color.ui=false").arg("clone");
+        cmd
+    };
+    cmd.arg("--progress").arg("--").arg(url).arg(dest);
     cmd
 }
 

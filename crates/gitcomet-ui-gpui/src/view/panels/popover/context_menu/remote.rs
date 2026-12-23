@@ -12,7 +12,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId, name: &str) -> ContextM
         .zip(repo)
         .and_then(|(url, repo)| permalink::remote_web_url(url, &repo.ssh_config));
 
-    let mut items = vec![ContextMenuItem::Header("Remote".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.remote_c93f65").into())];
     items.push(ContextMenuItem::Label(name.to_owned().into()));
     items.push(ContextMenuItem::Separator);
     for (label, icon, collapsed) in [
@@ -51,7 +51,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId, name: &str) -> ContextM
     });
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Fetch".into(),
+        label: crate::tr!("ui.fetch_d48aaf"),
         icon: Some("icons/arrow_down.svg".into()),
         shortcut: Some("F".into()),
         disabled_reason: None,
@@ -61,14 +61,14 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId, name: &str) -> ContextM
         }),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Prune merged branches".into(),
+        label: crate::tr!("ui.prune_merged_branches_0532fe"),
         icon: Some("icons/broom.svg".into()),
         shortcut: None,
         disabled_reason: None,
         action: Box::new(ContextMenuAction::PruneMergedBranches { repo_id }),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Prune local tags".into(),
+        label: crate::tr!("ui.prune_local_tags_00574b"),
         icon: Some("icons/tag.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -91,7 +91,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId, name: &str) -> ContextM
         (None, None) => "This remote has no URL".to_owned(),
     };
     items.push(ContextMenuItem::Entry {
-        label: "Open in web browser".into(),
+        label: crate::tr!("ui.open_in_web_browser_3d05a9"),
         icon: Some("icons/link.svg".into()),
         shortcut: None,
         disabled_reason: web_url
@@ -125,7 +125,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId, name: &str) -> ContextM
 
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Remove remote".into(),
+        label: crate::tr!("ui.remove_remote_7eaa6e"),
         icon: Some("icons/trash.svg".into()),
         shortcut: None,
         disabled_reason: None,

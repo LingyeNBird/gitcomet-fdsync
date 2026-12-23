@@ -201,7 +201,7 @@ fn option_sections(
         sections.push(popover_detail(theme, format!("Into {}", parent.name)).into_any_element());
     }
     sections.extend([
-        input_label(theme, "Tag name").into_any_element(),
+        input_label(theme, crate::tr!("ui.tag_name_fcf2d5")).into_any_element(),
         field(&form.tag_name).into_any_element(),
     ]);
     if has_remote(repo, config) {

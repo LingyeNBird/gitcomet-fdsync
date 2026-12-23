@@ -280,7 +280,7 @@ fn model_with_header(
         items.push(ContextMenuItem::Separator);
     }
     items.push(ContextMenuItem::Entry {
-        label: "Start file browsing".into(),
+        label: crate::tr!("ui.start_file_browsing_ac7d55"),
         icon: Some("icons/history.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -326,7 +326,7 @@ fn model_with_header(
         _ => None,
     }) {
         items.push(ContextMenuItem::Entry {
-            label: "Copy commit permalink".into(),
+            label: crate::tr!("ui.copy_commit_permalink_419733"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -350,7 +350,7 @@ fn model_with_header(
     items.push(super::export::submenu(repo_id, repo, commit_id));
     let add_tag_disabled = !this.state.git_log_settings.show_history_tags;
     items.push(ContextMenuItem::Entry {
-        label: "Add tag".into(),
+        label: crate::tr!("ui.add_tag_e0db29"),
         icon: Some("icons/tag.svg".into()),
         shortcut: Some("T".into()),
         disabled_reason: add_tag_disabled.then_some(
@@ -364,7 +364,7 @@ fn model_with_header(
         }),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Checkout (detached)".into(),
+        label: crate::tr!("ui.checkout_detached_cac54e"),
         icon: Some("icons/git_branch.svg".into()),
         shortcut: Some("D".into()),
         disabled_reason: None,
@@ -374,7 +374,7 @@ fn model_with_header(
         }),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Create branch from this commit".into(),
+        label: crate::tr!("ui.create_branch_from_this_commit_36ba46"),
         icon: Some("icons/git_branch.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -389,7 +389,7 @@ fn model_with_header(
     });
     if !has_multi_cherry_pick && !is_head_commit {
         items.push(ContextMenuItem::Entry {
-            label: "Cherry-pick".into(),
+            label: crate::tr!("ui.cherry_pick_1692fe"),
             icon: Some("icons/arrow_up.svg".into()),
             shortcut: Some("P".into()),
             disabled_reason: history_blocker.map(Into::into),

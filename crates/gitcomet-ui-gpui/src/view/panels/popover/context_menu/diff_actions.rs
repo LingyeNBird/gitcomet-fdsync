@@ -42,7 +42,7 @@ pub(in super::super) fn model(host: &PopoverHost, cx: &gpui::App) -> ContextMenu
     model.items.push(ContextMenuItem::Separator);
     model
         .items
-        .push(ContextMenuItem::Header("Diff engine".into()));
+        .push(ContextMenuItem::Header(crate::tr!("ui.diff_engine_9cdddb").into()));
     for engine in [
         None,
         Some(DiffEngine::LineByLine),
@@ -66,7 +66,7 @@ fn mode_controls(pane: &DiffRenderer) -> Vec<ContextMenuItem> {
     let mut rows = Vec::new();
     if pane.diff_header_shows_content() {
         rows.push(ContextMenuItem::Segmented {
-            label: "Context".into(),
+            label: crate::tr!("ui.context_cc11b3"),
             segments: [
                 ("diff_menu_full", DiffContentMode::Full),
                 ("diff_menu_collapsed", DiffContentMode::Collapsed),
@@ -84,7 +84,7 @@ fn mode_controls(pane: &DiffRenderer) -> Vec<ContextMenuItem> {
     }
     if pane.diff_header_shows_layout() {
         rows.push(ContextMenuItem::Segmented {
-            label: "Layout".into(),
+            label: crate::tr!("ui.layout_972ad8"),
             segments: [
                 ("diff_menu_inline", DiffViewMode::Inline),
                 ("diff_menu_split", DiffViewMode::Split),
@@ -105,7 +105,7 @@ fn mode_controls(pane: &DiffRenderer) -> Vec<ContextMenuItem> {
 
 pub(super) fn marker_map_entry(enabled: bool) -> ContextMenuItem {
     ContextMenuItem::Entry {
-        label: "Show marker map".into(),
+        label: crate::tr!("ui.show_marker_map_aee5cd"),
         icon: enabled.then_some("icons/check.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -126,17 +126,17 @@ fn model_for_diff_actions(
     let ignore_case = comparison.case == DiffCaseMode::Ignore;
 
     ContextMenuModel::new(vec![
-        ContextMenuItem::Header("Diff actions".into()),
+        ContextMenuItem::Header(crate::tr!("ui.diff_actions_44ffd0").into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Show whitespace changes".into(),
+            label: crate::tr!("ui.show_whitespace_changes_4e0645"),
             icon: show_whitespace.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
             action: Box::new(ContextMenuAction::SetDiffWhitespaceMode { mode: next_mode }),
         },
         ContextMenuItem::Entry {
-            label: "Ignore case".into(),
+            label: crate::tr!("ui.ignore_case_2048ca"),
             icon: ignore_case.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -145,7 +145,7 @@ fn model_for_diff_actions(
             }),
         },
         ContextMenuItem::Entry {
-            label: "Reveal whitespace characters".into(),
+            label: crate::tr!("ui.reveal_whitespace_characters_37dcdd"),
             icon: reveal_whitespace_chars.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -154,7 +154,7 @@ fn model_for_diff_actions(
             }),
         },
         ContextMenuItem::Entry {
-            label: "Word wrap".into(),
+            label: crate::tr!("ui.word_wrap_9d91d3"),
             icon: word_wrap.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -163,7 +163,7 @@ fn model_for_diff_actions(
             }),
         },
         ContextMenuItem::Entry {
-            label: "Show line numbers".into(),
+            label: crate::tr!("ui.show_line_numbers_89aac6"),
             icon: show_line_numbers.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -173,7 +173,7 @@ fn model_for_diff_actions(
         },
         marker_map_entry(show_marker_map),
         ContextMenuItem::Entry {
-            label: "Render comments as italic".into(),
+            label: crate::tr!("ui.render_comments_as_italic_53469a"),
             icon: italic_comments.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,

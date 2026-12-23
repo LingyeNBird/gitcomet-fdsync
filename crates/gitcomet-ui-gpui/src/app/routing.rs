@@ -877,7 +877,7 @@ pub(super) fn prompt_open_repository(cx: &mut App, backend: Arc<dyn GitBackend>)
         files: false,
         directories: true,
         multiple: false,
-        prompt: Some("Open Git Repository".into()),
+        prompt: Some(crate::tr!("ui.open_git_repository_d3b81d")),
         directory: None,
     });
 
@@ -938,7 +938,7 @@ pub(super) fn prompt_apply_patch(cx: &mut App) {
         files: true,
         directories: false,
         multiple: false,
-        prompt: Some("Select patch file".into()),
+        prompt: Some(crate::tr!("ui.select_patch_file_199e4e")),
         directory: None,
     });
 

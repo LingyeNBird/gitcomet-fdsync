@@ -43,7 +43,7 @@ enum EditEntry {
 
 fn model_with(repo_id: RepoId, commit_id: &CommitId, edit: Option<EditEntry>) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("Commit".into()),
+        ContextMenuItem::Header(crate::tr!("ui.commit_1a1873").into()),
         ContextMenuItem::Label(commit_id.as_ref().to_owned().into()),
         ContextMenuItem::Separator,
     ];
@@ -72,7 +72,7 @@ fn model_with(repo_id: RepoId, commit_id: &CommitId, edit: Option<EditEntry>) ->
             None
         };
         items.push(ContextMenuItem::Entry {
-            label: "Edit commit message".into(),
+            label: crate::tr!("ui.edit_commit_message_cec708"),
             icon: Some("icons/pencil.svg".into()),
             shortcut: None,
             disabled_reason,
@@ -84,7 +84,7 @@ fn model_with(repo_id: RepoId, commit_id: &CommitId, edit: Option<EditEntry>) ->
     }
     items.extend([
         ContextMenuItem::Entry {
-            label: "Reveal commit".into(),
+            label: crate::tr!("ui.reveal_commit_f876a6"),
             icon: Some("icons/link.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -94,7 +94,7 @@ fn model_with(repo_id: RepoId, commit_id: &CommitId, edit: Option<EditEntry>) ->
             }),
         },
         ContextMenuItem::Entry {
-            label: "Start file browsing".into(),
+            label: crate::tr!("ui.start_file_browsing_ac7d55"),
             icon: Some("icons/history.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -104,7 +104,7 @@ fn model_with(repo_id: RepoId, commit_id: &CommitId, edit: Option<EditEntry>) ->
             }),
         },
         ContextMenuItem::Entry {
-            label: "Copy to clipboard".into(),
+            label: crate::tr!("ui.copy_to_clipboard_d8f482"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,

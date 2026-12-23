@@ -313,13 +313,13 @@ impl DetailsPaneView {
             div()
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("No files.")
+                .child(crate::tr!("ui.no_files_80442f"))
                 .into_any_element()
         } else if visible_count == 0 {
             div()
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("No files match this filter.")
+                .child(crate::tr!("ui.no_files_match_this_filter_3c106e"))
                 .into_any_element()
         } else {
             Self::vertical_scroll_frame_content(

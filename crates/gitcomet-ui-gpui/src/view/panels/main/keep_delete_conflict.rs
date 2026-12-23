@@ -285,7 +285,7 @@ impl DiffRenderer {
                                 .font_family(editor_font_family.clone())
                                 .text_color(theme.colors.foreground.secondary)
                                 .whitespace_nowrap()
-                                .child("(file deleted)"),
+                                .child(crate::tr!("ui.file_deleted_d1965b")),
                         )
                         .child(div().mt_2().text_size(theme.ui_text(14.0)).text_color(theme.colors.foreground.secondary).child(
                             format!(

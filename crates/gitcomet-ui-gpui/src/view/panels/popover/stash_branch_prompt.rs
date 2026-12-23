@@ -17,7 +17,7 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(540.0))
-        .child(popover_title(theme, "Create branch from stash"))
+        .child(popover_title(theme, crate::tr!("ui.create_branch_from_stash_e4b1ca")))
         .child(super::popover_rule(theme))
         .child(super::popover_detail(theme, format!("Stash: {title}")))
         .child(super::popover_detail(
@@ -25,7 +25,7 @@ pub(super) fn panel(
             "The branch starts at the commit the stash was made on, is checked out, \
              and gets the stash applied. The stash is dropped once it applies cleanly.",
         ))
-        .child(input_label(theme, "Branch name"))
+        .child(input_label(theme, crate::tr!("ui.branch_name_748f3d")))
         .child(
             div()
                 .px_2()
@@ -45,7 +45,7 @@ pub(super) fn panel(
                         }),
                 )
                 .child(
-                    components::Button::new("stash_branch_go", "Create branch")
+                    components::Button::new("stash_branch_go", crate::tr!("ui.create_branch_02f396"))
                         .focus_handle(this.create_branch_from_ref_focus.submit.clone())
                         .separated_end_slot(hotkey_hint(theme, "stash_branch_go_hint", "Enter"))
                         .style(components::ButtonStyle::Filled)

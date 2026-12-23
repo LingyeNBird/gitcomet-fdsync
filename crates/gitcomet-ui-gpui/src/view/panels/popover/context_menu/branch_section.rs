@@ -17,7 +17,7 @@ pub(super) fn model(
     let mut items = vec![ContextMenuItem::Header(header.into())];
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Switch branch".into(),
+        label: crate::tr!("ui.switch_branch_693400"),
         icon: Some("icons/git_branch.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -55,21 +55,21 @@ pub(super) fn model(
 
     if section == BranchSection::Remote {
         items.push(ContextMenuItem::Entry {
-            label: "Fetch all".into(),
+            label: crate::tr!("ui.fetch_all_2b418c"),
             icon: Some("icons/arrow_down.svg".into()),
             shortcut: Some("F".into()),
             disabled_reason: None,
             action: Box::new(ContextMenuAction::FetchAll { repo_id }),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Prune merged branches".into(),
+            label: crate::tr!("ui.prune_merged_branches_0532fe"),
             icon: Some("icons/broom.svg".into()),
             shortcut: None,
             disabled_reason: None,
             action: Box::new(ContextMenuAction::PruneMergedBranches { repo_id }),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Prune local tags".into(),
+            label: crate::tr!("ui.prune_local_tags_00574b"),
             icon: Some("icons/tag.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -92,7 +92,7 @@ pub(super) fn model(
         icon: Some("icons/pin.svg".into()),
         shortcut: None,
         disabled_reason: (pins == 0)
-            .then_some("There are no pinned branches in this section.".into()),
+            .then_some(crate::tr!("ui.there_are_no_pinned_branches_in_this_c7eec1")),
         action: Box::new(ContextMenuAction::UnpinAllBranches { repo_id, section }),
     });
     ContextMenuModel::new(items)

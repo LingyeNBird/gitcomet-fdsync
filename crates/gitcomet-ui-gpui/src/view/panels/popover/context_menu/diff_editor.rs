@@ -92,7 +92,7 @@ pub(super) fn file_edit_entry(
         return entry;
     }
     ContextMenuItem::Entry {
-        label: "Edit file".into(),
+        label: crate::tr!("ui.edit_file_43b901"),
         icon: Some("icons/pencil.svg".into()),
         shortcut: None,
         disabled_reason: if host.menu.diff_file.is_some() {
@@ -116,7 +116,7 @@ pub(super) fn hosted_file(
     let path = target.file_path()?;
     let repo_id = pane.active_repo_id()?;
     let mut items = vec![
-        ContextMenuItem::Header("File".into()),
+        ContextMenuItem::Header(crate::tr!("ui.file_2c3caf").into()),
         ContextMenuItem::Label(components::ContextMenuText::path_single_line(
             path.display().to_string(),
         )),
@@ -156,7 +156,7 @@ pub(super) fn push_edit_entry(host: &PopoverHost, entries: &mut Vec<ContextMenuI
 
 pub(super) fn external_editor_entry(repo_id: RepoId, path: &std::path::Path) -> ContextMenuItem {
     ContextMenuItem::Entry {
-        label: "Open in code editor".into(),
+        label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
         icon: Some("icons/open_external.svg".into()),
         shortcut: Some(secondary_shortcut("E").into()),
         disabled_reason: None,
@@ -175,7 +175,7 @@ fn push_file_entries(
     edit: Option<ContextMenuItem>,
 ) {
     items.push(ContextMenuItem::Entry {
-        label: "Open file".into(),
+        label: crate::tr!("ui.open_file_f11b87"),
         icon: Some("icons/file.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -185,7 +185,7 @@ fn push_file_entries(
         }),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Open file location".into(),
+        label: crate::tr!("ui.open_file_location_3e3e6f"),
         icon: Some("icons/folder.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -323,11 +323,11 @@ pub(super) fn model(host: &PopoverHost, kind: &PopoverKind, cx: &App) -> Option<
         }
     }
     items.push(ContextMenuItem::Entry {
-        label: "Copy".into(),
+        label: crate::tr!("ui.copy_af74f7"),
         icon: Some("icons/copy.svg".into()),
         shortcut: Some("C".into()),
         disabled_reason: (copy_text.is_none() && copy_target.is_none())
-            .then_some("Select text in the diff to copy.".into()),
+            .then_some(crate::tr!("ui.select_text_in_the_diff_to_copy_458353")),
         action: Box::new(match copy_text {
             Some(text) => ContextMenuAction::CopyDiffSelection { text: text.clone() },
             None => {

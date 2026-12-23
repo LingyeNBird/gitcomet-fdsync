@@ -48,7 +48,7 @@ pub(super) fn panel(
                 .items_center()
                 .gap_1()
                 .child(
-                    components::Button::new("filesystem_unsaved_edits_discard", "Discard")
+                    components::Button::new("filesystem_unsaved_edits_discard", crate::tr!("ui.discard_36fff6"))
                         .style(components::ButtonStyle::Danger)
                         .on_click(
                             theme,
@@ -57,7 +57,7 @@ pub(super) fn panel(
                         ),
                 )
                 .child(
-                    components::Button::new("filesystem_unsaved_edits_save", "Save")
+                    components::Button::new("filesystem_unsaved_edits_save", crate::tr!("ui.save_efc007"))
                         .style(components::ButtonStyle::Filled)
                         .on_click(
                             theme,

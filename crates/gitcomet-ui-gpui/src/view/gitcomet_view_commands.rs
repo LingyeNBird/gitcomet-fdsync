@@ -679,7 +679,7 @@ impl GitCometView {
                         files: true,
                         directories: false,
                         multiple: false,
-                        prompt: Some("Select patch file".into()),
+                        prompt: Some(crate::tr!("ui.select_patch_file_199e4e")),
                         directory: None,
                     });
                     cx.spawn(async move |cx| {
@@ -803,6 +803,16 @@ impl GitCometView {
                 if let Some(repo_id) = self.active_repo_id()
                     && let Some(window) = window
                 {
+                    if let Some(repo) = self.state.repos.iter().find(|r| r.id == repo_id)
+                        && gitcomet_core::fdsync::is_managed_worktree(&repo.spec.workdir)
+                    {
+                        self.push_toast(
+                            components::ToastKind::Warning,
+                            crate::tr_string!("ui.this_repository_is_managed_by_fdsync_c37a36"),
+                            cx,
+                        );
+                        return;
+                    }
                     self.open_popover_centered(
                         PopoverKind::Repo {
                             repo_id,

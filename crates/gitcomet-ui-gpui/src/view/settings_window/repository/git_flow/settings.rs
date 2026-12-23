@@ -75,7 +75,7 @@ pub(super) fn problems(
         .when(disagree, |section| {
             section.child(
                 div().flex().child(
-                    components::Button::new("git_flow_make_match", "Update git-flow AVH's keys")
+                    components::Button::new("git_flow_make_match", crate::tr!("ui.update_git_flow_avh_s_keys_13e5a9"))
                         .style(components::ButtonStyle::Outlined)
                         .disabled_when(dirty, "Save or revert your Git Flow changes first.")
                         .on_click(theme, cx, |this, _e, window, cx| {

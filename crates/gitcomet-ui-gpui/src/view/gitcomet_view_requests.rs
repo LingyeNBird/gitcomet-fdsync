@@ -347,7 +347,7 @@ impl GitCometView {
                 self.refresh_active_repo(Instant::now(), REFRESH_CLICK_THROTTLE);
                 self.push_toast(
                     components::ToastKind::Success,
-                    "Refreshing repository…".into(),
+                    crate::tr_string!("ui.refreshing_repository_b31eb0"),
                     cx,
                 );
             }

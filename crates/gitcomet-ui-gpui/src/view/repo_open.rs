@@ -177,6 +177,10 @@ impl GitCometView {
 }
 
 fn initialize_repository_command(path: &std::path::Path) -> std::process::Command {
+    if let Some(mut command) = gitcomet_core::process::fdsync_git_subcommand_command("init") {
+        command.arg("--quiet").arg(path);
+        return command;
+    }
     let mut command = gitcomet_core::process::git_command();
     command.arg("-C").arg(path).args(["init", "--quiet"]);
     command
@@ -349,7 +353,7 @@ impl GitCometView {
         if show_notice {
             self.push_toast(
                 components::ToastKind::Warning,
-                "Native folder picker unavailable. Enter a repository path manually.".to_string(),
+                crate::tr_string!("ui.native_folder_picker_unavailable_ent_166fbd"),
                 cx,
             );
         }
@@ -752,7 +756,7 @@ impl GitCometView {
             files: false,
             directories: true,
             multiple: false,
-            prompt: Some("Open Git Repository".into()),
+            prompt: Some(crate::tr!("ui.open_git_repository_d3b81d")),
             directory: None,
         });
 
@@ -787,7 +791,7 @@ impl GitCometView {
             files: false,
             directories: true,
             multiple: false,
-            prompt: Some("Initialize Git Repository".into()),
+            prompt: Some(crate::tr!("ui.initialize_git_repository_d7ca39")),
             directory: None,
         });
 

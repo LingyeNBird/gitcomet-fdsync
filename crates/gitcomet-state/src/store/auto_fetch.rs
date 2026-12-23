@@ -133,6 +133,11 @@ impl State {
     fn enabled_groups(&self) -> BTreeMap<&GroupKey, (&PathBuf, &Entry, &Subscriber)> {
         let mut enabled = BTreeMap::new();
         for (workdir, entry) in &self.entries {
+            if !gitcomet_core::fdsync::allow_auto_fetch_for_managed_repos()
+                && gitcomet_core::fdsync::is_managed_worktree(workdir)
+            {
+                continue;
+            }
             if let Some(subscriber) = entry.enabled_subscriber() {
                 enabled
                     .entry(&entry.group)
@@ -642,16 +647,8 @@ impl Drop for AutoFetchCoordinator {
 /// FETCH_HEAD on every fetch, including ones run outside GitComet, but only in
 /// the worktree that ran it, so a store fetched through a sibling counts too.
 fn last_fetch_time(workdir: &Path) -> Option<SystemTime> {
-    let dot_git = workdir.join(".git");
-    let git_dir = match std::fs::read_to_string(&dot_git) {
-        // A linked worktree's `.git` file names its own Git directory.
-        Ok(link) => {
-            let target = Path::new(link.strip_prefix("gitdir:")?.trim());
-            workdir.join(target)
-        }
-        Err(_) if dot_git.is_dir() => dot_git,
-        Err(_) => workdir.to_path_buf(),
-    };
+    let git_dir = gitcomet_core::path_utils::resolved_git_dir(workdir)
+        .unwrap_or_else(|| workdir.to_path_buf());
     let common_dir = std::fs::read_to_string(git_dir.join("commondir"))
         .map_or_else(|_| git_dir.clone(), |common| git_dir.join(common.trim()));
     let linked = std::fs::read_dir(common_dir.join("worktrees"))

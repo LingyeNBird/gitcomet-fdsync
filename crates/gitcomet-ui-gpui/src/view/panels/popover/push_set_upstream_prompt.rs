@@ -262,9 +262,9 @@ pub(super) fn panel(
         .w(scaled_px(320.0))
         .child(popover_title(theme, title))
         .child(super::popover_rule(theme))
-        .child(input_label(theme, "Remote"))
+        .child(input_label(theme, crate::tr!("ui.remote_c93f65")))
         .child(remote_control)
-        .child(input_label(theme, "Remote branch"))
+        .child(input_label(theme, crate::tr!("ui.remote_branch_4f227c")))
         .child(
             div()
                 .px_2()

@@ -29,7 +29,7 @@ pub(super) fn panel(
                     this.close_popover(cx);
                 },
             ),
-            components::Button::new("stash_drop_confirm_go", "Drop")
+            components::Button::new("stash_drop_confirm_go", crate::tr!("ui.drop_0a088b"))
                 .style(components::ButtonStyle::Danger)
                 .on_click(theme, cx, move |this, _e, _w, cx| {
                     this.act_on_stash(repo_id, &stash, stash_actions::Intent::ConfirmDrop, cx);

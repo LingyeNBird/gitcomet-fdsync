@@ -151,7 +151,7 @@ fn delete_group_entry(
         icon: Some("icons/trash.svg".into()),
         shortcut: None,
         disabled_reason: (deletable_count == 0)
-            .then_some("No branches can be deleted here. The current branch is excluded.".into()),
+            .then_some(crate::tr!("ui.no_branches_can_be_deleted_here_the_88d9ec")),
         // Resolved when the entry is activated rather than baked in here: this
         // model is rebuilt on every repaint of the open menu, and materialising
         // a few hundred branch names per frame to render one count is waste.

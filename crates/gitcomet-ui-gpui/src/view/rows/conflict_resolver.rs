@@ -1270,7 +1270,7 @@ impl DiffRenderer {
                     }
                 }),
             )
-            .gitcomet_tooltip(theme, "Expand all hidden lines".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.expand_all_hidden_lines_a9c88b"))
             .into_any_element()
     }
 

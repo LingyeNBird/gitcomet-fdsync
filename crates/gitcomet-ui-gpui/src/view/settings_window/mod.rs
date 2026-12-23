@@ -85,7 +85,7 @@ fn custom_external_editor_path_prompt_options(
         files: true,
         directories: true,
         multiple: false,
-        prompt: Some("Select external code editor".into()),
+        prompt: Some(crate::tr!("ui.select_external_code_editor_60c991")),
         directory,
     }
 }
@@ -297,6 +297,7 @@ fn remote_url_policy_settings_label(policy: RemoteUrlPolicy) -> String {
 enum SettingsSection {
     #[cfg(target_os = "windows")]
     GraphicsRenderer,
+    Language,
     UiScale,
     WindowControls,
     BrowserOpenTarget,
@@ -333,7 +334,8 @@ impl SettingsSection {
         match self {
             #[cfg(target_os = "windows")]
             Self::GraphicsRenderer => SettingsCategory::General,
-            Self::UiScale
+            Self::Language
+            | Self::UiScale
             | Self::WindowControls
             | Self::UiFont
             | Self::EditorFont
@@ -409,26 +411,26 @@ impl SettingsCategory {
         SettingsCategory::Links,
     ];
 
-    fn label(self) -> &'static str {
+    fn label(self) -> SharedString {
         match self {
-            Self::General => "General",
-            Self::Appearance => "Appearance",
-            Self::Workspaces => "Workspaces",
-            Self::SecurityPrivacy => "Security / Privacy",
-            Self::Terminal => "Terminal",
-            Self::Sidebar => "Sidebar",
-            Self::ChangeTracking => "Change tracking",
-            Self::Diff => "Diff",
-            Self::FileEditing => "File editing",
-            Self::GitLog => "Git log",
-            Self::Remotes => "Remotes",
-            Self::LargeFiles => "Large files",
-            Self::Tags => "Tags",
-            Self::Maintenance => "Maintenance",
-            Self::GitActivity => "Git activity",
-            Self::GitExecutable => "Executables",
-            Self::Environment => "Environment",
-            Self::Links => "Links",
+            Self::General => crate::tr!("core_tables.settings_cat_general"),
+            Self::Appearance => crate::tr!("core_tables.settings_cat_appearance"),
+            Self::Workspaces => crate::tr!("core_tables.settings_cat_workspaces"),
+            Self::SecurityPrivacy => crate::tr!("core_tables.settings_cat_security_privacy"),
+            Self::Terminal => crate::tr!("core_tables.settings_cat_terminal"),
+            Self::Sidebar => crate::tr!("core_tables.settings_cat_sidebar"),
+            Self::ChangeTracking => crate::tr!("core_tables.settings_cat_change_tracking"),
+            Self::Diff => crate::tr!("core_tables.settings_cat_diff"),
+            Self::FileEditing => crate::tr!("core_tables.settings_cat_file_editing"),
+            Self::GitLog => crate::tr!("core_tables.settings_cat_git_log"),
+            Self::Remotes => crate::tr!("core_tables.settings_cat_remotes"),
+            Self::LargeFiles => crate::tr!("core_tables.settings_cat_large_files"),
+            Self::Tags => crate::tr!("core_tables.settings_cat_tags"),
+            Self::Maintenance => crate::tr!("core_tables.settings_cat_maintenance"),
+            Self::GitActivity => crate::tr!("core_tables.settings_cat_git_activity"),
+            Self::GitExecutable => crate::tr!("core_tables.settings_cat_git_executable"),
+            Self::Environment => crate::tr!("core_tables.settings_cat_environment"),
+            Self::Links => crate::tr!("core_tables.settings_cat_links"),
         }
     }
 
@@ -571,7 +573,9 @@ impl SettingsCategory {
             return true;
         }
         self.search_haystack().contains(query.as_str())
-            || (matches!(self, Self::Appearance) && theme_names_match(&query))
+            || self.label().to_lowercase().contains(query.as_str())
+            || (matches!(self, Self::Appearance)
+                && (theme_names_match(&query) || "language 语言 界面语言 中文 english".contains(query.as_str())))
     }
 }
 
@@ -703,6 +707,7 @@ pub(crate) struct SettingsWindowView {
     remote_url_policy: RemoteUrlPolicy,
     remote_markdown_image_policy: RemoteMarkdownImagePolicy,
     check_for_updates_on_startup: bool,
+    ui_language: crate::i18n::UiLanguage,
     diff_scroll_sync: DiffScrollSync,
     history_branch_names: HistoryBranchNamesMode,
     history_show_graph: bool,
@@ -1238,6 +1243,7 @@ impl SettingsWindowView {
         let remote_url_policy = ui_preferences.security.remote_url_policy;
         let remote_markdown_image_policy = ui_preferences.security.remote_markdown_images;
         let check_for_updates_on_startup = ui_preferences.security.check_for_updates_on_startup;
+        let ui_language = crate::i18n::current_language();
         let history_branch_names = ui_preferences.history.branch_names;
         let history_show_graph = ui_preferences.history.show_graph;
         let history_show_graph_gradient = ui_preferences.history.show_graph_gradient;
@@ -1618,6 +1624,7 @@ impl SettingsWindowView {
             remote_url_policy,
             remote_markdown_image_policy,
             check_for_updates_on_startup,
+            ui_language,
             diff_scroll_sync,
             history_branch_names,
             history_show_graph,

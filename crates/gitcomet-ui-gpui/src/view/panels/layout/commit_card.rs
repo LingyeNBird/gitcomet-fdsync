@@ -838,7 +838,7 @@ impl DetailsPaneView {
                 div()
                     .text_size(theme.ui_text(12.0))
                     .text_color(theme.colors.foreground.secondary)
-                    .child("none (root commit)"),
+                    .child(crate::tr!("ui.none_root_commit_5472c7")),
             );
         }
         for (index, parent) in details.parent_ids.iter().enumerate() {

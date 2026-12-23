@@ -92,7 +92,10 @@ impl ParentIdentity {
             entry: entry_identity(parent)?,
             repository: parent
                 .ancestors()
-                .find(|p| p.join(".git").symlink_metadata().is_ok())
+                .find(|p| {
+                    p.join(".git").symlink_metadata().is_ok()
+                        || crate::fdsync::active_git_dir_for_worktree(p).is_some()
+                })
                 .map(Path::to_path_buf),
         })
     }

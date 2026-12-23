@@ -9,9 +9,9 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
         .flex()
         .flex_col()
         .w(scaled_px(420.0))
-        .child(popover_title(theme, "Clone repository"))
+        .child(popover_title(theme, crate::tr!("ui.clone_repository_280975")))
         .child(super::popover_rule(theme))
-        .child(input_label(theme, "Repository URL / Path"))
+        .child(input_label(theme, crate::tr!("ui.repository_url_path_acc295")))
         .child(
             div()
                 .px_2()
@@ -20,7 +20,7 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
                 .min_w(px(0.0))
                 .child(this.clone_repo_url_input.clone()),
         )
-        .child(input_label(theme, "Destination parent folder"))
+        .child(input_label(theme, crate::tr!("ui.destination_parent_folder_feaa3a")))
         .child(
             div()
                 .px_2()
@@ -37,7 +37,7 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
                         .child(this.clone_repo_parent_dir_input.clone()),
                 )
                 .child(
-                    components::Button::new("clone_repo_browse", "Browse")
+                    components::Button::new("clone_repo_browse", crate::tr!("ui.browse_2f3b5c"))
                         .focus_handle(this.clone_repo_browse_focus_handle.clone())
                         .style(components::ButtonStyle::Outlined)
                         .on_click(theme, cx, |this, _e, window, cx| {
@@ -51,7 +51,7 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
                                 files: false,
                                 directories: true,
                                 multiple: false,
-                                prompt: Some("Clone into folder".into()),
+                                prompt: Some(crate::tr!("ui.clone_into_folder_d36dc3")),
                                 directory,
                             });
 
@@ -78,6 +78,16 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
                 ),
         )
         .child(super::popover_rule(theme))
+        .when(gitcomet_core::fdsync::should_use_fdsync_git(), |d| {
+            d.child(
+                div()
+                    .px_2()
+                    .pb_1()
+                    .text_xs()
+                    .text_color(theme.colors.foreground.secondary)
+                    .child("fdsync mode: cloned repository metadata (.git) will be stored outside the project folder."),
+            )
+        })
         .child(
             super::prompt_footer_row()
                 .child(
@@ -88,7 +98,7 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
                         }),
                 )
                 .child(
-                    components::Button::new("clone_repo_go", "Clone")
+                    components::Button::new("clone_repo_go", crate::tr!("ui.clone_d8cdb5"))
                         .focus_handle(this.clone_repo_focus.submit.clone())
                         .separated_end_slot(super::hotkey_hint(
                             theme,

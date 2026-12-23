@@ -29,7 +29,7 @@ pub(super) fn panel(
             theme,
             format!("Current name: {name}"),
         ))
-        .child(input_label(theme, "New branch name"))
+        .child(input_label(theme, crate::tr!("ui.new_branch_name_d0df61")))
         .child(
             div()
                 .px_2()
@@ -49,7 +49,7 @@ pub(super) fn panel(
                         }),
                 )
                 .child(
-                    components::Button::new("rename_branch_go", "Rename")
+                    components::Button::new("rename_branch_go", crate::tr!("ui.rename_d3f4cb"))
                         .focus_handle(this.create_branch_from_ref_focus.submit.clone())
                         .separated_end_slot(hotkey_hint(theme, "rename_branch_go_hint", "Enter"))
                         .style(components::ButtonStyle::Filled)

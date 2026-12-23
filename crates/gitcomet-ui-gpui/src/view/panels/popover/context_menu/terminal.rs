@@ -17,47 +17,47 @@ pub(super) fn model(
 
     ContextMenuModel::new(vec![
         ContextMenuItem::Entry {
-            label: "Copy".into(),
+            label: crate::tr!("ui.copy_af74f7"),
             icon: None,
             shortcut: Some(terminal_copy_shortcut().into()),
             disabled_reason: (!context.has_selection)
-                .then_some("Select text in the terminal first.".into()),
+                .then_some(crate::tr!("ui.select_text_in_the_terminal_first_26871e")),
             action: command(gitcomet_ui_terminal::TerminalCommand::Copy),
         },
         ContextMenuItem::Entry {
-            label: "Paste".into(),
+            label: crate::tr!("ui.paste_db2483"),
             icon: None,
             shortcut: Some(terminal_paste_shortcut().into()),
             disabled_reason: if !context.connected {
                 Some("The terminal is disconnected.".into())
             } else {
-                (!clipboard_has_text).then_some("The clipboard contains no text.".into())
+                (!clipboard_has_text).then_some(crate::tr!("ui.the_clipboard_contains_no_text_1428ab"))
             },
             action: command(gitcomet_ui_terminal::TerminalCommand::Paste),
         },
         ContextMenuItem::Entry {
-            label: "Select All".into(),
+            label: crate::tr!("ui.select_all_86a599"),
             icon: None,
             shortcut: Some(terminal_select_all_shortcut().into()),
             disabled_reason: (!context.has_buffer)
-                .then_some("There is no active terminal buffer.".into()),
+                .then_some(crate::tr!("ui.there_is_no_active_terminal_buffer_ecd8e9")),
             action: command(gitcomet_ui_terminal::TerminalCommand::SelectAll),
         },
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Clear Screen and Scrollback".into(),
+            label: crate::tr!("ui.clear_screen_and_scrollback_83fccc"),
             icon: None,
             shortcut: None,
             disabled_reason: (!context.has_buffer)
-                .then_some("There is no active terminal buffer.".into()),
+                .then_some(crate::tr!("ui.there_is_no_active_terminal_buffer_ecd8e9")),
             action: command(gitcomet_ui_terminal::TerminalCommand::ClearScreenAndScrollback),
         },
         ContextMenuItem::Entry {
-            label: "Open in External Terminal".into(),
+            label: crate::tr!("ui.open_in_external_terminal_61258d"),
             icon: None,
             shortcut: None,
             disabled_reason: (!context.has_session)
-                .then_some("Start a terminal session first.".into()),
+                .then_some(crate::tr!("ui.start_a_terminal_session_first_0db51f")),
             action: Box::new(ContextMenuAction::TerminalOpenExternal {
                 repo_id,
                 session_seq,

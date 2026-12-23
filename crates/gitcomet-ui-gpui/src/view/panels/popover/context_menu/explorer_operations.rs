@@ -52,14 +52,14 @@ impl<'a> ExplorerOps<'a> {
 
     pub(super) fn push_create(&self, items: &mut Vec<ContextMenuItem>) {
         items.push(ContextMenuItem::Entry {
-            label: "New file".into(),
+            label: crate::tr!("ui.new_file_3cb7ea"),
             icon: Some("icons/file_plus.svg".into()),
             shortcut: None,
             disabled_reason: None,
             action: self.action(ExplorerAction::NewFile),
         });
         items.push(ContextMenuItem::Entry {
-            label: "New folder".into(),
+            label: crate::tr!("ui.new_folder_a71199"),
             icon: Some("icons/folder_plus.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -71,14 +71,14 @@ impl<'a> ExplorerOps<'a> {
     pub(super) fn push_clipboard(&self, items: &mut Vec<ContextMenuItem>) {
         if !self.root {
             items.push(ContextMenuItem::Entry {
-                label: "Cut".into(),
+                label: crate::tr!("ui.cut_38d13b"),
                 icon: Some("icons/scissors.svg".into()),
                 shortcut: Some(secondary_shortcut("X").into()),
                 disabled_reason: None,
                 action: self.action(ExplorerAction::Cut),
             });
             items.push(ContextMenuItem::Entry {
-                label: "Copy".into(),
+                label: crate::tr!("ui.copy_af74f7"),
                 icon: Some("icons/copy.svg".into()),
                 shortcut: Some(secondary_shortcut("C").into()),
                 disabled_reason: None,
@@ -86,7 +86,7 @@ impl<'a> ExplorerOps<'a> {
             });
         }
         items.push(ContextMenuItem::Entry {
-            label: "Paste".into(),
+            label: crate::tr!("ui.paste_db2483"),
             icon: Some("icons/clipboard_paste.svg".into()),
             shortcut: Some(secondary_shortcut("V").into()),
             disabled_reason: None,
@@ -94,7 +94,7 @@ impl<'a> ExplorerOps<'a> {
         });
         if !self.root {
             items.push(ContextMenuItem::Entry {
-                label: "Duplicate".into(),
+                label: crate::tr!("ui.duplicate_972d57"),
                 icon: Some("icons/copy_plus.svg".into()),
                 shortcut: Some(secondary_shortcut("D").into()),
                 disabled_reason: None,
@@ -115,15 +115,15 @@ impl<'a> ExplorerOps<'a> {
             .find(|r| r.id == self.repo_id)
             .is_some_and(|r| r.file_browser.selection.paths.len() > 1);
         items.push(ContextMenuItem::Entry {
-            label: "Rename".into(),
+            label: crate::tr!("ui.rename_d3f4cb"),
             icon: Some("icons/pencil.svg".into()),
             shortcut: Some("F2".into()),
             disabled_reason: (multi_selection)
-                .then_some("Select a single file or folder to rename.".into()),
+                .then_some(crate::tr!("ui.select_a_single_file_or_folder_to_re_644333")),
             action: self.action(ExplorerAction::Rename),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Add to .gitignore".into(),
+            label: crate::tr!("ui.add_to_gitignore_47401a"),
             icon: Some("icons/eye_off.svg".into()),
             shortcut: None,
             disabled_reason: self
@@ -143,14 +143,14 @@ impl<'a> ExplorerOps<'a> {
             return;
         }
         items.push(ContextMenuItem::Entry {
-            label: "Trash".into(),
+            label: crate::tr!("ui.trash_e3bf62"),
             icon: Some("icons/trash.svg".into()),
             shortcut: Some("Delete".into()),
             disabled_reason: None,
             action: self.action(ExplorerAction::Trash),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Delete permanently".into(),
+            label: crate::tr!("ui.delete_permanently_e63b51"),
             icon: Some("icons/trash.svg".into()),
             shortcut: Some("Shift+Delete".into()),
             disabled_reason: None,
@@ -161,11 +161,11 @@ impl<'a> ExplorerOps<'a> {
     pub(super) fn push_undo_redo(&self, items: &mut Vec<ContextMenuItem>) {
         let filesystem = &self.host.state.filesystem;
         items.push(ContextMenuItem::Entry {
-            label: "Undo".into(),
+            label: crate::tr!("ui.undo_39fc72"),
             icon: Some("icons/undo.svg".into()),
             shortcut: Some(secondary_shortcut("Z").into()),
             disabled_reason: (!filesystem.undo_available)
-                .then_some("There is no file operation to undo.".into()),
+                .then_some(crate::tr!("ui.there_is_no_file_operation_to_undo_a8cb64")),
             action: self.action(ExplorerAction::Undo),
         });
         // Ctrl+Y rather than Ctrl+Shift+Z off macOS, so the menu's single-key
@@ -175,11 +175,11 @@ impl<'a> ExplorerOps<'a> {
             other: "Ctrl+Y",
         };
         items.push(ContextMenuItem::Entry {
-            label: "Redo".into(),
+            label: crate::tr!("ui.redo_471b94"),
             icon: Some("icons/redo.svg".into()),
             shortcut: redo.label().map(Into::into),
             disabled_reason: (!filesystem.redo_available)
-                .then_some("There is no file operation to redo.".into()),
+                .then_some(crate::tr!("ui.there_is_no_file_operation_to_redo_8b3a17")),
             action: self.action(ExplorerAction::Redo),
         });
     }

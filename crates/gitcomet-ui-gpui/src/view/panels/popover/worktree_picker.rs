@@ -194,7 +194,7 @@ pub(super) fn panel(
         components::PickerPrompt::new(search, this.picker_prompt_scroll.clone())
             .prebuilt_items(Rc::clone(&built.items), Rc::clone(&built.layout))
             .tooltip_host(this.tooltip_host.clone())
-            .empty_text("No worktrees")
+            .empty_text(crate::tr!("ui.no_worktrees_412f6d"))
             .max_height(scaled_px(WORKTREE_PICKER_LIST_MAX_HEIGHT_PX))
             .selected_index(this.worktree_picker_selected_index)
             .render(

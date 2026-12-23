@@ -512,6 +512,29 @@ impl SettingsWindowView {
         cx.notify();
     }
 
+    pub(super) fn set_ui_language(
+        &mut self,
+        lang: crate::i18n::UiLanguage,
+        cx: &mut gpui::Context<Self>,
+    ) {
+        if self.ui_language == lang {
+            return;
+        }
+
+        self.ui_language = lang;
+        self.expanded_section = None;
+        crate::i18n::set_language(lang);
+        crate::view::preferences::patch::enqueue(
+            session::UiSettings {
+                ui_language: Some(lang.code().to_owned()),
+                ..Default::default()
+            },
+            cx,
+        );
+        cx.defer(|cx| cx.refresh_windows());
+        cx.notify();
+    }
+
     pub(super) fn set_window_controls_mode(
         &mut self,
         mode: crate::kit::window_chrome::controls::WindowControlsMode,

@@ -14,10 +14,10 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
         .map(|remotes| remotes.iter().map(|remote| remote.name.clone()).collect())
         .unwrap_or_default();
     let mut items = vec![
-        ContextMenuItem::Header("Tags".into()),
+        ContextMenuItem::Header(crate::tr!("ui.tags_848eed").into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Create tag on HEAD".into(),
+            label: crate::tr!("ui.create_tag_on_head_183adf"),
             icon: Some("icons/tag.svg".into()),
             shortcut: Some("T".into()),
             disabled_reason: None,
@@ -31,7 +31,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
     ];
     if remotes.is_empty() {
         items.push(ContextMenuItem::Entry {
-            label: "Fetch tags".into(),
+            label: crate::tr!("ui.fetch_tags_1bf55b"),
             icon: Some("icons/arrow_down.svg".into()),
             shortcut: None,
             disabled_reason: Some(
@@ -65,7 +65,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
     }
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Prune local tags".into(),
+        label: crate::tr!("ui.prune_local_tags_00574b"),
         icon: Some("icons/broom.svg".into()),
         shortcut: None,
         disabled_reason: None,

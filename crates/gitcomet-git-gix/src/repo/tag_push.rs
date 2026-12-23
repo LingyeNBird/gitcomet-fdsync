@@ -44,7 +44,9 @@ impl GixRepo {
             // Credential helpers can open their own dialogs even when Git's
             // terminal prompts are disabled. Probes never invoke them; an
             // authenticated push remains available when a preview cannot run.
-            cmd.args(["-c", "credential.helper="]);
+            if !gitcomet_core::process::is_fdsync_git_command(&cmd) {
+                cmd.args(["-c", "credential.helper="]);
+            }
             crate::util::credentials_without_prompts(&mut cmd);
         }
         cmd.arg("push").arg(request.mode.flag());

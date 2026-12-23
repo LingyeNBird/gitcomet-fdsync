@@ -11,7 +11,7 @@ impl SettingsWindowView {
         theme: AppTheme,
         cx: &mut gpui::Context<Self>,
     ) -> Stateful<gpui::Div> {
-        let card = self.card("settings_window_appearance", "Appearance", theme);
+        let card = self.card("settings_window_appearance", crate::tr!("ui.appearance_41def7"), theme);
         let card = self.appearance_typography_rows(card, theme, cx);
         let card = self.appearance_theme_rows(card, theme, cx);
         self.appearance_interface_rows(card, theme, cx)
@@ -26,7 +26,7 @@ impl SettingsWindowView {
         let no_separator = gpui::rgba(0x00000000);
         // One read of the themes folder serves every lookup below.
         let themes = crate::theme::ThemeCatalog::load();
-        card.child(self.subsection_heading("settings_window_appearance_theme", "Theme", theme))
+        card.child(self.subsection_heading("settings_window_appearance_theme", crate::tr!("ui.theme_a797e3"), theme))
             .child(self.app_theme_tile_grid(&themes, theme, cx))
             .children(self.workspace_theme_override_row(&themes, theme, cx))
             .child(
@@ -37,7 +37,7 @@ impl SettingsWindowView {
                     .child(
                         self.link_row(
                             "settings_window_theme_custom_folder",
-                            "Open custom theme folder",
+                            crate::tr!("ui.open_custom_theme_folder_1750d6"),
                             self.custom_theme_folder_detail(),
                             theme,
                         )
@@ -53,7 +53,7 @@ impl SettingsWindowView {
                         container.child(
                             self.link_row(
                                 "settings_window_theme_guide",
-                                "Theme guide",
+                                crate::tr!("ui.theme_guide_8b8e66"),
                                 url.clone().into(),
                                 theme,
                             )
@@ -79,7 +79,7 @@ impl SettingsWindowView {
         let ui_scale_row = self
             .summary_row(
                 "settings_window_ui_scale",
-                "Default UI scale",
+                crate::tr!("ui.default_ui_scale_efec51"),
                 ui_scale::label(self.default_ui_scale_percent).into(),
                 self.expanded_section == Some(SettingsSection::UiScale),
                 theme,
@@ -95,7 +95,7 @@ impl SettingsWindowView {
         let window_controls_row = self
             .summary_row(
                 "settings_window_window_controls",
-                "Window controls",
+                crate::tr!("ui.window_controls_b56458"),
                 self.window_controls_mode.label().into(),
                 self.expanded_section == Some(SettingsSection::WindowControls),
                 theme,
@@ -111,13 +111,13 @@ impl SettingsWindowView {
         let group_worktree_tabs_row = self
             .toggle_row(
                 "settings_window_group_worktree_tabs",
-                "Group worktree tabs",
+                crate::tr!("ui.group_worktree_tabs_ba7a0b"),
                 self.group_worktree_tabs,
                 theme,
             )
             .gitcomet_tooltip(
                 theme,
-                "Keep open worktrees of the same repository together. Turn this off to show a flat tab strip.".into(),
+                crate::tr!("ui.keep_open_worktrees_of_the_same_repo_00a3de"),
             )
             .on_activate(
                 false,
@@ -130,7 +130,7 @@ impl SettingsWindowView {
         let repo_tab_close_button_row = self
             .toggle_row(
                 "settings_window_show_repo_tab_close_button",
-                "Show close button on tabs",
+                crate::tr!("ui.show_close_button_on_tabs_209587"),
                 self.show_repo_tab_close_button,
                 theme,
             )
@@ -149,11 +149,47 @@ impl SettingsWindowView {
                 }),
             );
 
+        let language_row = self
+            .summary_row(
+                "settings_window_ui_language",
+                crate::tr!("common.language"),
+                self.ui_language.label().into(),
+                self.expanded_section == Some(SettingsSection::Language),
+                theme,
+            )
+            .gitcomet_tooltip(theme, crate::tr!("common.language_tooltip"))
+            .on_activate(
+                false,
+                controls::ControlActivation::Action,
+                cx.listener(|this, _e: &ClickEvent, _window, cx| {
+                    this.toggle_section(SettingsSection::Language, cx);
+                }),
+            );
+
         card = card.child(self.subsection_heading(
             "settings_window_appearance_interface",
-            "Interface",
+            crate::tr!("ui.interface_7b4db7"),
             theme,
         ));
+        card = card.child(language_row);
+        if self.expanded_section == Some(SettingsSection::Language) {
+            let options = crate::i18n::UiLanguage::ALL.map(|lang| {
+                (
+                    lang,
+                    format!("settings_window_ui_language_{}", lang.code()),
+                    lang.label(),
+                    lang.detail(),
+                )
+            });
+            card = card.child(self.choice_list(
+                "settings_window_ui_language_container",
+                options,
+                self.ui_language,
+                Self::set_ui_language,
+                theme,
+                cx,
+            ));
+        }
         card = card.child(ui_scale_row);
         if self.expanded_section == Some(SettingsSection::UiScale) {
             let mut detail = self.detail_container("settings_window_ui_scale_container", theme);
@@ -229,7 +265,7 @@ impl SettingsWindowView {
         let ui_font_row = self
             .summary_row(
                 "settings_window_ui_font",
-                "UI Font",
+                crate::tr!("ui.ui_font_fd96ba"),
                 crate::font_preferences::display_label(&self.ui_font_family).into(),
                 self.expanded_section == Some(SettingsSection::UiFont),
                 theme,
@@ -245,7 +281,7 @@ impl SettingsWindowView {
         let editor_font_row = self
             .summary_row(
                 "settings_window_editor_font",
-                "Editor Font",
+                crate::tr!("ui.editor_font_fbb861"),
                 crate::font_preferences::display_label(&self.editor_font_family).into(),
                 self.expanded_section == Some(SettingsSection::EditorFont),
                 theme,
@@ -260,14 +296,14 @@ impl SettingsWindowView {
 
         card = card.child(self.subsection_heading(
             "settings_window_appearance_typography",
-            "Typography",
+            crate::tr!("ui.typography_f4beb9"),
             theme,
         ));
         card = card.child(ui_font_row);
         if self.expanded_section == Some(SettingsSection::UiFont) {
             let id = "settings_window_ui_font_list_container";
             let list = if self.font_pickers.ui_options.is_empty() {
-                self.empty_dropdown_list(id, "No fonts available.", theme)
+                self.empty_dropdown_list(id, crate::tr!("ui.no_fonts_available_befd4b"), theme)
             } else {
                 self.dropdown_list(
                     id,
@@ -298,7 +334,7 @@ impl SettingsWindowView {
         if self.expanded_section == Some(SettingsSection::EditorFont) {
             let id = "settings_window_editor_font_list_container";
             let list = if self.font_pickers.editor_options.is_empty() {
-                self.empty_dropdown_list(id, "No fonts available.", theme)
+                self.empty_dropdown_list(id, crate::tr!("ui.no_fonts_available_befd4b"), theme)
             } else {
                 self.dropdown_list(
                     id,
@@ -338,7 +374,7 @@ impl SettingsWindowView {
     ) -> Stateful<gpui::Div> {
         self.toggle_row(
             "settings_window_use_font_ligatures",
-            "Use font ligatures",
+            crate::tr!("ui.use_font_ligatures_98532c"),
             self.use_font_ligatures,
             theme,
         )

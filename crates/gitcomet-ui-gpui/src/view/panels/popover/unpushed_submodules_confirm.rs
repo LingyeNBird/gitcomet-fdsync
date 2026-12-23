@@ -76,7 +76,7 @@ pub(super) fn panel(
         .items_center()
         .gap_1()
         .child(
-            components::Button::new("unpushed_submodules_push_anyway", "Push anyway")
+            components::Button::new("unpushed_submodules_push_anyway", crate::tr!("ui.push_anyway_5cf7b1"))
                 .style(components::ButtonStyle::Outlined)
                 .on_click(theme, cx, answer(UnpushedSubmodulesAnswer::PushAnyway)),
         )

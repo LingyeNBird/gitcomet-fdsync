@@ -18,7 +18,7 @@ fn model_for_local_file_link(
     load_remote_image_url: Option<&str>,
 ) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("File".into()),
+        ContextMenuItem::Header(crate::tr!("ui.file_2c3caf").into()),
         // A repository path, so it reads the same on every platform.
         ContextMenuItem::Label(path.to_string_lossy().replace('\\', "/").into()),
         ContextMenuItem::Separator,
@@ -26,7 +26,7 @@ fn model_for_local_file_link(
     if let Some(image_url) = load_remote_image_url {
         items.extend([
             ContextMenuItem::Entry {
-                label: "Load image".into(),
+                label: crate::tr!("ui.load_image_5ea67c"),
                 icon: Some("icons/refresh.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -41,7 +41,7 @@ fn model_for_local_file_link(
         label: format!("Open in {}", crate::view::product_name()).into(),
         icon: Some("icons/file.svg".into()),
         shortcut: None,
-        disabled_reason: (missing).then_some("The linked file could not be found.".into()),
+        disabled_reason: (missing).then_some(crate::tr!("ui.the_linked_file_could_not_be_found_24990f")),
         action: Box::new(match source {
             LocalFileLinkSource::Version(source) => ContextMenuAction::OpenFileContent {
                 repo_id,

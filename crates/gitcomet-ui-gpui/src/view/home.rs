@@ -57,11 +57,11 @@ impl HomeRows {
 }
 
 struct HomeColumn {
-    title: &'static str,
+    title: SharedString,
     frame_id: &'static str,
     list_id: &'static str,
     scrollbar_id: &'static str,
-    empty_text: &'static str,
+    empty_text: SharedString,
 }
 
 type HomeRowsRenderer = fn(
@@ -99,12 +99,18 @@ pub(super) fn home_workspaces(cx: &App, own: Option<WorkspaceId>) -> Vec<Workspa
     workspaces
 }
 
-/// Pinned repositories first, then recents, each listed once.
+/// Pinned repositories first, then recents, then active `fdsync`-managed
+/// worktrees on disk, each listed once.
 pub(super) fn home_repositories(pinned: &[PathBuf], recent: &[PathBuf]) -> Vec<PathBuf> {
     let mut repositories = pinned.to_vec();
     for path in recent {
         if !repositories.contains(path) {
             repositories.push(path.clone());
+        }
+    }
+    for path in gitcomet_core::fdsync::active_existing_worktrees() {
+        if !repositories.contains(&path) {
+            repositories.push(path);
         }
     }
     repositories
@@ -161,7 +167,7 @@ impl HomeView {
         let search_input = cx.new(|cx| {
             components::TextInput::new(
                 components::TextInputOptions {
-                    placeholder: "Search workspaces and repositories".into(),
+                    placeholder: crate::tr!("ui.search_workspaces_and_repositories_1d83bd"),
                     // Tab walks the results.
                     tab: components::TextInputTab::Report,
                     ..Default::default()
@@ -223,7 +229,7 @@ impl HomeView {
         self.selected = None;
     }
 
-    fn section(title: &'static str, theme: AppTheme) -> gpui::Div {
+    fn section(title: SharedString, theme: AppTheme) -> gpui::Div {
         div()
             .pt(px(8.0))
             .pb(px(4.0))
@@ -248,7 +254,7 @@ impl HomeView {
             .bg(theme.colors.surface.panel)
     }
 
-    fn empty(text: &'static str, theme: AppTheme) -> gpui::Div {
+    fn empty(text: SharedString, theme: AppTheme) -> gpui::Div {
         div()
             .px(px(8.0))
             .py(px(8.0))
@@ -597,7 +603,7 @@ impl HomeView {
                         });
                     (
                         "home_workspace_remove",
-                        SharedString::from("Delete workspace"),
+                        crate::tr!("ui.delete_workspace_bc2cf9"),
                         on_remove,
                     )
                 });
@@ -663,6 +669,9 @@ impl HomeView {
                     )
                 };
                 let pinned = this.pinned_repos.contains(&path);
+                let in_recents = this.recent_repos.contains(&path);
+                let is_fdsync = gitcomet_core::fdsync::is_managed_worktree(&path);
+                let is_dropped = gitcomet_core::fdsync::is_dropped_worktree(&path);
                 let submodule = names.is_submodule(&path);
                 let detail = div()
                     .id("home_repository_path")
@@ -670,7 +679,23 @@ impl HomeView {
                     .min_w_0()
                     .overflow_hidden()
                     .when(pinned, |row| {
-                        row.child(div().flex_none().child("Pinned · "))
+                        row.child(div().flex_none().child(crate::tr!("ui.pinned_0c006c")))
+                    })
+                    .when(is_fdsync, |row| {
+                        row.child(
+                            div()
+                                .flex_none()
+                                .text_color(theme.colors.accent.foreground)
+                                .child("fdsync · "),
+                        )
+                    })
+                    .when(is_dropped, |row| {
+                        row.child(
+                            div()
+                                .flex_none()
+                                .text_color(theme.colors.status.warning.foreground)
+                                .child(crate::tr!("ui.no_repository_dropped_e58897")),
+                        )
                     })
                     .child(
                         div()
@@ -690,23 +715,26 @@ impl HomeView {
                 .into_any_element();
                 let row_id: SharedString =
                     format!("home_recent_{}", session::path_storage_key(&path)).into();
-                let remove_path = path.clone();
-                let on_remove: Arc<components::OnRemoveFn<Self>> =
-                    Arc::new(move |this: &mut Self, _ix, _window, cx| {
-                        this.remove_repository(&remove_path, cx);
-                    });
-                let tooltip = if pinned {
-                    "Unpin and remove from recent repositories"
-                } else {
-                    "Remove from recent repositories"
-                };
+                let remove = (pinned || in_recents).then(|| {
+                    let remove_path = path.clone();
+                    let on_remove: Arc<components::OnRemoveFn<Self>> =
+                        Arc::new(move |this: &mut Self, _ix, _window, cx| {
+                            this.remove_repository(&remove_path, cx);
+                        });
+                    let tooltip = if pinned {
+                        crate::tr!("core_tables.home_unpin_and_remove")
+                    } else {
+                        crate::tr!("core_tables.home_remove_from_recent")
+                    };
+                    ("home_recent_remove", tooltip, on_remove)
+                });
                 let trailing = this.row_trailing(
                     row_id.clone(),
                     ix,
                     selected,
                     theme,
                     scale,
-                    Some(("home_recent_remove", tooltip.into(), on_remove)),
+                    remove,
                     cx,
                 );
                 Self::row(row_id, badge, (name, detail), selected, trailing, theme)
@@ -778,14 +806,14 @@ impl Render for HomeView {
         let filtering = !self.search_query.trim().is_empty();
         let workspaces_column = self.column(
             HomeColumn {
-                title: "Workspaces",
+                title: crate::tr!("core_tables.home_workspaces"),
                 frame_id: "home_workspaces_list",
                 list_id: "home_workspaces_rows",
                 scrollbar_id: "home_workspaces_scrollbar",
                 empty_text: if filtering {
-                    "No matching workspaces."
+                    crate::tr!("core_tables.home_no_matching_workspaces")
                 } else {
-                    "No saved workspaces."
+                    crate::tr!("core_tables.home_no_saved_workspaces")
                 },
             },
             self.rows.workspaces.len(),
@@ -798,14 +826,14 @@ impl Render for HomeView {
         );
         let repositories_column = self.column(
             HomeColumn {
-                title: "Recent repositories",
+                title: crate::tr!("core_tables.home_recent_repositories"),
                 frame_id: "home_recent_list",
                 list_id: "home_recent_rows",
                 scrollbar_id: "home_recent_scrollbar",
                 empty_text: if filtering {
-                    "No matching repositories."
+                    crate::tr!("core_tables.home_no_matching_repositories")
                 } else {
-                    "No recent repositories."
+                    crate::tr!("core_tables.home_no_recent_repositories")
                 },
             },
             self.rows.repositories.len(),
@@ -894,13 +922,13 @@ impl GitCometView {
 
         let open_button = components::interstitial_cta_button(
             "home_open_repo",
-            "Open Repository",
+            crate::tr!("ui.open_repository_788100"),
             "icons/folder.svg",
             true,
             theme,
             cta_scale,
         )
-        .gitcomet_tooltip(theme, "Open an existing repository".into())
+        .gitcomet_tooltip(theme, crate::tr!("ui.open_an_existing_repository_3f79e3"))
         .on_activate(
             false,
             controls::ControlActivation::Action,
@@ -913,13 +941,13 @@ impl GitCometView {
             let last_bounds_for_click = Rc::clone(&last_bounds);
             let button = components::interstitial_cta_button(
                 "home_clone_repo",
-                "Clone Repository",
+                crate::tr!("ui.clone_repository_6d15c0"),
                 "icons/cloud.svg",
                 false,
                 theme,
                 cta_scale,
             )
-            .gitcomet_tooltip(theme, "Clone a repository from a URL".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.clone_a_repository_from_a_url_42b307"))
             .on_activate(
                 false,
                 controls::ControlActivation::Action,
@@ -941,13 +969,20 @@ impl GitCometView {
         let init_button = (!self.blocks_repository_management_actions()).then(|| {
             components::interstitial_cta_button(
                 "home_init_repo",
-                "Initialize Repository",
+                crate::tr!("ui.initialize_repository_2d2c96"),
                 "icons/git_branch.svg",
                 false,
                 theme,
                 cta_scale,
             )
-            .gitcomet_tooltip(theme, "Create a new repository in a folder".into())
+            .gitcomet_tooltip(
+                theme,
+                if gitcomet_core::fdsync::should_use_fdsync_git() {
+                    crate::tr!("core_tables.home_init_fdsync_tooltip")
+                } else {
+                    crate::tr!("core_tables.home_init_default_tooltip")
+                },
+            )
             .on_activate(
                 false,
                 controls::ControlActivation::Action,
@@ -964,9 +999,7 @@ impl GitCometView {
                         .text_size(theme.ui_text(11.0))
                         .text_color(colors.muted)
                         .text_center()
-                        .child(
-                            "Native folder picker unavailable. Enter a repository path manually.",
-                        ),
+                        .child(crate::tr!("core_tables.home_native_picker_unavailable")),
                 )
                 .child(self.open_repo_panel(cx))
         });

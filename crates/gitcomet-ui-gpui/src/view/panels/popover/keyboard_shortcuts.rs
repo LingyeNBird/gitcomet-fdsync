@@ -347,7 +347,7 @@ fn row(
             div()
                 .text_size(theme.ui_text(11.0))
                 .text_color(theme.colors.foreground.disabled)
-                .child("or")
+                .child(crate::tr!("ui.or_175835"))
                 .into_any_element()
         });
         separator.into_iter().chain(std::iter::once(
@@ -419,7 +419,7 @@ fn rows(
             .debug_selector(|| "shortcut_help_empty".to_string())
             .p(p(32.0))
             .font_weight(FontWeight::BOLD)
-            .child("No shortcuts found")
+            .child(crate::tr!("ui.no_shortcuts_found_e911a6"))
             .into_any_element();
     }
     gpui::list(

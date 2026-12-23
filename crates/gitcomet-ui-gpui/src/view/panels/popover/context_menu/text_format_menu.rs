@@ -17,9 +17,9 @@ pub(super) fn model(
         TextFormatMenuSection::Image(ImageMenu::Zoom) => {
             use crate::view::image_preview::Zoom;
             let mut items = vec![
-                ContextMenuItem::Header("Image zoom".into()),
+                ContextMenuItem::Header(crate::tr!("ui.image_zoom_036a76").into()),
                 ContextMenuItem::Entry {
-                    label: "Fit".into(),
+                    label: crate::tr!("ui.fit_dab564"),
                     icon: None,
                     shortcut: Some("0".into()),
                     disabled_reason: None,
@@ -48,7 +48,7 @@ pub(super) fn model(
         TextFormatMenuSection::Encoding => match pane.text_encoding_menu_state() {
             Some(state) => encoding_model(&state),
             None => {
-                ContextMenuModel::new(vec![ContextMenuItem::Label("No file text is shown".into())])
+                ContextMenuModel::new(vec![ContextMenuItem::Label(crate::tr!("ui.no_file_text_is_shown_bd221c").into())])
             }
         },
         TextFormatMenuSection::TabSize => {
@@ -76,7 +76,7 @@ pub(super) fn model(
 fn image_sampling_model(prefs: crate::view::image_preview::Preferences) -> ContextMenuModel {
     use crate::view::image_preview::SamplingChoice;
     let mut items = vec![
-        ContextMenuItem::Header("Image sampling".into()),
+        ContextMenuItem::Header(crate::tr!("ui.image_sampling_f839d2").into()),
         ContextMenuItem::Description(
             "Auto uses nearest neighbor at 300% and above. 100% preserves original pixels.".into(),
         ),
@@ -90,7 +90,7 @@ fn image_sampling_model(prefs: crate::view::image_preview::Preferences) -> Conte
     };
     items.extend(SamplingChoice::modes().map(entry));
     items.push(ContextMenuItem::Separator);
-    items.push(ContextMenuItem::Header("Smooth filter".into()));
+    items.push(ContextMenuItem::Header(crate::tr!("ui.smooth_filter_af94dd").into()));
     items.extend(SamplingChoice::filters().map(entry));
     ContextMenuModel::new(items)
 }
@@ -103,7 +103,7 @@ fn encoding_model(state: &TextEncodingMenuState) -> ContextMenuModel {
     if state.editor && state.unsaved {
         return unsaved_encoding_model(state);
     }
-    let mut items = vec![ContextMenuItem::Header("Reopen with encoding".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.reopen_with_encoding_a06804").into())];
     if state.stored_as_utf8 {
         items.push(ContextMenuItem::Description(
             "Git stores this file as UTF-8 (working-tree-encoding); the choice applies to the working-tree file."
@@ -152,7 +152,7 @@ fn unsaved_encoding_model(state: &TextEncodingMenuState) -> ContextMenuModel {
     use gitcomet_core::text_format::TextFormat;
 
     let mut items = vec![
-        ContextMenuItem::Header("Save with encoding".into()),
+        ContextMenuItem::Header(crate::tr!("ui.save_with_encoding_6a74f2").into()),
         ContextMenuItem::Description(
             "Unsaved edits are written in the encoding you pick. Discard them to reopen the file in another encoding."
                 .into(),
@@ -248,8 +248,8 @@ fn save_with_items(state: &TextEncodingMenuState) -> Vec<ContextMenuItem> {
     }
     let mut items = vec![
         ContextMenuItem::Separator,
-        ContextMenuItem::Header("Save with encoding".into()),
-        ContextMenuItem::Description("Converts the file the next time it is saved.".into()),
+        ContextMenuItem::Header(crate::tr!("ui.save_with_encoding_6a74f2").into()),
+        ContextMenuItem::Description(crate::tr!("ui.converts_the_file_the_next_time_it_i_396eff").into()),
     ];
     items.extend(
         formats
@@ -278,7 +278,7 @@ fn remember_items(state: &TextEncodingMenuState, chosen: TextEncoding) -> Vec<Co
     let display_label = chosen.git_label();
     let mut items = vec![
         ContextMenuItem::Separator,
-        ContextMenuItem::Header("Save to .gitattributes".into()),
+        ContextMenuItem::Header(crate::tr!("ui.save_to_gitattributes_319c1f").into()),
         ContextMenuItem::Description(
             format!(
                 "encoding= only changes how {} and git-gui show the file.",
@@ -332,7 +332,7 @@ fn working_tree_encoding_label(encoding: TextEncoding, had_bom: bool) -> Option<
 
 fn tab_size_model(current: u8, chosen: Option<u8>, default: u8) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("Tab size".into()),
+        ContextMenuItem::Header(crate::tr!("ui.tab_size_f55f74").into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
             label: format!("Default ({default})").into(),
@@ -364,7 +364,7 @@ fn tab_size_model(current: u8, chosen: Option<u8>, default: u8) -> ContextMenuMo
 
 fn line_ending_model(editable: bool, policy: SharedString) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("Line endings".into()),
+        ContextMenuItem::Header(crate::tr!("ui.line_endings_68c737").into()),
         ContextMenuItem::Description(policy.to_string().into()),
     ];
     if editable {

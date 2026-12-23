@@ -27,7 +27,7 @@ pub(super) fn panel(
         .render(
             theme,
             dialog_cancel_button("reset_cancel", "reset_cancel_hint", theme, cx),
-            components::Button::new("reset_go", "Reset")
+            components::Button::new("reset_go", crate::tr!("ui.reset_44c57a"))
                 .style(components::ButtonStyle::Filled)
                 .on_click(theme, cx, move |this, _e, _w, cx| {
                     this.store.dispatch(Msg::Reset {

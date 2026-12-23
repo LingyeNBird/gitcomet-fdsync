@@ -88,6 +88,9 @@ pub(super) fn git_subcommand(
     strict: bool,
 ) -> Option<(&str, std::process::CommandArgs<'_>)> {
     let mut args = cmd.get_args();
+    if gitcomet_core::process::is_fdsync_git_command(cmd) {
+        args.next()?;
+    }
     while let Some(arg) = args.next() {
         match arg.to_str()? {
             "-C" | "-c" | "--git-dir" | "--work-tree" | "--namespace" => {

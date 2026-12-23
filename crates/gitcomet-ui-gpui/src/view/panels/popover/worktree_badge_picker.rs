@@ -285,7 +285,7 @@ pub(super) fn panel(
             .tooltip_host(this.tooltip_host.clone())
             // Only reachable when the repo is gone: the create row always
             // matches, so a present repo never yields an empty list.
-            .empty_text("No repository")
+            .empty_text(crate::tr!("ui.no_repository_5bd563"))
             .max_height(scaled_px(components::PICKER_LIST_MAX_HEIGHT_PX))
             .selected_index(
                 // While a row menu is open the arrow keys walk its entries, so

@@ -352,6 +352,39 @@ pub fn git_command() -> Command {
     git_command_for_preference(&current_git_executable_preference())
 }
 
+/// Whether `command` invokes Git through the `fdsync git` wrapper.
+pub fn is_fdsync_git_command(command: &Command) -> bool {
+    crate::fdsync::program_is_fdsync(command.get_program())
+        && command
+            .get_args()
+            .next()
+            .is_some_and(|arg| arg == OsStr::new("git"))
+}
+
+/// Build an `fdsync git <subcommand>` command with UTF-8 English locale
+/// environment and without leading `-c` flags before `<subcommand>`, so
+/// `fdsync`'s first-class `init` and `clone` handlers match reliably.
+pub fn fdsync_git_subcommand_command(subcommand: &str) -> Option<Command> {
+    if !matches!(
+        current_git_executable_preference(),
+        GitExecutablePreference::SystemPath
+    ) || !crate::fdsync::should_use_fdsync_git()
+    {
+        return None;
+    }
+    let fdsync = crate::fdsync::fdsync_executable()?;
+    let mut command = background_command(fdsync);
+    command.arg("git").arg(subcommand);
+    let inherited: Vec<_> = std::env::vars_os().collect();
+    for (name, value) in git_locale_env(&inherited, utf8_locale) {
+        match value {
+            Some(value) => command.env(name, value),
+            None => command.env_remove(name),
+        };
+    }
+    Some(command)
+}
+
 pub fn current_git_runtime() -> GitRuntimeState {
     git_runtime_slot()
         .read()
@@ -415,7 +448,16 @@ pub fn normalize_git_executable_path(path: PathBuf) -> PathBuf {
 }
 
 pub(crate) fn git_command_for_preference(preference: &GitExecutablePreference) -> Command {
-    let mut command = background_command(preference.command_program());
+    let mut command = if matches!(preference, GitExecutablePreference::SystemPath)
+        && crate::fdsync::should_use_fdsync_git()
+        && let Some(fdsync) = crate::fdsync::fdsync_executable()
+    {
+        let mut cmd = background_command(fdsync);
+        cmd.arg("git");
+        cmd
+    } else {
+        background_command(preference.command_program())
+    };
     // Repository config must not enable `ext::`, which runs an arbitrary
     // command. Set in the one constructor so no call site can forget it.
     command.arg("-c").arg("protocol.ext.allow=never");

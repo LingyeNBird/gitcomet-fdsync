@@ -532,9 +532,9 @@ pub(in crate::view::panels::popover) fn panel(
         )))
         // Create branch asks for its source first, so a name handed over
         // from there stays in the second field.
-        .section(input_label(theme, "Start point"))
+        .section(input_label(theme, crate::tr!("ui.start_point_4785df")))
         .section(field(&form.start_point))
-        .section(input_label(theme, "Name"))
+        .section(input_label(theme, crate::tr!("ui.name_709a23")))
         .section(field(&form.name));
     dialog = dialog.section(form_box(
         "git_flow_start_worktree",

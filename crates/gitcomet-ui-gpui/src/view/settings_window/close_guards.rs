@@ -94,7 +94,7 @@ impl Render for SettingsClosePrompt {
                     .justify_end()
                     .gap_2()
                     .child(
-                        components::Button::new("settings_close_cancel", "Cancel").on_click(
+                        components::Button::new("settings_close_cancel", crate::tr!("ui.cancel_77dfd2")).on_click(
                             self.theme,
                             cx,
                             move |_, _, window, cx| {

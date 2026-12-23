@@ -18,7 +18,7 @@ fn annex_missing(state: &AppState) -> bool {
 }
 
 fn install_reason(missing: bool) -> Option<SharedString> {
-    missing.then_some("Install git-annex where Git can find it first.".into())
+    missing.then_some(crate::tr!("ui.install_git_annex_where_git_can_find_e309b0"))
 }
 
 fn label(text: &str, missing: bool) -> SharedString {
@@ -76,7 +76,7 @@ fn network_entry(
         shortcut: None,
         disabled_reason: install_reason(missing).or_else(|| {
             repo.large_file_command_busy(&command)
-                .then_some("Wait for the current git-annex operation to finish.".into())
+                .then_some(crate::tr!("ui.wait_for_the_current_git_annex_opera_13747f"))
         }),
         action: Box::new(ContextMenuAction::RunLargeFileCommand {
             repo_id: repo.id,
@@ -248,7 +248,7 @@ pub(super) fn status_file_items(
         None => {}
     }
     if !items.is_empty() {
-        items.insert(0, ContextMenuItem::Label("git-annex".into()));
+        items.insert(0, ContextMenuItem::Label(crate::tr!("ui.git_annex_a84729").into()));
     }
     items
 }
@@ -326,7 +326,7 @@ pub(super) fn section_model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuM
     let state = &this.state;
     let missing = annex_missing(state);
     let repo = state.repos.iter().find(|repo| repo.id == repo_id);
-    let mut items = vec![ContextMenuItem::Header("git-annex".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.git_annex_a84729").into())];
     let Some(support) = repo.and_then(support) else {
         return ContextMenuModel::new(items);
     };
@@ -505,7 +505,7 @@ pub(super) fn repository_model(
         })
         .cloned();
     let Some(target) = target else {
-        return ContextMenuModel::new(vec![ContextMenuItem::Header("Repository".into())]);
+        return ContextMenuModel::new(vec![ContextMenuItem::Header(crate::tr!("ui.repository_312386").into())]);
     };
     let mut items = vec![
         ContextMenuItem::Header(target.display_description().into()),

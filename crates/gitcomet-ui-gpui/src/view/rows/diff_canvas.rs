@@ -214,8 +214,8 @@ impl StageGutterSpec {
 
     pub(super) fn tooltip(self) -> SharedString {
         match self.area {
-            DiffArea::Unstaged => SharedString::from("Stage line"),
-            DiffArea::Staged => SharedString::from("Unstage line"),
+            DiffArea::Unstaged => crate::tr!("ui.stage_line_b7b8ba"),
+            DiffArea::Staged => crate::tr!("ui.unstage_line_a25afd"),
         }
     }
 }

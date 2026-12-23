@@ -16,21 +16,21 @@ pub(super) fn model(
 
     let items = vec![
         ContextMenuItem::Entry {
-            label: "Copy".into(),
+            label: crate::tr!("ui.copy_af74f7"),
             icon: None,
             shortcut: Some(secondary_shortcut("C").into()),
-            disabled_reason: (!has_selection).then_some("Select text in the result first.".into()),
+            disabled_reason: (!has_selection).then_some(crate::tr!("ui.select_text_in_the_result_first_4f5757")),
             action: Box::new(ContextMenuAction::copy_text("Selected text", copy_text)),
         },
         ContextMenuItem::Entry {
-            label: "Cut".into(),
+            label: crate::tr!("ui.cut_38d13b"),
             icon: None,
             shortcut: Some(secondary_shortcut("X").into()),
-            disabled_reason: (!has_selection).then_some("Select text in the result first.".into()),
+            disabled_reason: (!has_selection).then_some(crate::tr!("ui.select_text_in_the_result_first_4f5757")),
             action: Box::new(ContextMenuAction::ConflictResolverOutputCut { text: cut_text }),
         },
         ContextMenuItem::Entry {
-            label: "Paste".into(),
+            label: crate::tr!("ui.paste_db2483"),
             icon: None,
             shortcut: Some(secondary_shortcut("V").into()),
             disabled_reason: None,

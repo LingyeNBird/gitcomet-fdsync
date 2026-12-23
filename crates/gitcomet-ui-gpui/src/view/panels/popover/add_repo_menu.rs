@@ -51,7 +51,7 @@ pub(super) fn model() -> ContextMenuModel {
     for entry in ENTRIES {
         debug_selectors.insert(items.len(), format!("add_repo_menu_{}", entry.id).into());
         items.push(ContextMenuItem::Entry {
-            label: entry.label.into(),
+            label: crate::menu_labels::tr_menu_label(entry.label),
             icon: Some(entry.icon.into()),
             shortcut: entry.shortcut.label().map(SharedString::from),
             disabled_reason: None,

@@ -39,7 +39,7 @@ pub(super) fn panel(
             theme,
             cx,
         ),
-        components::Button::new("discard_folder_changes_go", "Discard")
+        components::Button::new("discard_folder_changes_go", crate::tr!("ui.discard_36fff6"))
             .style(components::ButtonStyle::Danger)
             .disabled_when(
                 count == 0,

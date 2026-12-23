@@ -75,7 +75,7 @@ pub(in crate::view::panels::popover) fn create_branch_row(
                 div()
                     .text_size(theme.ui_text(12.0))
                     .text_color(theme.colors.foreground.secondary)
-                    .child("Git Flow"),
+                    .child(crate::tr!("ui.git_flow_bef46b")),
             )
             .child(pills),
     )

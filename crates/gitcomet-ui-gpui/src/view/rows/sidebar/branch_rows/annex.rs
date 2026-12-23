@@ -48,7 +48,7 @@ impl SidebarPaneView {
             .child(ctx.section_actions(this, ix, &fold.collapse_key, cx))
             .gitcomet_tooltip(
                 theme,
-                "git-annex repositories and special remotes (right-click for sync, remotes and more)".into(),
+                crate::tr!("ui.git_annex_repositories_and_special_r_ca47cf"),
             )
             .on_activate(
                 false,

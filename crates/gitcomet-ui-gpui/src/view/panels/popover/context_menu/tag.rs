@@ -19,7 +19,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId, commit_id: &CommitId) -
             return ContextMenuModel::new(vec![
                 ContextMenuItem::Header(format!("Tags on {short}").into()),
                 ContextMenuItem::Separator,
-                ContextMenuItem::Label("Loading tags…".into()),
+                ContextMenuItem::Label(crate::tr!("ui.loading_tags_0bedd4").into()),
             ]);
         }
         None => None,
@@ -108,7 +108,7 @@ fn tag_names_model(
 ) -> ContextMenuModel {
     let mut items = vec![ContextMenuItem::Header(title.into())];
     if tag_names.is_empty() {
-        items.push(ContextMenuItem::Label("No tags".into()));
+        items.push(ContextMenuItem::Label(crate::tr!("ui.no_tags_ea3d32").into()));
         return ContextMenuModel::new(items);
     }
 

@@ -107,25 +107,27 @@ pub fn has_service_owned_git_component(path: &[u8]) -> bool {
 /// `gitdir:` file points at (linked worktrees, submodules).
 pub fn resolved_git_dir(workdir: &Path) -> Option<PathBuf> {
     let dot_git = workdir.join(".git");
-    let metadata = std::fs::metadata(&dot_git).ok()?;
-    if metadata.is_dir() {
-        return Some(dot_git);
+    if let Ok(metadata) = std::fs::metadata(&dot_git) {
+        if metadata.is_dir() {
+            return Some(dot_git);
+        }
+        if !metadata.is_file() {
+            return None;
+        }
+        let contents = std::fs::read_to_string(&dot_git).ok()?;
+        let target = contents
+            .lines()
+            .next()?
+            .trim()
+            .strip_prefix("gitdir:")?
+            .trim();
+        if target.is_empty() {
+            return None;
+        }
+        let target = canonicalize_or_original(workdir.join(target));
+        return target.is_dir().then_some(target);
     }
-    if !metadata.is_file() {
-        return None;
-    }
-    let contents = std::fs::read_to_string(&dot_git).ok()?;
-    let target = contents
-        .lines()
-        .next()?
-        .trim()
-        .strip_prefix("gitdir:")?
-        .trim();
-    if target.is_empty() {
-        return None;
-    }
-    let target = canonicalize_or_original(workdir.join(target));
-    target.is_dir().then_some(target)
+    crate::fdsync::active_git_dir_for_worktree(workdir)
 }
 
 /// When a workdir path ends with ".git" and contains a `.git` entry (e.g.

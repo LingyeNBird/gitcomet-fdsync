@@ -12,7 +12,7 @@ pub(super) fn model(cx: &gpui::Context<PopoverHost>) -> ContextMenuModel {
 fn model_for(zoomed: Option<u32>, default_percent: u32) -> ContextMenuModel {
     let current = zoomed.unwrap_or(default_percent);
     let mut items = vec![
-        ContextMenuItem::Header("Zoom".into()),
+        ContextMenuItem::Header(crate::tr!("ui.zoom_9b3cbe").into()),
         ContextMenuItem::Separator,
     ];
     items.extend(
@@ -35,7 +35,7 @@ fn model_for(zoomed: Option<u32>, default_percent: u32) -> ContextMenuModel {
         icon: None,
         shortcut: None,
         disabled_reason: (zoomed.is_none())
-            .then_some("This window already uses the default zoom.".into()),
+            .then_some(crate::tr!("ui.this_window_already_uses_the_default_1e1f55")),
         action: Box::new(ContextMenuAction::SetUiScale { percent: None }),
     });
     ContextMenuModel::new(items)

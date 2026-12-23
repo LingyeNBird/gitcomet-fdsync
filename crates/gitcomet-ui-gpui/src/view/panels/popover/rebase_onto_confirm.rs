@@ -31,7 +31,7 @@ pub(super) fn panel(
         .render(
             theme,
             dialog_cancel_button("rebase_onto_cancel", "rebase_onto_cancel_hint", theme, cx),
-            components::Button::new("rebase_onto_go", "Rebase")
+            components::Button::new("rebase_onto_go", crate::tr!("ui.rebase_95695a"))
                 .disabled_reason(disabled_reason)
                 .focus_handle(this.rebase_onto_submit_focus_handle.clone())
                 .separated_end_slot(super::hotkey_hint(theme, "rebase_onto_go_hint", "Enter"))

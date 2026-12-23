@@ -102,7 +102,7 @@ pub(super) fn model(
 
     if is_conflicted {
         items.push(ContextMenuItem::Entry {
-            label: "Resolve conflicts".into(),
+            label: crate::tr!("ui.resolve_conflicts_ac1e2b"),
             icon: Some("icons/pencil.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -122,7 +122,7 @@ pub(super) fn model(
     }
 
     items.push(ContextMenuItem::Entry {
-        label: "Open file".into(),
+        label: crate::tr!("ui.open_file_f11b87"),
         icon: Some("icons/file.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -150,7 +150,7 @@ pub(super) fn model(
         .file_edits_are_unsaved_for(repo_id, path)
     {
         items.push(ContextMenuItem::Entry {
-            label: "Discard unsaved edits".into(),
+            label: crate::tr!("ui.discard_unsaved_edits_47c7e5"),
             icon: Some("icons/undo.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -161,7 +161,7 @@ pub(super) fn model(
         });
     }
     items.push(ContextMenuItem::Entry {
-        label: "Open file location".into(),
+        label: crate::tr!("ui.open_file_location_3e3e6f"),
         icon: Some("icons/folder.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -222,7 +222,7 @@ pub(super) fn model(
             icon: Some(crate::view::icons::STASH_ICON_PATH.into()),
             shortcut: None,
             disabled_reason: (paths.is_empty())
-                .then_some("Select at least one change to stash.".into()),
+                .then_some(crate::tr!("ui.select_at_least_one_change_to_stash_edd994")),
             action: Box::new(ContextMenuAction::OpenPopover {
                 kind: PopoverKind::StashPrompt(StashSeed::Selected {
                     repo_id,
@@ -292,7 +292,7 @@ pub(super) fn model(
     items.push(ContextMenuItem::Separator);
     if let Some(permalink) = repo.and_then(|repo| file_permalink(repo, path)) {
         items.push(ContextMenuItem::Entry {
-            label: "Copy file permalink".into(),
+            label: crate::tr!("ui.copy_file_permalink_225ae0"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -494,7 +494,7 @@ fn external_merge_entry(
         } else {
             file_type
                 .is_some_and(|kind| kind.is_symlink())
-                .then_some("The merge tool cannot edit symbolic links.".into())
+                .then_some(crate::tr!("ui.the_merge_tool_cannot_edit_symbolic_2e9e1a"))
         },
         action: Box::new(ContextMenuAction::LaunchMergetool {
             repo_id,
@@ -521,7 +521,7 @@ fn discard_changes_entry(
         // In the staged list, Ctrl/Cmd+U is Unstage.
         shortcut: (area == DiffArea::Unstaged).then(|| secondary_shortcut("U").into()),
         disabled_reason: conflicted_submodule
-            .then_some("Resolve the submodule conflict before discarding changes.".into()),
+            .then_some(crate::tr!("ui.resolve_the_submodule_conflict_befor_35638a")),
         action: Box::new(ContextMenuAction::DiscardWorktreeChangesSelectionOrPath {
             repo_id,
             area,
@@ -545,7 +545,7 @@ fn submodule_status_model(
 ) -> ContextMenuModel {
     let discard_selection =
         super::discard_changes_confirm::discard_takes_selection(area, paths, path);
-    let mut items = vec![ContextMenuItem::Header("Submodule".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.submodule_a96555").into())];
     items.push(ContextMenuItem::Label(path.display().to_string().into()));
     if let Some(status_label) = submodule::status_label(&submodule_menu_state) {
         items.push(ContextMenuItem::Label(status_label.into()));
@@ -553,7 +553,7 @@ fn submodule_status_model(
     items.push(ContextMenuItem::Separator);
 
     items.push(ContextMenuItem::Entry {
-        label: "Open submodule".into(),
+        label: crate::tr!("ui.open_submodule_b45598"),
         icon: Some(crate::view::icons::SUBMODULE_ICON_PATH.into()),
         shortcut: None,
         disabled_reason: submodule_menu_state.disabled_reason(),
@@ -563,7 +563,7 @@ fn submodule_status_model(
     });
     if this.external_editor_available() {
         items.push(ContextMenuItem::Entry {
-            label: "Open in code editor".into(),
+            label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
             icon: Some("icons/open_external.svg".into()),
             shortcut: Some(secondary_shortcut("E").into()),
             disabled_reason: submodule_menu_state.disabled_reason(),
@@ -575,7 +575,7 @@ fn submodule_status_model(
     }
     if submodule_menu_state.show_load {
         items.push(ContextMenuItem::Entry {
-            label: "Load submodule".into(),
+            label: crate::tr!("ui.load_submodule_bf0322"),
             icon: Some("icons/plus.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -586,7 +586,7 @@ fn submodule_status_model(
         });
     }
     items.push(ContextMenuItem::Entry {
-        label: "Change pointer".into(),
+        label: crate::tr!("ui.change_pointer_e626f6"),
         icon: Some("icons/swap.svg".into()),
         shortcut: None,
         disabled_reason: submodule_menu_state.disabled_reason(),
@@ -600,7 +600,7 @@ fn submodule_status_model(
         }),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Remove".into(),
+        label: crate::tr!("ui.remove_e96390"),
         icon: Some("icons/trash.svg".into()),
         shortcut: None,
         disabled_reason: None,

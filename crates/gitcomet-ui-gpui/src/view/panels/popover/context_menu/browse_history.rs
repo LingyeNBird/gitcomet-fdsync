@@ -9,10 +9,10 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
         .map(|r| r.navigation.browse_history.clone())
         .unwrap_or_default();
 
-    let mut items = vec![ContextMenuItem::Header("Browsing history".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.browsing_history_8c8707").into())];
     let mut tooltips = FxHashMap::with_capacity_and_hasher(history.len(), Default::default());
     if history.is_empty() {
-        items.push(ContextMenuItem::Label("No browsed commits yet.".into()));
+        items.push(ContextMenuItem::Label(crate::tr!("ui.no_browsed_commits_yet_5962db").into()));
     }
     for commit_id in &history {
         let sha = commit_id.as_ref().to_string();
@@ -52,7 +52,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
 
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Exit file browsing".into(),
+        label: crate::tr!("ui.exit_file_browsing_d6b8b2"),
         icon: Some("icons/undo.svg".into()),
         shortcut: None,
         disabled_reason: None,

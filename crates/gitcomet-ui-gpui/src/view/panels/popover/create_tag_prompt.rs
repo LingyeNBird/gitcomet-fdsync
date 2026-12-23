@@ -34,7 +34,7 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(420.0))
-        .child(popover_title(theme, "Create tag"))
+        .child(popover_title(theme, crate::tr!("ui.create_tag_d1f343")))
         .child(super::popover_rule(theme))
         .child(super::popover_detail(theme, format!("Target: {target}")))
         .child(
@@ -68,7 +68,7 @@ pub(super) fn panel(
                 .pb_1()
                 .text_size(theme.ui_text(12.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Annotated tags can be GPG signed and include a message"),
+                .child(crate::tr!("ui.annotated_tags_can_be_gpg_signed_and_b06ec2")),
         )
         .when(annotated, |panel| {
             panel
@@ -79,7 +79,7 @@ pub(super) fn panel(
                         .pt_1()
                         .text_size(theme.ui_text(12.0))
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Annotation message"),
+                        .child(crate::tr!("ui.annotation_message_7cbab4")),
                 )
                 .child(
                     div().px_2().pb_1().w_full().min_w(px(0.0)).child(
@@ -104,7 +104,7 @@ pub(super) fn panel(
                         }),
                 )
                 .child(
-                    components::Button::new("create_tag_go", "Create")
+                    components::Button::new("create_tag_go", crate::tr!("ui.create_6e157c"))
                         .focus_handle(this.create_tag_focus.submit.clone())
                         .separated_end_slot(super::hotkey_hint(
                             theme,

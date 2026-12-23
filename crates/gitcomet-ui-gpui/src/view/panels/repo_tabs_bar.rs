@@ -134,6 +134,8 @@ const REPO_TAB_DRAG_SCROLL_MAX_STEP: Duration = Duration::from_millis(50);
 const REPO_TAB_FONT_SIZE_PX: f32 = 13.0;
 const REPO_TAB_CONTENT_HEIGHT_PX: f32 = 18.0;
 const REPO_TAB_STATUS_SIZE_PX: f32 = components::REPOSITORY_BADGE_SIZE_PX;
+/// Width reserved for the compact `fdsync` pill badge on managed repo tabs.
+const REPO_TAB_FDSYNC_BADGE_WIDTH_PX: f32 = 42.0;
 /// An extension's status icon, drawn inside the box its edge keeps for it.
 const REPO_TAB_STATUS_ICON_SIZE_PX: f32 = 14.0;
 const REPO_TAB_LABEL_GAP_PX: f32 = 6.0;
@@ -518,6 +520,9 @@ impl RepoTabsBarView {
                 + repo_tab_text_width(suffix.clone(), in_shared_tab, window);
             suffix
         });
+        if gitcomet_core::fdsync::is_managed_worktree(&repo.spec.workdir) {
+            width += px(REPO_TAB_LABEL_GAP_PX + REPO_TAB_FDSYNC_BADGE_WIDTH_PX);
+        }
         if self.open_terminal_repo_ids.contains(&repo.id) {
             width += px(REPO_TAB_LABEL_GAP_PX + REPO_TAB_STATUS_SIZE_PX);
         }
@@ -1419,6 +1424,30 @@ impl RepoTabsBarView {
                         .child(checkout),
                 )
             })
+            .when(
+                gitcomet_core::fdsync::is_managed_worktree(&repo.spec.workdir),
+                |d| {
+                    d.child(
+                        div()
+                            .flex_none()
+                            .debug_selector(move || format!("repo_tab_fdsync_{}", repo_id.0))
+                            .px(px(4.0))
+                            .h(px(14.0))
+                            .flex()
+                            .items_center()
+                            .rounded(px(3.0))
+                            .bg(with_alpha(
+                                theme.colors.accent.foreground,
+                                if theme.is_dark { 0.18 } else { 0.12 },
+                            ))
+                            .text_size(px(10.0))
+                            .line_height(px(12.0))
+                            .font_weight(gpui::FontWeight::MEDIUM)
+                            .text_color(theme.colors.accent.foreground)
+                            .child("fdsync"),
+                    )
+                },
+            )
             .when(self.open_terminal_repo_ids.contains(&repo_id), |d| {
                 d.child(
                     div()
@@ -1536,6 +1565,9 @@ impl RepoTabsBarView {
             tab = tab.end_slot(Self::close_overlay(repo_id, label_bg, theme, cx));
         }
         let mut tooltip = Self::repo_tab_tooltip(repo);
+        if gitcomet_core::fdsync::is_managed_worktree(&repo.spec.workdir) {
+            tooltip = format!("Managed by fdsync\n{tooltip}").into();
+        }
         if grouped && !repo.is_submodule() && Self::repo_tab_tracking(repo).is_none() {
             tooltip = format!("{}\n{tooltip}", measured.name).into();
         }

@@ -44,7 +44,7 @@ pub(super) fn model(
     src_ix: usize,
     cx: &gpui::App,
 ) -> ContextMenuModel {
-    let mut items = vec![ContextMenuItem::Header("Hunk".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.hunk_1920d3").into())];
     items.push(ContextMenuItem::Separator);
 
     let pane = this.diff_renderer.read(cx);
@@ -89,7 +89,7 @@ pub(super) fn model(
     );
     if !is_staged {
         items.push(ContextMenuItem::Entry {
-            label: "Discard hunk".into(),
+            label: crate::tr!("ui.discard_hunk_4bb404"),
             icon: Some("icons/refresh.svg".into()),
             shortcut: Some(secondary_shortcut("U").into()),
             disabled_reason: if !is_unstaged {

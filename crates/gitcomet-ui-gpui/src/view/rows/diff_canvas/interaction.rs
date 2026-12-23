@@ -181,9 +181,9 @@ pub(super) fn install_blame_annotation_hover_handler(
             let tooltip = match area {
                 Some(AnnotArea::Message) => Some(body.clone().unwrap_or_else(|| summary.clone())),
                 Some(AnnotArea::PriorIcon) => {
-                    Some(SharedString::from("View file prior this change"))
+                    Some(crate::tr!("ui.view_file_prior_this_change_e0b763"))
                 }
-                Some(AnnotArea::BrowseIcon) => Some(SharedString::from("View file at this commit")),
+                Some(AnnotArea::BrowseIcon) => Some(crate::tr!("ui.view_file_at_this_commit_2efe47")),
                 None => None,
             };
 

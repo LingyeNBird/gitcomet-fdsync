@@ -231,7 +231,7 @@ pub(super) fn confirmation_panel(
                 theme,
                 cx,
             ),
-            components::Button::new("git_flow_preflight_proceed", "Proceed anyway")
+            components::Button::new("git_flow_preflight_proceed", crate::tr!("ui.proceed_anyway_1236ec"))
                 .focus_handle(confirmation.proceed.clone())
                 .style(components::ButtonStyle::Filled)
                 .on_click(theme, cx, |this, _e, window, cx| {

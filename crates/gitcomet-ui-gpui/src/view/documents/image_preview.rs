@@ -76,7 +76,7 @@ impl StandaloneBuffer {
                     .size_full()
                     .object_fit(gpui::ObjectFit::Contain)
                     .with_fallback(move || {
-                        components::empty_state_message(theme, "Preview unavailable.")
+                        components::empty_state_message(theme, crate::tr!("ui.preview_unavailable_34cdbc"))
                             .into_any_element()
                     })
                     .into_any_element(),

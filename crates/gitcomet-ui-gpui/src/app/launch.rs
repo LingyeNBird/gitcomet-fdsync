@@ -178,6 +178,7 @@ pub(crate) fn ensure_window_respects_min_size(window: &mut Window, min_size: Siz
 /// read custom themes from the user's theme folder. Tests skip this and stay
 /// deterministic without touching the user's files.
 pub(crate) fn install_live_kit_policy() {
+    crate::i18n::init_from_session();
     crate::ui_runtime::install(crate::ui_runtime::UiRuntime::live());
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     crate::linux_gui_env::LinuxDisplay::install();

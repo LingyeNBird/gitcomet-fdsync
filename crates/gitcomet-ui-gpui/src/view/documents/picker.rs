@@ -101,7 +101,7 @@ impl DocumentPicker {
         let search = cx.new(|cx| {
             TextInput::new(
                 TextInputOptions {
-                    placeholder: "Search recent files or type a path…".into(),
+                    placeholder: crate::tr!("ui.search_recent_files_or_type_a_path_35f3b8"),
                     leading_icon: Some("icons/zoom.svg"),
                     chrome: TextInputChrome::None,
                     // Tab walks the file list.
@@ -327,7 +327,7 @@ impl DocumentPicker {
             .border_t_1()
             .border_color(theme.colors.stroke.subtle)
             .child(
-                components::Button::new("documents_open_file", "Open File")
+                components::Button::new("documents_open_file", crate::tr!("ui.open_file_a1c25e"))
                     .start_slot(svg_icon(
                         "icons/folder.svg",
                         theme.colors.foreground.secondary,
@@ -335,11 +335,11 @@ impl DocumentPicker {
                     ))
                     .borderless()
                     .on_click(theme, cx, |this, _, window, cx| this.browse(window, cx))
-                    .gitcomet_tooltip(theme, "Choose any file to view or edit".into()),
+                    .gitcomet_tooltip(theme, crate::tr!("ui.choose_any_file_to_view_or_edit_1eb69f")),
             )
             .when(has_unsaved, |footer| {
                 footer.child(
-                    components::Button::new("documents_save_all", "Save All")
+                    components::Button::new("documents_save_all", crate::tr!("ui.save_all_fd5715"))
                         .borderless()
                         .on_click(theme, cx, |this, _, _, cx| {
                             let _ = this.root.update(cx, |root, cx| {
@@ -348,7 +348,7 @@ impl DocumentPicker {
                                 root.documents.update(cx, |docs, cx| docs.save_all(cx));
                             });
                         })
-                        .gitcomet_tooltip(theme, "Save every unsaved document".into()),
+                        .gitcomet_tooltip(theme, crate::tr!("ui.save_every_unsaved_document_0dd39d")),
                 )
             })
     }
@@ -420,7 +420,7 @@ impl Render for DocumentPicker {
             .prebuilt_items(items, layout)
             .selected_index(self.selected)
             .selected_hint("Enter")
-            .empty_text("No recent documents")
+            .empty_text(crate::tr!("ui.no_recent_documents_9307b6"))
             .remove_tooltip("Remove from recent documents")
             .padded_query_row()
             .on_context_menu(cx.listener(

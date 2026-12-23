@@ -67,7 +67,7 @@ impl SettingsWindowView {
         let card = card.child(
             self.summary_row(
                 "settings_fallback_fonts",
-                "Fallback fonts",
+                crate::tr!("ui.fallback_fonts_037114"),
                 label,
                 expanded,
                 theme,
@@ -101,7 +101,7 @@ impl SettingsWindowView {
                 .child(
                     self.link_row(
                         "settings_install_fonts",
-                        "Install fonts",
+                        crate::tr!("ui.install_fonts_db4a30"),
                         "Noto fonts".into(),
                         theme,
                     )
@@ -158,7 +158,7 @@ impl SettingsWindowView {
                     div()
                         .flex_none()
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Unavailable"),
+                        .child(crate::tr!("ui.unavailable_2c9c1f")),
                 )
             })
             .child(
@@ -220,7 +220,7 @@ impl SettingsWindowView {
         let id = "settings_fallback_font_options_container";
         if options.is_empty() {
             return self
-                .empty_dropdown_list(id, "No matching fonts to add.", theme)
+                .empty_dropdown_list(id, crate::tr!("ui.no_matching_fonts_to_add_e24373"), theme)
                 .into_any_element();
         }
         let rows = cx.processor(move |this, range: Range<usize>, _, cx| {

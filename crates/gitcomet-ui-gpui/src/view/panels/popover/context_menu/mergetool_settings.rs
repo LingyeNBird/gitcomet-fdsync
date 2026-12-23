@@ -36,14 +36,14 @@ fn model_for_mergetool_settings(
     reveal_whitespace_chars: bool,
 ) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("Merge tool settings".into()),
+        ContextMenuItem::Header(crate::tr!("ui.merge_tool_settings_4dd65a").into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Segmented {
-            label: "View".into(),
+            label: crate::tr!("ui.view_69bd4e"),
             segments: vec![
                 ContextMenuSegment {
                     id: "mergetool_view_three_way".into(),
-                    label: "3-way".into(),
+                    label: crate::tr!("ui.3_way_961213"),
                     tooltip: Some(
                         "Three-way merge view: Base, Local and Remote side by side".into(),
                     ),
@@ -52,7 +52,7 @@ fn model_for_mergetool_settings(
                 },
                 ContextMenuSegment {
                     id: "mergetool_view_two_way".into(),
-                    label: "2-way".into(),
+                    label: crate::tr!("ui.2_way_cc510b"),
                     tooltip: Some("Two-way diff view: Local against Remote".into()),
                     selected: !three_way_view,
                     action: ContextMenuAction::SetMergetoolThreeWayView { enabled: false },
@@ -63,7 +63,7 @@ fn model_for_mergetool_settings(
     items.push(ContextMenuItem::Separator);
     items.extend([
         ContextMenuItem::Entry {
-            label: "Auto-advance to next unresolved after pick".into(),
+            label: crate::tr!("ui.auto_advance_to_next_unresolved_afte_ee8a9f"),
             icon: auto_advance.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -72,14 +72,14 @@ fn model_for_mergetool_settings(
             }),
         },
         ContextMenuItem::Entry {
-            label: "Collapse unchanged context".into(),
+            label: crate::tr!("ui.collapse_unchanged_context_d95fda"),
             icon: collapse_context.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
             action: Box::new(ContextMenuAction::ToggleMergetoolCollapseUnchanged),
         },
         ContextMenuItem::Entry {
-            label: "Sync resolved output scroll with source".into(),
+            label: crate::tr!("ui.sync_resolved_output_scroll_with_sou_5317da"),
             icon: output_scroll_sync.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -88,7 +88,7 @@ fn model_for_mergetool_settings(
             }),
         },
         ContextMenuItem::Entry {
-            label: "Show line numbers".into(),
+            label: crate::tr!("ui.show_line_numbers_89aac6"),
             icon: show_line_numbers.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -98,7 +98,7 @@ fn model_for_mergetool_settings(
         },
         diff_actions::marker_map_entry(show_marker_map),
         ContextMenuItem::Entry {
-            label: "Render comments as italic".into(),
+            label: crate::tr!("ui.render_comments_as_italic_53469a"),
             icon: italic_comments.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -110,7 +110,7 @@ fn model_for_mergetool_settings(
         // cog offers the same two toggles rather than making the user leave the
         // merge tool to reach them.
         ContextMenuItem::Entry {
-            label: "Show whitespace changes".into(),
+            label: crate::tr!("ui.show_whitespace_changes_4e0645"),
             icon: (whitespace_mode == DiffWhitespaceMode::Show).then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -119,7 +119,7 @@ fn model_for_mergetool_settings(
             }),
         },
         ContextMenuItem::Entry {
-            label: "Reveal whitespace characters".into(),
+            label: crate::tr!("ui.reveal_whitespace_characters_37dcdd"),
             icon: reveal_whitespace_chars.then_some("icons/check.svg".into()),
             shortcut: None,
             disabled_reason: None,

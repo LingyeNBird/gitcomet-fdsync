@@ -43,22 +43,35 @@ pub(super) const PINNED_SECTION: &str = "Pinned";
 pub(super) const WORKSPACES_SECTION: &str = "Workspaces";
 pub(super) const OPEN_SECTION: &str = "Open Repositories";
 pub(super) const RECENTLY_CLOSED_SECTION: &str = "Recently Closed";
+pub(super) const FDSYNC_SECTION: &str = "fdsync Repositories";
 
 /// Sections in render order, paired with the key their collapse state persists
 /// under. The keys are deliberately not the labels, so the headings can be
 /// reworded without stranding everyone's folded sections.
-const SECTIONS: [(&str, &str); 4] = [
+const SECTIONS: [(&str, &str); 5] = [
     // Historical key from when workspaces were called window groups.
     (WORKSPACES_SECTION, "window_groups"),
     (PINNED_SECTION, "pinned"),
     (OPEN_SECTION, "open"),
     (RECENTLY_CLOSED_SECTION, "recently_closed"),
+    (FDSYNC_SECTION, "fdsync"),
 ];
 
+fn localized_section_label(section: &'static str) -> SharedString {
+    match section {
+        WORKSPACES_SECTION => crate::tr!("core_tables.picker_sec_workspaces"),
+        PINNED_SECTION => crate::tr!("core_tables.picker_sec_pinned"),
+        OPEN_SECTION => crate::tr!("core_tables.picker_sec_open"),
+        RECENTLY_CLOSED_SECTION => crate::tr!("core_tables.picker_sec_recently_closed"),
+        FDSYNC_SECTION => crate::tr!("core_tables.picker_sec_fdsync"),
+        other => SharedString::from(other),
+    }
+}
+
 fn section_storage_key(label: &str) -> Option<&'static str> {
-    SECTIONS
-        .into_iter()
-        .find_map(|(section, key)| (section == label).then_some(key))
+    SECTIONS.into_iter().find_map(|(section, key)| {
+        (section == label || localized_section_label(section).as_ref() == label).then_some(key)
+    })
 }
 
 /// One row of the repository picker: either a repository that is already open
@@ -96,12 +109,12 @@ pub(super) enum RepoPickerSort {
 impl RepoPickerSort {
     pub(super) const ALL: [Self; 4] = [Self::Newest, Self::Oldest, Self::Name, Self::Path];
 
-    pub(super) fn label(self) -> &'static str {
+    pub(super) fn label(self) -> SharedString {
         match self {
-            Self::Newest => "Newest",
-            Self::Oldest => "Oldest",
-            Self::Name => "Name (A–Z)",
-            Self::Path => "Path (A–Z)",
+            Self::Newest => crate::tr!("core_tables.picker_sort_newest"),
+            Self::Oldest => crate::tr!("core_tables.picker_sort_oldest"),
+            Self::Name => crate::tr!("core_tables.picker_sort_name"),
+            Self::Path => crate::tr!("core_tables.picker_sort_path"),
         }
     }
 
@@ -162,7 +175,7 @@ fn collapsed_sections(this: &PopoverHost, query: &str) -> BTreeSet<gpui::SharedS
     SECTIONS
         .into_iter()
         .filter(|(_, key)| this.cached_collapsed_picker_sections.contains(*key))
-        .map(|(section, _)| gpui::SharedString::from(section))
+        .map(|(section, _)| localized_section_label(section))
         .collect()
 }
 
@@ -367,15 +380,38 @@ pub(super) fn entries(
         })
         .collect::<Vec<_>>();
 
+    let mut fdsync_rows = gitcomet_core::fdsync::active_existing_worktrees()
+        .into_iter()
+        .filter(|path| {
+            open_repo_for(path).is_none()
+                && !is_pinned(path)
+                && !this.cached_recent_repos.iter().any(|recent| recent == path)
+        })
+        .enumerate()
+        .map(|(recency, path)| {
+            sortable_row(
+                RepoPickerEntry::Closed(path.clone()),
+                &path,
+                &this.repository_names,
+                None,
+                FDSYNC_SECTION,
+                recency,
+                false,
+            )
+        })
+        .collect::<Vec<_>>();
+
     sort_rows(&mut pinned_rows, sort);
     sort_rows(&mut open_rows, sort);
     sort_rows(&mut recent_rows, sort);
+    sort_rows(&mut fdsync_rows, sort);
 
     workspace_rows
         .into_iter()
         .chain(pinned_rows)
         .chain(open_rows)
         .chain(recent_rows)
+        .chain(fdsync_rows)
         .map(|row| (row.entry, row.item))
         .collect()
 }
@@ -406,7 +442,7 @@ fn workspace_row(workspace: session::Workspace, recency: usize) -> SortableRow {
     SortableRow {
         entry: RepoPickerEntry::Workspace(workspace.id),
         item: crate::view::workspace_picker::workspace_picker_item(&workspace)
-            .section(WORKSPACES_SECTION),
+            .section(localized_section_label(WORKSPACES_SECTION)),
         name_key,
         path_key,
         recency,
@@ -436,7 +472,7 @@ fn sortable_row(
             name.unwrap_or(&folder),
             open.map_or_else(|| names.is_submodule(workdir), RepoState::is_submodule),
         ))
-        .section(section);
+        .section(localized_section_label(section));
     SortableRow {
         entry,
         item: if removable { item.removable() } else { item },
@@ -457,6 +493,7 @@ fn rows_signature(this: &PopoverHost, query: &str) -> u64 {
     use std::hash::Hash;
 
     super::rows_cache::signature(|hasher| {
+        crate::i18n::current_language().code().hash(hasher);
         this.repo_picker_sort.hash(hasher);
         this.repository_names.label_revision.hash(hasher);
         scope(this).hash(hasher);
@@ -470,6 +507,7 @@ fn rows_signature(this: &PopoverHost, query: &str) -> u64 {
         }
         this.cached_pinned_repos.hash(hasher);
         this.cached_recent_repos.hash(hasher);
+        gitcomet_core::fdsync::active_existing_worktrees().hash(hasher);
         // Marks the row for the repository that is active.
         this.state.active_repo.hash(hasher);
         this.state.repos.len().hash(hasher);
@@ -717,8 +755,8 @@ fn sort_toggle(this: &PopoverHost, cx: &mut gpui::Context<PopoverHost>) -> impl 
         )
 }
 
-fn sort_toggle_label(sort: RepoPickerSort) -> String {
-    format!("Sort: {}", sort.label())
+fn sort_toggle_label(sort: RepoPickerSort) -> SharedString {
+    crate::tr!("core_tables.picker_sort_prefix", label = sort.label())
 }
 
 /// The sort options, rendered in place of the repository rows while the menu is
@@ -849,9 +887,9 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
             // (`scroll_picker_prompt_to_row`), which has to be told the same
             .tooltip_host(this.tooltip_host.clone())
             .empty_text(match (workspaces_only, query.is_empty()) {
-                (true, _) => "No workspaces",
-                (false, true) => "No workspaces or repositories",
-                (false, false) => "No repositories",
+                (true, _) => crate::tr!("core_tables.picker_empty_workspaces"),
+                (false, true) => crate::tr!("core_tables.picker_empty_all"),
+                (false, false) => crate::tr!("core_tables.picker_empty_repos"),
             })
             .max_height(scaled_px(REPO_PICKER_LIST_MAX_HEIGHT_PX))
             // While a row menu is open the arrow keys walk its actions, so the
@@ -864,7 +902,7 @@ pub(super) fn panel(this: &mut PopoverHost, cx: &mut gpui::Context<PopoverHost>)
             )
             .marked_index(built.marked_index)
             .padded_query_row()
-            .remove_tooltip("Remove from recently closed")
+            .remove_tooltip(crate::tr!("core_tables.picker_remove_recent_tip"))
             .on_context_menu(cx.listener(
                 move |this, event: &components::PickerPromptContextMenuEvent, _window, cx| {
                     let Some(entry) = row_entries.get(event.original_index).cloned() else {

@@ -39,7 +39,29 @@ pub(crate) fn open_worktree_repo_with_options(
     workdir: &Path,
     options: gix::open::Options,
 ) -> gix::Result<gix::Repository> {
-    let mut repo = gix::open_opts(git_dir_for_workdir(workdir), options)?;
+    let mut repo = if !workdir.join(".git").exists() {
+        if let Some(gitdir) = gitcomet_core::fdsync::active_git_dir_for_worktree(workdir) {
+            let mut overrides = gitcomet_core::fdsync::safe_git_config_overrides();
+            overrides.push("core.bare=false".to_string());
+            let options = options.config_overrides(overrides);
+            let mut repo = gix::open_opts(&gitdir, options)?;
+            repo.set_workdir(Some(workdir.to_path_buf()))
+                .map_err(gix::Error::from_error)?;
+            repo
+        } else if gitcomet_core::fdsync::is_dropped_worktree(workdir) {
+            return Err(gix::Error::from_error(std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                format!(
+                    "{} has no repository (it was dropped by fdsync)",
+                    workdir.display()
+                ),
+            )));
+        } else {
+            gix::open_opts(git_dir_for_workdir(workdir), options)?
+        }
+    } else {
+        gix::open_opts(git_dir_for_workdir(workdir), options)?
+    };
     crate::refs::reload_conditional_includes(&mut repo)?;
     read_index_without_its_checksum(&mut repo)?;
     Ok(repo)

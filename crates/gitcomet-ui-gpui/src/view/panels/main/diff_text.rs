@@ -57,22 +57,22 @@ impl DiffRenderer {
         cx: &mut gpui::Context<Self>,
     ) -> AnyElement {
         match self.rendered_patch_diff_loadable().cloned() {
-            None => components::empty_state(theme, "Diff", "No repository.").into_any_element(),
+            None => components::empty_state(theme, crate::tr!("ui.diff_d23a1c"), crate::tr!("ui.no_repository_42cf61")).into_any_element(),
             Some(Loadable::NotLoaded) => {
-                components::empty_state(theme, "Diff", "Select a file.").into_any_element()
+                components::empty_state(theme, crate::tr!("ui.diff_d23a1c"), crate::tr!("ui.select_a_file_da454b")).into_any_element()
             }
             Some(Loadable::Loading) => {
-                components::empty_state(theme, "Diff", "Loading").into_any_element()
+                components::empty_state(theme, crate::tr!("ui.diff_d23a1c"), crate::tr!("ui.loading_8f26c6")).into_any_element()
             }
             Some(Loadable::Error(error)) => {
-                components::empty_state(theme, "Diff", error).into_any_element()
+                components::empty_state(theme, crate::tr!("ui.diff_d23a1c"), error).into_any_element()
             }
             Some(Loadable::Ready(_)) => {
                 self.ensure_rendered_patch_diff_cache(cx);
                 if self.rendered_patch_diff_cache_is_current() {
                     self.render_text_diff(theme, window, cx)
                 } else {
-                    components::empty_state(theme, "Diff", "Processing patch…").into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.diff_d23a1c"), crate::tr!("ui.processing_patch_7b871a")).into_any_element()
                 }
             }
         }
@@ -114,7 +114,7 @@ impl DiffRenderer {
                         )
                         .when(self.diff_stage_gutter_area().is_some(), |buttons| {
                             buttons.child(
-                                components::Button::new("diff_case_hunk_actions", "Hunk actions")
+                                components::Button::new("diff_case_hunk_actions", crate::tr!("ui.hunk_actions_215840"))
                                     .style(components::ButtonStyle::Outlined)
                                     .on_click(theme, cx, move |this, e, window, cx| {
                                         this.open_diff_hunk_menu_at(
@@ -133,7 +133,7 @@ impl DiffRenderer {
                 .child(
                     buttons
                         .child(
-                            components::Button::new("difftastic_show_full", "Show full text")
+                            components::Button::new("difftastic_show_full", crate::tr!("ui.show_full_text_53e82e"))
                                 .on_click(theme, cx, |this, _, _, cx| {
                                     this.set_diff_content_mode(DiffContentMode::Full, cx)
                                 }),
@@ -220,7 +220,7 @@ impl DiffRenderer {
         if let Some(notice) = self.zero_row_notice() {
             self.render_zero_row_notice(notice, theme, cx)
         } else if self.diff_visible_len() == 0 {
-            components::empty_state(theme, "Diff", "Nothing to render.").into_any_element()
+            components::empty_state(theme, crate::tr!("ui.diff_d23a1c"), crate::tr!("ui.nothing_to_render_89af0a")).into_any_element()
         } else {
             let rows = self.diff_list_len();
             self.note_diff_list_built(rows, window, cx);

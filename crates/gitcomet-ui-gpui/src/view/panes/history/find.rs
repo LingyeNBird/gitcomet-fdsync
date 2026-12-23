@@ -339,7 +339,7 @@ impl HistoryView {
             let input = cx.new(|cx| {
                 components::TextInput::new(
                     components::TextInputOptions {
-                        placeholder: "Find commits".into(),
+                        placeholder: crate::tr!("ui.find_commits_d1623e"),
                         chrome: components::TextInputChrome::None,
                         ..Default::default()
                     },

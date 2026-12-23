@@ -72,7 +72,7 @@ pub(super) fn panel(
         .render(
             theme,
             div(),
-            components::Button::new("extension_dialog_close", "Close").on_click(
+            components::Button::new("extension_dialog_close", crate::tr!("ui.close_bbfa77")).on_click(
                 theme,
                 cx,
                 |this, _e, window, cx| {

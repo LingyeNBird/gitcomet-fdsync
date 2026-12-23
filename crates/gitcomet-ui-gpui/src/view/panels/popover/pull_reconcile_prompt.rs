@@ -24,7 +24,7 @@ pub(super) fn panel(
                 .flex()
                 .gap_1()
                 .child(
-                    components::Button::new("pull_reconcile_merge", "Merge")
+                    components::Button::new("pull_reconcile_merge", crate::tr!("ui.merge_ea8f0d"))
                         .style(components::ButtonStyle::Filled)
                         .on_click(theme, cx, move |this, _e, _w, cx| {
                             this.store.dispatch(Msg::Pull {
@@ -35,7 +35,7 @@ pub(super) fn panel(
                         }),
                 )
                 .child(
-                    components::Button::new("pull_reconcile_rebase", "Rebase")
+                    components::Button::new("pull_reconcile_rebase", crate::tr!("ui.rebase_95695a"))
                         .style(components::ButtonStyle::Outlined)
                         .on_click(theme, cx, move |this, _e, _w, cx| {
                             this.store.dispatch(Msg::Pull {

@@ -1,6 +1,10 @@
 // `clippy.toml` bans disk and process calls; tests and benchmark fixtures are exempt.
 #![cfg_attr(any(test, feature = "benchmarks"), allow(clippy::disallowed_methods))]
 
+rust_i18n::i18n!("locales", fallback = "en");
+
+pub mod i18n;
+
 mod app;
 mod browser_requests;
 pub use browser_requests::{

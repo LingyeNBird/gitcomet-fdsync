@@ -97,6 +97,9 @@ pub(crate) fn repository_watch_info(
             info.ignore_inputs.push(path);
         }
     }
+    if let Some(fdsync_config) = gitcomet_core::fdsync::fdsync_git_config_path() {
+        info.ignore_inputs.push(fdsync_config);
+    }
     let mut pending = vec![repo];
     let mut visited = std::collections::HashSet::new();
     while let Some(repo) = pending.pop() {
@@ -112,7 +115,9 @@ pub(crate) fn repository_watch_info(
             // Submodule::open() also opens retained administrative repositories
             // after deinit. Their configured workdir is not an initialized
             // checkout and cannot be used to construct an ignore matcher.
-            if workdir.join(".git").try_exists().map_err(Error::from)? {
+            if workdir.join(".git").try_exists().map_err(Error::from)?
+                || gitcomet_core::fdsync::active_git_dir_for_worktree(workdir).is_some()
+            {
                 info.worktrees.push(normalize(workdir));
                 // `git add child` can record an embedded repository as a
                 // gitlink without a .gitmodules entry. Follow the index too,

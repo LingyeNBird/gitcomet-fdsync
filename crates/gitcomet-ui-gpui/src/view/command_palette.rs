@@ -33,13 +33,182 @@ pub(crate) struct CommandEntry {
     pub(crate) needs: Needs,
 }
 
+fn translate_palette_label(raw: &'static str) -> std::borrow::Cow<'static, str> {
+    match raw {
+        "Commit Changes" => rust_i18n::t!("ui.commit_changes_96ee9b"),
+        "Stage All Changes" => rust_i18n::t!("ui.stage_all_changes_f06789"),
+        "Unstage All Changes" => rust_i18n::t!("ui.unstage_all_changes_1d55ca"),
+        "Create Branch" => rust_i18n::t!("ui.create_branch_061f33"),
+        "Checkout Branch" => rust_i18n::t!("ui.checkout_branch_ff8672"),
+        "Delete Branch" => rust_i18n::t!("ui.delete_branch_d6726b"),
+        "Fetch and Fast-Forward Branch" => rust_i18n::t!("ui.fetch_and_fast_forward_branch_32ba53"),
+        "Push Branch" => rust_i18n::t!("ui.push_branch_cf2cfe"),
+        "Rename Branch" => rust_i18n::t!("ui.rename_branch_5ff748"),
+        "Rebase Onto" => rust_i18n::t!("ui.rebase_onto_ee4ae9"),
+        "Prune Merged Branches" => rust_i18n::t!("ui.prune_merged_branches_d5f1cd"),
+        "Set Up Git Flow" => rust_i18n::t!("ui.set_up_git_flow_483ac1"),
+        "Git Flow Settings" => rust_i18n::t!("ui.git_flow_settings_40068b"),
+        "Start Branch" => rust_i18n::t!("ui.start_branch_a68997"),
+        "Git Flow: Next Action" => rust_i18n::t!("ui.git_flow_next_action_39de68"),
+        "Finish Current Branch" => rust_i18n::t!("ui.finish_current_branch_6a3f0d"),
+        "Update From Parent" => rust_i18n::t!("ui.update_from_parent_bf337e"),
+        "Integrate Into Parent" => rust_i18n::t!("ui.integrate_into_parent_5dc9f0"),
+        "Git Flow: Continue" => rust_i18n::t!("ui.git_flow_continue_0bdd42"),
+        "Git Flow: Abort" => rust_i18n::t!("ui.git_flow_abort_447e45"),
+        "Undo Finish" => rust_i18n::t!("ui.undo_finish_253605"),
+        "Abort Merge" => rust_i18n::t!("ui.abort_merge_44a484"),
+        "Continue Rebase, Cherry-Pick, or Revert" => {
+            rust_i18n::t!("ui.continue_rebase_cherry_pick_or_rever_a4af39")
+        }
+        "Abort Rebase, Cherry-Pick, or Revert" => {
+            rust_i18n::t!("ui.abort_rebase_cherry_pick_or_revert_4228aa")
+        }
+        "Pull" => rust_i18n::t!("ui.pull_5219eb"),
+        "Push" => rust_i18n::t!("ui.push_8f7f57"),
+        "Force Push" => rust_i18n::t!("ui.force_push_87477f"),
+        "Push with Annotated Tags" => rust_i18n::t!("ui.push_with_annotated_tags_6c7eaf"),
+        "Push with All Tags" => rust_i18n::t!("ui.push_with_all_tags_e46728"),
+        "Stash Changes" => rust_i18n::t!("ui.stash_changes_bae371"),
+        "Pop Stash" => rust_i18n::t!("ui.pop_stash_af888b"),
+        "Apply Stash" => rust_i18n::t!("ui.apply_stash_340ccd"),
+        "Drop Stash" => rust_i18n::t!("ui.drop_stash_143fbb"),
+        "Open Repository" => rust_i18n::t!("ui.open_repository_788100"),
+        "Clone Repository" => rust_i18n::t!("ui.clone_repository_6d15c0"),
+        "Close Repository Tab" => rust_i18n::t!("ui.close_repository_tab_568cc9"),
+        "Reload Repository" => rust_i18n::t!("ui.reload_repository_797722"),
+        "Fetch ref" => rust_i18n::t!("ui.fetch_ref_8dd6ba"),
+        "Fetch All" => rust_i18n::t!("ui.fetch_all_9ad727"),
+        "Open in External Terminal" => rust_i18n::t!("ui.open_in_external_terminal_61258d"),
+        "Toggle Sidebar" => rust_i18n::t!("ui.toggle_sidebar_dffc47"),
+        "Toggle Details Pane" => rust_i18n::t!("ui.toggle_details_pane_6f8bdb"),
+        "Diff Panel: Full Screen" => rust_i18n::t!("ui.diff_panel_full_screen_3f8e59"),
+        "Diff Panel: Split Above" => rust_i18n::t!("ui.diff_panel_split_above_3c42cd"),
+        "Diff Panel: Split Below" => rust_i18n::t!("ui.diff_panel_split_below_ccee13"),
+        "Diff Panel: Split Left" => rust_i18n::t!("ui.diff_panel_split_left_9a6153"),
+        "Diff Panel: Split Right" => rust_i18n::t!("ui.diff_panel_split_right_bf8b67"),
+        "Diff Panel: Left Edge" => rust_i18n::t!("ui.diff_panel_left_edge_220296"),
+        "Diff Panel: Right Edge" => rust_i18n::t!("ui.diff_panel_right_edge_df12cf"),
+        "Diff Panel: External Window" => rust_i18n::t!("ui.diff_panel_external_window_254795"),
+        "Toggle Diff View (Split/Inline)" => {
+            rust_i18n::t!("ui.toggle_diff_view_split_inline_16a871")
+        }
+        "Toggle Diff Word Wrap" => rust_i18n::t!("ui.toggle_diff_word_wrap_36db4e"),
+        "Toggle Diff Line Numbers" => rust_i18n::t!("ui.toggle_diff_line_numbers_bea76c"),
+        "Toggle Whitespace Characters" => rust_i18n::t!("ui.toggle_whitespace_characters_e83fbf"),
+        "Toggle Italic Comments" => rust_i18n::t!("ui.toggle_italic_comments_4a9c2a"),
+        "Toggle Terminal" => rust_i18n::t!("ui.toggle_terminal_439ac3"),
+        "Go to" => rust_i18n::t!("ui.go_to_8a68d9"),
+        "Previous Commit" => rust_i18n::t!("ui.previous_commit_a95878"),
+        "Next Commit" => rust_i18n::t!("ui.next_commit_a64321"),
+        "Search in Current View" => rust_i18n::t!("ui.search_in_current_view_6c98dd"),
+        "Navigate Back" => rust_i18n::t!("ui.navigate_back_af2082"),
+        "Navigate Forward" => rust_i18n::t!("ui.navigate_forward_2454df"),
+        "Create Tag" => rust_i18n::t!("ui.create_tag_a62ac3"),
+        "Prune Local Tags" => rust_i18n::t!("ui.prune_local_tags_63cd14"),
+        "New Window" => rust_i18n::t!("ui.new_window_cc9745"),
+        "Quit {app}" => rust_i18n::t!("ui.quit_app_0b5b53"),
+        "Minimize Window" => rust_i18n::t!("ui.minimize_window_d3e33c"),
+        "Hide {app}" => rust_i18n::t!("ui.hide_app_63716d"),
+        "Hide Others" => rust_i18n::t!("ui.hide_others_4e2d9e"),
+        "Zoom Window" => rust_i18n::t!("ui.zoom_window_f3743a"),
+        "Increase UI Scale" => rust_i18n::t!("ui.increase_ui_scale_7ff377"),
+        "Decrease UI Scale" => rust_i18n::t!("ui.decrease_ui_scale_3caa45"),
+        "Reset UI Scale" => rust_i18n::t!("ui.reset_ui_scale_829920"),
+        "Close Window" => rust_i18n::t!("ui.close_window_178f5a"),
+        "Install Desktop Integration" => rust_i18n::t!("ui.install_desktop_integration_5a2798"),
+        "Add Remote" => rust_i18n::t!("ui.add_remote_6ff548"),
+        "Add Submodule" => rust_i18n::t!("ui.add_submodule_74fd2a"),
+        "Update Submodules" => rust_i18n::t!("ui.update_submodules_364767"),
+        "Add Worktree" => rust_i18n::t!("ui.add_worktree_63765e"),
+        "Blame / Annotate" => rust_i18n::t!("ui.blame_annotate_599f0a"),
+        "Show Reflog" => rust_i18n::t!("ui.show_reflog_29625c"),
+        "Keyboard Shortcuts" => rust_i18n::t!("ui.keyboard_shortcuts_b46575"),
+        "Download All LFS Content" => rust_i18n::t!("ui.download_all_lfs_content_8584c5"),
+        "Fetch LFS Objects for All Refs" => {
+            rust_i18n::t!("ui.fetch_lfs_objects_for_all_refs_6f7a6e")
+        }
+        "Prune Old LFS Objects" => rust_i18n::t!("ui.prune_old_lfs_objects_3b5809"),
+        "Check LFS Objects" => rust_i18n::t!("ui.check_lfs_objects_c8c9cd"),
+        "Refresh LFS Locks" => rust_i18n::t!("ui.refresh_lfs_locks_af1d38"),
+        "Enable Git LFS in This Repository" => {
+            rust_i18n::t!("ui.enable_git_lfs_in_this_repository_14be5a")
+        }
+        "Sync with git-annex Remotes" => rust_i18n::t!("ui.sync_with_git_annex_remotes_0c5b9e"),
+        "Pull with git-annex" => rust_i18n::t!("ui.pull_with_git_annex_f5f283"),
+        "Push with git-annex" => rust_i18n::t!("ui.push_with_git_annex_20167c"),
+        "Get All Annexed Content" => rust_i18n::t!("ui.get_all_annexed_content_a7d96e"),
+        "Check Annexed Content" => rust_i18n::t!("ui.check_annexed_content_3c9dc3"),
+        "Switch to Adjusted Branch (Unlocked)" => {
+            rust_i18n::t!("ui.switch_to_adjusted_branch_unlocked_f69b6b")
+        }
+        "Leave git-annex Adjusted Branch" => {
+            rust_i18n::t!("ui.leave_git_annex_adjusted_branch_72a7c5")
+        }
+        "Find Unused Annexed Content" => rust_i18n::t!("ui.find_unused_annexed_content_b8efe6"),
+        "Open git-annex Webapp" => rust_i18n::t!("ui.open_git_annex_webapp_2374c8"),
+        "Refresh Annexed Files Left Stale" => {
+            rust_i18n::t!("ui.refresh_annexed_files_left_stale_3ba104")
+        }
+        "Initialize git-annex in This Clone" => {
+            rust_i18n::t!("ui.initialize_git_annex_in_this_clone_527aea")
+        }
+        crate::menu_labels::SWITCH_REPOSITORY => rust_i18n::t!("core_tables.menu_switch_repository"),
+        crate::menu_labels::INITIALIZE_REPOSITORY => {
+            rust_i18n::t!("core_tables.menu_initialize_repository")
+        }
+        crate::menu_labels::APPLY_PATCH => rust_i18n::t!("core_tables.menu_apply_patch"),
+        crate::menu_labels::OPEN_IN_CODE_EDITOR => {
+            rust_i18n::t!("core_tables.menu_open_in_code_editor")
+        }
+        crate::menu_labels::OPEN_IN_FILE_EXPLORER => {
+            rust_i18n::t!("core_tables.menu_open_in_file_explorer")
+        }
+        crate::menu_labels::OPEN_WORKSPACE => rust_i18n::t!("core_tables.menu_open_workspace"),
+        crate::menu_labels::OPEN_GLOBAL_SETTINGS => {
+            rust_i18n::t!("core_tables.menu_open_global_settings")
+        }
+        crate::menu_labels::CHECK_FOR_UPDATES => {
+            rust_i18n::t!("core_tables.menu_check_for_updates")
+        }
+        crate::menu_labels::OPEN_REMOTE_IN_BROWSER => {
+            rust_i18n::t!("core_tables.menu_open_remote_in_browser")
+        }
+        other => std::borrow::Cow::Borrowed(other),
+    }
+}
+
+fn translate_palette_category(category: &'static str) -> SharedString {
+    match category {
+        "Results" => crate::tr!("core_tables.palette_results"),
+        "Commit" => crate::tr!("ui.commit_1a1873"),
+        "Working Copy" => crate::tr!("ui.working_copy_ef147e"),
+        "Branch" => crate::tr!("ui.branch_162751"),
+        "Sync" => crate::tr!("ui.sync_905f63"),
+        "Stash" => crate::tr!("ui.stash_82f2f5"),
+        "Repository" => crate::tr!("ui.repository_312386"),
+        "View" => crate::tr!("ui.view_69bd4e"),
+        "Navigation" => crate::tr!("ui.navigation_cf03cf"),
+        "Tags" => crate::tr!("ui.tags_848eed"),
+        "Window" => crate::tr!("ui.window_41dfc0"),
+        "Remotes" => crate::tr!("ui.remotes_7f9d95"),
+        "Submodules" => crate::tr!("ui.submodules_12d390"),
+        "Worktrees" => crate::tr!("ui.worktrees_70a2c1"),
+        "History" => crate::tr!("ui.history_90ccd6"),
+        "Help" => crate::tr!("ui.help_c47ae1"),
+        "Git LFS" => crate::tr!("ui.git_lfs_cce579"),
+        "git-annex" => crate::tr!("ui.git_annex_a84729"),
+        other => SharedString::from(other),
+    }
+}
+
 impl CommandEntry {
     /// The label as shown and matched, naming the product for `{app}`.
     pub(crate) fn label(&self) -> std::borrow::Cow<'static, str> {
-        if self.label.contains("{app}") {
-            std::borrow::Cow::Owned(self.label.replace("{app}", crate::view::product_name()))
+        let translated = translate_palette_label(self.label);
+        if translated.contains("{app}") {
+            std::borrow::Cow::Owned(translated.replace("{app}", crate::view::product_name()))
         } else {
-            std::borrow::Cow::Borrowed(self.label)
+            translated
         }
     }
 }
@@ -1342,18 +1511,19 @@ pub(crate) fn filtered_commands_with(
             fuzzy_subsequence_match(&entry.label(), query)
                 .map(|(score, positions)| (score, order, CommandMatch { entry, positions }))
                 .or_else(|| {
-                    // Keyword hits carry no highlight positions and sort behind
-                    // every label hit.
-                    fuzzy_subsequence_match(entry.keywords, query).map(|(score, _)| {
-                        (
-                            score + KEYWORD_MATCH_PENALTY,
-                            order,
-                            CommandMatch {
-                                entry,
-                                positions: Vec::new(),
-                            },
-                        )
-                    })
+                    // Also allow matching the canonical English label or keywords.
+                    fuzzy_subsequence_match(entry.label, query)
+                        .or_else(|| fuzzy_subsequence_match(entry.keywords, query))
+                        .map(|(score, _)| {
+                            (
+                                score + KEYWORD_MATCH_PENALTY,
+                                order,
+                                CommandMatch {
+                                    entry,
+                                    positions: Vec::new(),
+                                },
+                            )
+                        })
                 })
         })
         .collect();
@@ -1425,7 +1595,7 @@ impl CommandPaletteView {
         let query_input = cx.new(|cx| {
             components::TextInput::new(
                 components::TextInputOptions {
-                    placeholder: "Search commands…".into(),
+                    placeholder: crate::tr!("core_tables.palette_search_placeholder"),
                     chrome: components::TextInputChrome::None,
                     // Tab walks the command list.
                     tab: components::TextInputTab::Report,
@@ -1740,7 +1910,7 @@ impl CommandPaletteView {
                             .text_size(theme.ui_text(12.0))
                             .font_weight(FontWeight::MEDIUM)
                             .text_color(theme.colors.foreground.secondary)
-                            .child(title)
+                            .child(translate_palette_category(title))
                             .into_any_element(),
                         false,
                     ),

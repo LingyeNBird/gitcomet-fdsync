@@ -869,30 +869,7 @@ fn trace_repo_monitor_flush(
 }
 
 fn resolve_git_dir(workdir: &Path) -> Option<PathBuf> {
-    let dot_git = workdir.join(".git");
-    let md = fs::metadata(&dot_git).ok()?;
-
-    if md.is_dir() {
-        return Some(dot_git);
-    }
-
-    if !md.is_file() {
-        return None;
-    }
-
-    let contents = fs::read_to_string(&dot_git).ok()?;
-    let line = contents.lines().next()?.trim();
-    let gitdir = line.strip_prefix("gitdir:")?.trim();
-    if gitdir.is_empty() {
-        return None;
-    }
-
-    let path = PathBuf::from(gitdir);
-    if path.is_absolute() {
-        Some(path)
-    } else {
-        Some(workdir.join(path))
-    }
+    gitcomet_core::path_utils::resolved_git_dir(workdir)
 }
 
 fn merge_change(a: RepoExternalChange, b: RepoExternalChange) -> RepoExternalChange {

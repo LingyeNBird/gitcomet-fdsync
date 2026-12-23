@@ -61,7 +61,7 @@ fn source_row(
             div()
                 .flex()
                 .flex_col()
-                .child(super::popover_detail(theme, "Source:"))
+                .child(super::popover_detail(theme, crate::tr!("ui.source_922acd")))
                 .child(
                     div().px_2().pb_1().w_full().min_w(px(0.0)).child(
                         branch_picker::ref_picker_prompt(
@@ -71,7 +71,7 @@ fn source_row(
                             cx,
                         )
                         .tooltip_host(this.tooltip_host.clone())
-                        .empty_text("No matches")
+                        .empty_text(crate::tr!("ui.no_matches_cd0af6"))
                         .max_height(scaled_px(branch_picker::REF_PICKER_LIST_MAX_HEIGHT_PX))
                         .selected_index(this.branch_picker_selected_index)
                         .render(
@@ -92,7 +92,7 @@ fn source_row(
             div()
                 .flex()
                 .flex_col()
-                .child(super::popover_detail(theme, "Source:"))
+                .child(super::popover_detail(theme, crate::tr!("ui.source_922acd")))
                 .child(div().px_2().pb_1().w_full().min_w(px(0.0)).child(search))
         }
     } else {
@@ -125,13 +125,13 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(540.0))
-        .child(popover_title(theme, "Create branch"))
+        .child(popover_title(theme, crate::tr!("ui.create_branch_02f396")))
         .child(super::popover_rule(theme))
         .children(git_flow::create_branch_row::create_branch_row(
             this, repo_id, theme, cx,
         ))
         .child(source_row)
-        .child(input_label(theme, "New branch name"))
+        .child(input_label(theme, crate::tr!("ui.new_branch_name_d0df61")))
         .child(
             div()
                 .px_2()
@@ -179,7 +179,7 @@ pub(super) fn panel(
                     }),
                 )
                 .child(
-                    components::Button::new("create_branch_from_ref_go", "Create")
+                    components::Button::new("create_branch_from_ref_go", crate::tr!("ui.create_6e157c"))
                         .focus_handle(this.create_branch_from_ref_focus.submit.clone())
                         .separated_end_slot(hotkey_hint(
                             theme,

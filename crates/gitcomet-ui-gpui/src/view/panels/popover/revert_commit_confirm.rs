@@ -96,7 +96,7 @@ pub(super) fn panel(
             .items_center()
             .gap_1()
             .child(
-                components::Button::new("revert_commit_no", "No")
+                components::Button::new("revert_commit_no", crate::tr!("ui.no_816c52"))
                     .style(components::ButtonStyle::Outlined)
                     .disabled_reason(disabled_reason)
                     .on_click(theme, cx, {
@@ -105,7 +105,7 @@ pub(super) fn panel(
                     }),
             )
             .child(
-                components::Button::new("revert_commit_yes", "Yes")
+                components::Button::new("revert_commit_yes", crate::tr!("ui.yes_5397e0"))
                     .style(components::ButtonStyle::Filled)
                     .disabled_reason(disabled_reason)
                     .on_click(theme, cx, move |this, _e, window, cx| {

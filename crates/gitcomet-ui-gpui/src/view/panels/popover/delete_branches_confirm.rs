@@ -86,7 +86,7 @@ pub(super) fn panel(
                             }),
                     )
                     .child(
-                        components::Button::new("delete_branches_force", "Force delete")
+                        components::Button::new("delete_branches_force", crate::tr!("ui.force_delete_3aebee"))
                             .style(components::ButtonStyle::Danger)
                             .on_click(theme, cx, move |this, _e, _w, cx| {
                                 this.store.dispatch(Msg::DeleteBranches {
@@ -105,7 +105,7 @@ pub(super) fn panel(
             dialog.render(
                 theme,
                 cancel,
-                components::Button::new("delete_branches_go", "Delete on remote")
+                components::Button::new("delete_branches_go", crate::tr!("ui.delete_on_remote_ee9d9e"))
                     .style(components::ButtonStyle::Danger)
                     .on_click(theme, cx, move |this, _e, _w, cx| {
                         this.store.dispatch(Msg::DeleteRemoteBranches {

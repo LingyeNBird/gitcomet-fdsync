@@ -12,7 +12,7 @@ pub(super) fn search_input(cx: &mut App) -> Entity<components::TextInput> {
     cx.new(|cx| {
         components::TextInput::new(
             components::TextInputOptions {
-                placeholder: "Search".into(),
+                placeholder: crate::tr!("ui.search_bce064"),
                 leading_icon: Some("icons/zoom.svg"),
                 ..Default::default()
             },
@@ -50,7 +50,7 @@ pub(super) fn navigation(
                 .py_1()
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("No matching settings"),
+                .child(crate::tr!("ui.no_matching_settings_31fd7c")),
         )
     } else {
         list.children(items)

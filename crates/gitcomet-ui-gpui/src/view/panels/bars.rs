@@ -21,11 +21,11 @@ impl GitCometView {
                 div()
                     .text_size(theme.ui_text(14.0))
                     .text_color(theme.colors.foreground.secondary)
-                    .child("Path"),
+                    .child(crate::tr!("ui.path_519e39")),
             )
             .child(div().flex_1().child(self.open_repo_input.clone()))
             .child(
-                components::Button::new("open_repo_go", "Open")
+                components::Button::new("open_repo_go", crate::tr!("ui.open_cf9b77"))
                     .separated_end_slot(popover::hotkey_hint(theme, "open_repo_go_hint", "Enter"))
                     .style(components::ButtonStyle::Filled)
                     .on_click(theme, cx, |this, _e, _w, cx| {

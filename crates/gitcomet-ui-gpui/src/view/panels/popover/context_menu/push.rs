@@ -36,7 +36,7 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
         ContextMenuItem::Header(super::action_menu_title("Push", upstream).into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Push".into(),
+            label: crate::tr!("ui.push_8f7f57"),
             icon: Some("icons/arrow_up.svg".into()),
             shortcut: None,
             disabled_reason: push_unavailable.map(Into::into),

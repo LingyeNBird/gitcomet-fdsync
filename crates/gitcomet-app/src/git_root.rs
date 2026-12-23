@@ -32,7 +32,9 @@ pub(crate) fn find_git_root(start: &Path) -> Option<PathBuf> {
         start.parent()?
     };
     for candidate in start_dir.ancestors() {
-        if is_git_root_marker(&candidate.join(".git")) {
+        if is_git_root_marker(&candidate.join(".git"))
+            || gitcomet_core::fdsync::active_git_dir_for_worktree(candidate).is_some()
+        {
             return Some(fs::canonicalize(candidate).unwrap_or_else(|_| candidate.to_path_buf()));
         }
     }

@@ -27,7 +27,12 @@ pub(super) fn build(root: &Path, out: &Path) {
         .join(env::var_os("HOST").unwrap())
         .join("bin")
         .join(format!("rust-lld{}", env::consts::EXE_SUFFIX));
-    if !linker.is_file() || Command::new("clang").arg("--version").output().is_err() {
+    if !linker.is_file()
+        || !Command::new("clang")
+            .arg("--version")
+            .output()
+            .is_ok_and(|output| output.status.success())
+    {
         // Distribution toolchains may omit rust-lld. A Linux desktop
         // without Windows interop doesn't need the bridge.
         println!("cargo:warning=WSLg foreground support requires clang and rust-lld");

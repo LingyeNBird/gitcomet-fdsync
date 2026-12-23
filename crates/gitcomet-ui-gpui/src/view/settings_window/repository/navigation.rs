@@ -24,7 +24,7 @@ impl RepositorySection {
         query.split_whitespace().all(|word| terms.contains(word))
     }
 
-    fn item(self) -> (&'static str, &'static str, &'static str) {
+    fn item(self) -> (&'static str, &'static str, gpui::SharedString) {
         match self {
             Self::General => {
                 let general = SettingsCategory::General;
@@ -33,7 +33,7 @@ impl RepositorySection {
             Self::GitFlow => (
                 "settings_window_nav_git_flow",
                 "icons/git_flow.svg",
-                "Git Flow",
+                gpui::SharedString::from("Git Flow"),
             ),
         }
     }

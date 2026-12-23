@@ -327,7 +327,7 @@ fn detail(
         )
         .when(error_count > 1, |actions| {
             actions.child(
-                components::Button::new("error_details_dismiss_all", "Dismiss all").on_click(
+                components::Button::new("error_details_dismiss_all", crate::tr!("ui.dismiss_all_a5c313")).on_click(
                     theme,
                     cx,
                     move |this, _e, window, cx| {
@@ -521,7 +521,7 @@ pub(super) fn panel(
         .on_click(theme, cx, |this, _e, window, cx| {
             this.close_popover_and_restore_focus(window, cx);
         })
-        .gitcomet_tooltip(theme, "Close; the errors stay until dismissed".into());
+        .gitcomet_tooltip(theme, crate::tr!("ui.close_the_errors_stay_until_dismisse_85fbf5"));
 
     let body = match selected {
         Some((id, notice)) => {
@@ -549,7 +549,7 @@ pub(super) fn panel(
             .items_center()
             .justify_center()
             .text_color(theme.colors.foreground.secondary)
-            .child("No errors")
+            .child(crate::tr!("ui.no_errors_605256"))
             .into_any_element(),
     };
 

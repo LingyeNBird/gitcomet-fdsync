@@ -361,7 +361,7 @@ impl HistoryView {
             .items_center()
             .px_3()
             .text_color(theme.colors.foreground.secondary)
-            .child("Could not load commits. Click to retry.")
+            .child(crate::tr!("ui.could_not_load_commits_click_to_retr_9c3fd2"))
             .when(failed, |row| {
                 row.control_interaction(
                     controls::InteractionStyle::new(theme),
@@ -750,7 +750,7 @@ fn history_table_row(
                 active_context_menu_invoker == Some(&invoker),
             )
             .debug_selector(move || format!("history_worktree_more_{ix}"))
-            .gitcomet_tooltip(theme, "All worktrees on this commit".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.all_worktrees_on_this_commit_1ad527"))
             .on_activate(
                 false,
                 controls::ControlActivation::Nested,
@@ -955,7 +955,7 @@ fn worktree_counts(
             div()
                 .text_size(theme.ui_text(12.0))
                 .text_color(theme.colors.status.warning.foreground)
-                .child("Last known")
+                .child(crate::tr!("ui.last_known_4251ee"))
                 .into_any_element(),
         );
     }
@@ -1147,7 +1147,7 @@ fn worktree_uncommitted_history_row(
                     .text_color(label_color)
                     .line_clamp(1)
                     .whitespace_nowrap()
-                    .child("Worktree changes"),
+                    .child(crate::tr!("ui.worktree_changes_331a8e")),
             );
             if !parts.is_empty() {
                 summary = summary.child(div().flex().items_center().gap_2().children(parts));
@@ -1349,7 +1349,7 @@ fn working_tree_summary_history_row(
                     .text_color(label_color)
                     .line_clamp(1)
                     .whitespace_nowrap()
-                    .child("Uncommitted changes"),
+                    .child(crate::tr!("ui.uncommitted_changes_79d1ac")),
             );
             if !parts.is_empty() {
                 summary = summary.child(div().flex().items_center().gap_2().children(parts));
@@ -1371,7 +1371,7 @@ fn working_tree_summary_history_row(
                     .font_family(UI_MONOSPACE_FONT_FAMILY)
                     .text_color(theme.colors.foreground.secondary)
                     .whitespace_nowrap()
-                    .child("Click to review"),
+                    .child(crate::tr!("ui.click_to_review_0b52d9")),
             )
         })
         .when(visible.sha, |row| {

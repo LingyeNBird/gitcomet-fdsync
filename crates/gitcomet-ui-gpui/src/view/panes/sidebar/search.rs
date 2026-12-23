@@ -897,7 +897,7 @@ impl SidebarPaneView {
                     }
                 },
             )
-            .tooltip("Show current item")
+            .tooltip(crate::tr!("ui.show_current_item_ac5418"))
             .start_slot(icons::svg_icon(
                 "icons/locate.svg",
                 theme.colors.foreground.secondary,

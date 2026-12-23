@@ -1146,7 +1146,7 @@ impl GitCometView {
         let auth_prompt_secret_input = cx.new(|cx| {
             let mut input = components::TextInput::new(
                 components::TextInputOptions {
-                    placeholder: "Password / passphrase / confirmation".into(),
+                    placeholder: crate::tr!("ui.password_passphrase_confirmation_5fd72d"),
                     ..Default::default()
                 },
                 cx,
@@ -2319,7 +2319,7 @@ impl GitCometView {
         let Some(workdir) = self.active_repo_workdir() else {
             self.push_toast(
                 components::ToastKind::Error,
-                "No active repository to open in code editor.".to_string(),
+                crate::tr_string!("ui.no_active_repository_to_open_in_code_2c9e3e"),
                 cx,
             );
             return;
@@ -2510,7 +2510,7 @@ impl GitCometView {
             |this, result, cx| match result {
                 Ok(()) => this.push_toast(
                     components::ToastKind::Success,
-                    "Opened crash report page in your browser.".to_string(),
+                    crate::tr_string!("ui.opened_crash_report_page_in_your_bro_819a04"),
                     cx,
                 ),
                 Err(err) => this.push_toast(

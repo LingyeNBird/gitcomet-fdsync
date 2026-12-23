@@ -85,7 +85,7 @@ pub(super) fn panel(
         theme,
         dialog_cancel_button("merge_commit_cancel", "merge_commit_cancel_hint", theme, cx),
         div().flex().items_center().gap_1().child(
-            components::Button::new("merge_commit_confirm", "Merge")
+            components::Button::new("merge_commit_confirm", crate::tr!("ui.merge_ea8f0d"))
                 .disabled_reason(disabled_reason)
                 .style(components::ButtonStyle::Filled)
                 .on_click(theme, cx, move |this, _e, _w, cx| dispatch(this, cx)),

@@ -170,14 +170,14 @@ impl HistoryView {
         } else if count == 0 {
             match repo.map(|r| &r.history_state.log) {
                 None => {
-                    components::empty_state(theme, "History", "No repository.").into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.history_90ccd6"), crate::tr!("ui.no_repository_42cf61")).into_any_element()
                 }
                 Some(Loadable::Loading) => div().into_any_element(),
                 Some(Loadable::Error(e)) => {
-                    components::empty_state(theme, "History", e.clone()).into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.history_90ccd6"), e.clone()).into_any_element()
                 }
                 Some(Loadable::NotLoaded) | Some(Loadable::Ready(_)) => {
-                    components::empty_state(theme, "History", "No commits.").into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.history_90ccd6"), crate::tr!("ui.no_commits_5df3fb")).into_any_element()
                 }
             }
         } else if self.indexed.presentation.is_some() {
@@ -1433,7 +1433,7 @@ impl HistoryView {
                     .debug_selector(|| "history_message_header_cell".to_string())
                     .items_center()
                     .when_some(message_control, |cell, control| cell.gap_2().child(control))
-                    .child(div().flex_none().child("MESSAGE"))
+                    .child(div().flex_none().child(crate::tr!("ui.message_cfc6df")))
                     .when_some(message_label, |cell, label| cell.child(
                         div()
                             .flex_1().min_w(px(0.0)).line_clamp(1).whitespace_nowrap()
@@ -1558,7 +1558,7 @@ impl HistoryView {
                     .px(cell_pad)
                     .whitespace_nowrap()
                     .overflow_hidden()
-                    .child("DATE"),
+                    .child(crate::tr!("ui.date_8c76ab")),
             );
         }
 

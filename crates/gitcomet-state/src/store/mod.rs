@@ -1388,7 +1388,9 @@ impl AppStore {
                 .with_context("resolve file path for repository discovery", Some(file))
         })?;
         for parent in file.parent().into_iter().flat_map(|p| p.ancestors()) {
-            if parent.join(".git").symlink_metadata().is_ok() {
+            if parent.join(".git").symlink_metadata().is_ok()
+                || gitcomet_core::fdsync::active_git_dir_for_worktree(parent).is_some()
+            {
                 match self.backend.open(parent) {
                     Ok(repository) => return Ok(Some(repository.spec().workdir.clone())),
                     Err(error)

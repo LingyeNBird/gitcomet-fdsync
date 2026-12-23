@@ -52,6 +52,11 @@ impl Preflight {
 
 pub(super) fn inspect(root: &Path) -> Result<Preflight> {
     let root = canonical_path(root)?;
+    if gitcomet_core::fdsync::is_managed_worktree(&root) {
+        return Err(refusal(BareConversionRefusal::UnsupportedLayout {
+            path: root,
+        }));
+    }
     reject_environment_overrides(&root)?;
     if native_mode(&root)? != RepositoryMode::Bare {
         return Err(refusal(BareConversionRefusal::NotBare));

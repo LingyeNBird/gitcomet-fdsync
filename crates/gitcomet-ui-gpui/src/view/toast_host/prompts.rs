@@ -560,7 +560,7 @@ impl ToastHost {
                     div()
                         .text_size(theme.ui_text(12.0))
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Use Cancel if you do not trust this host."),
+                        .child(crate::tr!("ui.use_cancel_if_you_do_not_trust_this_37df04")),
                 )
             })
             .when_some(prompt.error.clone(), |this, error| {

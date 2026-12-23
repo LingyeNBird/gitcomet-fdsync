@@ -325,7 +325,7 @@ impl GitCometView {
         }
         self.push_toast(
             components::ToastKind::Warning,
-            "Wait for the conflict save to finish.".into(),
+            crate::tr_string!("ui.wait_for_the_conflict_save_to_finish_5735db"),
             cx,
         );
         true
@@ -483,7 +483,7 @@ impl GitCometView {
         }
         self.push_toast(
             components::ToastKind::Warning,
-            "The group changed. Review the open tabs and try again.".into(),
+            crate::tr_string!("ui.the_group_changed_review_the_open_ta_04c4a5"),
             cx,
         );
         false

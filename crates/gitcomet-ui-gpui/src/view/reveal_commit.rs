@@ -127,7 +127,7 @@ impl RevealCommitView {
         let query_input = cx.new(|cx| {
             components::TextInput::new(
                 components::TextInputOptions {
-                    placeholder: "Paste a commit SHA, or type a branch, tag, or revision…".into(),
+                    placeholder: crate::tr!("ui.paste_a_commit_sha_or_type_a_branch_58e39c"),
                     chrome: components::TextInputChrome::None,
                     ..Default::default()
                 },
@@ -417,7 +417,7 @@ impl RevealCommitView {
                     .text_size(theme.ui_text(12.0))
                     .font_weight(FontWeight::MEDIUM)
                     .text_color(theme.colors.foreground.secondary)
-                    .child("Examples"),
+                    .child(crate::tr!("ui.examples_eb01bf")),
             )
             .children(rows)
             .child(
@@ -561,7 +561,7 @@ impl Render for RevealCommitView {
                     .text_size(theme.ui_text(14.0))
                     .font_weight(FontWeight::BOLD)
                     .text_color(theme.colors.foreground.primary)
-                    .child("Go to"),
+                    .child(crate::tr!("ui.go_to_8a68d9")),
             )
             .child(
                 div()

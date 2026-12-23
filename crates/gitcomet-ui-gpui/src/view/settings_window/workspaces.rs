@@ -182,13 +182,13 @@ impl SettingsWindowView {
         let new_window_shortcut = crate::kit::components::secondary_shortcut("N");
         let open_workspace_shortcut = crate::kit::components::secondary_shortcut("Shift+R");
         let new_workspace_button =
-            components::Button::new("settings_window_workspace_new", "New Workspace")
+            components::Button::new("settings_window_workspace_new", crate::tr!("ui.new_workspace_6fa4f1"))
                 .style(components::ButtonStyle::Outlined)
                 .on_click(theme, cx, |_this, _e, _window, cx| {
                     cx.defer(crate::app::open_new_empty_window);
                 });
         let mut card = self
-            .card("settings_window_workspaces", "Workspaces", theme)
+            .card("settings_window_workspaces", crate::tr!("ui.workspaces_205b45"), theme)
             .child(
                 div()
                     .id("settings_window_workspaces_intro")
@@ -223,7 +223,7 @@ impl SettingsWindowView {
                     .py_2()
                     .text_size(theme.ui_text(13.0))
                     .text_color(theme.colors.foreground.secondary)
-                    .child("No saved workspaces."),
+                    .child(crate::tr!("ui.no_saved_workspaces_0f70a3")),
             );
         }
 
@@ -240,7 +240,7 @@ impl SettingsWindowView {
         card = card
             .child(self.subsection_heading(
                 "settings_window_workspace_details",
-                "Selected workspace",
+                crate::tr!("ui.selected_workspace_c3da33"),
                 theme,
             ))
             .child(
@@ -385,7 +385,7 @@ impl SettingsWindowView {
             )
             .child(
                 // Enter also saves; the button makes that discoverable.
-                components::Button::new("settings_window_workspace_name_save", "Save")
+                components::Button::new("settings_window_workspace_name_save", crate::tr!("ui.save_efc007"))
                     .style(components::ButtonStyle::Filled)
                     .disabled_when(
                         self.workspace_name_draft.trim()
@@ -425,7 +425,7 @@ impl SettingsWindowView {
                 .text_color(theme.colors.foreground.secondary)
         };
         if paths.is_empty() {
-            return section.child(detail().px_2().child("No repositories in this workspace."));
+            return section.child(detail().px_2().child(crate::tr!("ui.no_repositories_in_this_workspace_74cce5")));
         }
         let names = repository_names::RepositoryNames::snapshot(cx);
         let mut list = self.detail_container("workspace_repository_list", theme);
@@ -490,7 +490,7 @@ impl SettingsWindowView {
                     info.child(
                         detail()
                             .text_color(theme.colors.status.warning.foreground)
-                            .child("Repository unavailable"),
+                            .child(crate::tr!("ui.repository_unavailable_db7495")),
                     )
                 });
             list = list.child(
@@ -534,7 +534,7 @@ impl SettingsWindowView {
         section.child(list).child(
             detail()
                 .px_2()
-                .child("Repository settings are shared across workspaces."),
+                .child(crate::tr!("ui.repository_settings_are_shared_acros_67f036")),
         )
     }
 
@@ -611,7 +611,7 @@ impl SettingsWindowView {
                 );
         }
         zone.child(
-            components::Button::new("settings_window_workspace_delete", "Delete workspace")
+            components::Button::new("settings_window_workspace_delete", crate::tr!("ui.delete_workspace_bc2cf9"))
                 .style(components::ButtonStyle::Danger)
                 .start_slot(trash())
                 .on_click(theme, cx, move |this, _e, _window, cx| {

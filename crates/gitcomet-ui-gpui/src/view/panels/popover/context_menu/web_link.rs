@@ -6,14 +6,14 @@ pub(super) fn model(url: &str, load_remote_image_url: Option<&str>) -> ContextMe
 
 fn model_for_web_link(url: &str, load_remote_image_url: Option<&str>) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("Link".into()),
+        ContextMenuItem::Header(crate::tr!("ui.link_d05170").into()),
         ContextMenuItem::Label(url.to_owned().into()),
         ContextMenuItem::Separator,
     ];
     if let Some(image_url) = load_remote_image_url {
         items.extend([
             ContextMenuItem::Entry {
-                label: "Load image".into(),
+                label: crate::tr!("ui.load_image_5ea67c"),
                 icon: Some("icons/refresh.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -26,7 +26,7 @@ fn model_for_web_link(url: &str, load_remote_image_url: Option<&str>) -> Context
     }
     items.extend([
         ContextMenuItem::Entry {
-            label: "Open in web browser".into(),
+            label: crate::tr!("ui.open_in_web_browser_3d05a9"),
             icon: Some("icons/link.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -35,7 +35,7 @@ fn model_for_web_link(url: &str, load_remote_image_url: Option<&str>) -> Context
             }),
         },
         ContextMenuItem::Entry {
-            label: "Copy link address".into(),
+            label: crate::tr!("ui.copy_link_address_c83fb0"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,

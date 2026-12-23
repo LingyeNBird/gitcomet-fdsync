@@ -221,7 +221,7 @@ pub(in crate::view) fn menu_action_tooltip(
     tooltip
         .filter(|text| !text.trim().is_empty())
         .cloned()
-        .or_else(|| disabled.then_some("The extension disabled this action.".into()))
+        .or_else(|| disabled.then_some(crate::tr!("ui.the_extension_disabled_this_action_011e77")))
 }
 
 /// The extension entries of `location`, in registration order; none while

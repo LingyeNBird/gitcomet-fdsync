@@ -76,7 +76,7 @@ pub(super) fn panel(
             theme,
             cx,
         ),
-        components::Button::new("discard_changes_go", "Discard")
+        components::Button::new("discard_changes_go", crate::tr!("ui.discard_36fff6"))
             .style(components::ButtonStyle::Danger)
             .disabled_when(!can_discard, "Select a file to discard its changes.")
             .on_click(theme, cx, move |this, _e, window, cx| {

@@ -269,7 +269,7 @@ impl DiffRenderer {
         ui_scale_percent: u32,
     ) -> AnyElement {
         let Some(kind) = self.diagram_kind() else {
-            return components::empty_state(theme, "Preview", "No diagram selected.")
+            return components::empty_state(theme, crate::tr!("ui.preview_f1fbb2"), crate::tr!("ui.no_diagram_selected_6965a9"))
                 .into_any_element();
         };
         let (old, new) = self.diagram_inputs(kind);
@@ -282,7 +282,7 @@ impl DiffRenderer {
                 placement: DiagramPlacement::Pane(input),
             }
             .into_any_element(),
-            None => components::empty_state_message(theme, "No diagram").into_any_element(),
+            None => components::empty_state_message(theme, crate::tr!("ui.no_diagram_049361")).into_any_element(),
         };
         let content = if self.diff_surface().file_preview || self.one_sided_layout() {
             rendered_preview::PreviewContent::File(preview("diagram_file", new.or(old)))

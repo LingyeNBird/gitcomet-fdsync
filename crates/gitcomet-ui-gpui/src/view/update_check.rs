@@ -47,10 +47,6 @@ pub(crate) fn update_checks_disabled_by_environment() -> bool {
 /// update source, or `GITCOMET_UPDATE_REPO` supplies one.
 pub(crate) fn update_checks_available() -> bool {
     std::env::var_os(UPDATE_CHECK_REPO_ENV).is_some_and(|value| !value.is_empty())
-        || !matches!(
-            gitcomet_core::identity::current().update_source(),
-            gitcomet_core::identity::UpdateSource::Disabled
-        )
 }
 
 /// What "Check for updates" runs.
@@ -186,7 +182,7 @@ impl GitCometView {
                         Err(()) if manual => {
                             this.push_toast(
                                 components::ToastKind::Warning,
-                                "Could not check for updates. Please try again later.".to_string(),
+                                crate::tr_string!("ui.could_not_check_for_updates_please_t_5d9d6c"),
                                 cx,
                             );
                         }

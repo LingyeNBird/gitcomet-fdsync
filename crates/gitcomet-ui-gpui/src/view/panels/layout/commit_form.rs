@@ -50,30 +50,39 @@ impl CommitOptions {
 
     /// The commit button's label and tooltip. Skipped hooks show on the button
     /// itself, since the choice outlasts the commit it was made for.
-    pub(super) fn button_text(self) -> (&'static str, &'static str) {
+    pub(super) fn button_text(self) -> (SharedString, SharedString) {
         match (self.amend, self.push_after, self.skip_hooks) {
-            (false, false, false) => ("Commit", "Commit staged changes"),
-            (false, true, false) => ("Commit & Push", "Commit staged changes and push"),
-            (true, false, false) => ("Amend", "Amend the previous commit"),
+            (false, false, false) => (
+                crate::tr!("core_tables.commit_btn"),
+                crate::tr!("core_tables.commit_btn_tip"),
+            ),
+            (false, true, false) => (
+                crate::tr!("core_tables.commit_push_btn"),
+                crate::tr!("core_tables.commit_push_btn_tip"),
+            ),
+            (true, false, false) => (
+                crate::tr!("core_tables.amend_btn"),
+                crate::tr!("core_tables.amend_btn_tip"),
+            ),
             (true, true, false) => (
-                "Amend & Push",
-                "Amend the previous commit; published amends require explicit force push with lease",
+                crate::tr!("core_tables.amend_push_btn"),
+                crate::tr!("core_tables.amend_push_btn_tip"),
             ),
             (false, false, true) => (
-                "Commit without Hooks",
-                "Commit staged changes without running the pre-commit and commit-msg hooks",
+                crate::tr!("core_tables.commit_no_hooks_btn"),
+                crate::tr!("core_tables.commit_no_hooks_btn_tip"),
             ),
             (false, true, true) => (
-                "Commit & Push without Hooks",
-                "Commit staged changes and push without running the pre-commit, commit-msg and pre-push hooks",
+                crate::tr!("core_tables.commit_push_no_hooks_btn"),
+                crate::tr!("core_tables.commit_push_no_hooks_btn_tip"),
             ),
             (true, false, true) => (
-                "Amend without Hooks",
-                "Amend the previous commit without running the pre-commit and commit-msg hooks",
+                crate::tr!("core_tables.amend_no_hooks_btn"),
+                crate::tr!("core_tables.amend_no_hooks_btn_tip"),
             ),
             (true, true, true) => (
-                "Amend & Push without Hooks",
-                "Amend the previous commit without running the pre-commit, commit-msg and pre-push hooks; published amends require explicit force push with lease",
+                crate::tr!("core_tables.amend_push_no_hooks_btn"),
+                crate::tr!("core_tables.amend_push_no_hooks_btn_tip"),
             ),
         }
     }
@@ -353,7 +362,7 @@ impl DetailsPaneView {
             )
             .open(open)
             .disabled_when(self.active_repo_id().is_none(), OPEN_REPO_REASON)
-            .tooltip("Previous commit messages")
+            .tooltip(crate::tr!("ui.previous_commit_messages_439e41"))
             .on_click(theme, cx, move |this, e, window, cx| {
                 let Some(repo_id) = this.active_repo_id() else {
                     return;
@@ -398,10 +407,10 @@ impl DetailsPaneView {
             .filter(|_| child.is_some_and(|child| self.records_in_parent(child)));
         let (commit_tooltip, push_tooltip): (SharedString, SharedString) = match recording {
             Some(record) => (
-                record.commit_tooltip(commit_tooltip).into(),
-                record.push_tooltip(push_tooltip).into(),
+                record.commit_tooltip(commit_tooltip.as_ref()).into(),
+                record.push_tooltip(push_tooltip.as_ref()).into(),
             ),
-            None => (commit_tooltip.into(), push_tooltip.into()),
+            None => (commit_tooltip, push_tooltip),
         };
         let commit_message = div()
             .id(("commit_message_container", repo_key))
@@ -470,7 +479,7 @@ impl DetailsPaneView {
             theme,
             scaled_px,
             "commit_amend_toggle",
-            "Amend previous commit".into(),
+            crate::tr!("core_tables.commit_amend_toggle"),
             amend,
             amend_disabled_reason.is_some(),
         )
@@ -490,7 +499,7 @@ impl DetailsPaneView {
             theme,
             scaled_px,
             "commit_skip_hooks_toggle",
-            "Skip hooks".into(),
+            crate::tr!("core_tables.commit_skip_hooks_toggle"),
             options.skip_hooks,
             false,
         )
@@ -505,7 +514,7 @@ impl DetailsPaneView {
         )
         .gitcomet_tooltip(
             theme,
-            "Skip the pre-commit, commit-msg and pre-push hooks until this window closes".into(),
+            crate::tr!("ui.skip_the_pre_commit_commit_msg_and_p_c753e5"),
         );
         let parent_card = parent_record
             .zip(child)
@@ -535,7 +544,7 @@ impl DetailsPaneView {
                             .text_size(theme.ui_text(13.0))
                             .font_weight(FontWeight::MEDIUM)
                             .text_color(theme.colors.foreground.primary)
-                            .child("Commit Message"),
+                            .child(crate::tr!("ui.commit_message_4f1824")),
                     )
                     .child(self.commit_message_readout.clone()),
             )
@@ -599,7 +608,7 @@ impl DetailsPaneView {
             theme,
             scaled_px,
             "record_in_parent_toggle",
-            format!("Record in {}", record.parent_name).into(),
+            crate::tr!("core_tables.commit_record_in", parent = record.parent_name.as_ref()),
             on,
             false,
         )

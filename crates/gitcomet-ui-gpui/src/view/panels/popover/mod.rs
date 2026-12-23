@@ -956,7 +956,7 @@ impl ConfirmDialog {
         let strut = div()
             .flex_none()
             .w_0()
-            .children((0..lines).map(|_| div().child("\u{a0}")));
+            .children((0..lines).map(|_| div().child(crate::tr!("ui.u_a0_757b8c"))));
         self.sections.push(
             Self::body(theme)
                 .debug_selector(|| "confirm_dialog_body".into())
@@ -1157,7 +1157,8 @@ pub(super) fn popover_detail(theme: AppTheme, text: impl Into<SharedString>) -> 
         .child(text.into())
 }
 
-pub(super) fn input_label(theme: AppTheme, label: &'static str) -> gpui::Div {
+pub(super) fn input_label(theme: AppTheme, label: impl Into<SharedString>) -> gpui::Div {
+    let label = label.into();
     div()
         .px_2()
         .py_1()

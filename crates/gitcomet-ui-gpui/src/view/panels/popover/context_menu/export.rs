@@ -57,7 +57,7 @@ pub(super) fn submenu(
         patch("Patch", false),
         patch("Patch multiple commits", true),
         ContextMenuItem::Entry {
-            label: "Copy changes to clipboard".into(),
+            label: crate::tr!("ui.copy_changes_to_clipboard_fffdb3"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -191,7 +191,7 @@ impl PopoverHost {
                 files: false,
                 directories: true,
                 multiple: false,
-                prompt: Some("Export patch to folder".into()),
+                prompt: Some(crate::tr!("ui.export_patch_to_folder_7e40ac")),
                 directory: None,
             });
             Either::Right(async move {

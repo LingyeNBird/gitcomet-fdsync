@@ -65,6 +65,9 @@ impl ConfigInputs {
         if let Some(path) = gix::path::env::xdg_config("config", &mut |key| std::env::var_os(key)) {
             paths.push(path);
         }
+        if let Some(fdsync_config) = gitcomet_core::fdsync::fdsync_git_config_path() {
+            paths.push(fdsync_config);
+        }
         let mut depends_on_branch = false;
         for section in config.plumbing().sections() {
             if let Some(path) = &section.meta().path {

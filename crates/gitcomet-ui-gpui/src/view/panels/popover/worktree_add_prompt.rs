@@ -342,7 +342,7 @@ fn browse_folder(
         files: false,
         directories: true,
         multiple: false,
-        prompt: Some("Select worktree folder".into()),
+        prompt: Some(crate::tr!("ui.select_worktree_folder_b00a0d")),
         directory,
     });
 
@@ -374,10 +374,10 @@ fn browse_folder(
 fn submit_button(theme: AppTheme, blocked: Option<&WorktreeAddBlocked>) -> components::Button {
     match blocked {
         Some(WorktreeAddBlocked::CheckedOut(_)) => {
-            components::Button::new("worktree_add_open", "Open worktree")
+            components::Button::new("worktree_add_open", crate::tr!("ui.open_worktree_fd1579"))
                 .separated_end_slot(super::hotkey_hint(theme, "worktree_add_open_hint", "Enter"))
         }
-        _ => components::Button::new("worktree_add_go", "Add")
+        _ => components::Button::new("worktree_add_go", crate::tr!("ui.add_61cc55"))
             .disabled_reason(blocked.and_then(WorktreeAddBlocked::disabled_reason))
             .separated_end_slot(super::hotkey_hint(theme, "worktree_add_go_hint", "Enter")),
     }
@@ -438,7 +438,7 @@ pub(super) fn panel(
                     cx,
                 )
                 .tooltip_host(this.tooltip_host.clone())
-                .empty_text("No matches")
+                .empty_text(crate::tr!("ui.no_matches_cd0af6"))
                 .max_height(scaled_px(branch_picker::REF_PICKER_LIST_MAX_HEIGHT_PX))
                 .selected_index(this.branch_picker_selected_index)
                 .render(
@@ -473,7 +473,7 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(640.0))
-        .child(popover_title(theme, "Add worktree"))
+        .child(popover_title(theme, crate::tr!("ui.add_worktree_d9dee3")))
         .child(super::popover_rule(theme))
         .child(
             div().px_1().py_1().child(
@@ -498,7 +498,7 @@ pub(super) fn panel(
             ),
         )
         .when(create_branch, |panel| {
-            panel.child(input_label(theme, "New branch name")).child(
+            panel.child(input_label(theme, crate::tr!("ui.new_branch_name_d0df61"))).child(
                 div()
                     .debug_selector(|| "worktree_add_new_branch".to_string())
                     .px_2()
@@ -525,10 +525,10 @@ pub(super) fn panel(
                     .pb_1()
                     .text_size(theme.ui_text(12.0))
                     .text_color(theme.colors.foreground.secondary)
-                    .child("Not a local branch: the worktree starts on a detached HEAD."),
+                    .child(crate::tr!("ui.not_a_local_branch_the_worktree_star_4a6ec1")),
             )
         })
-        .child(input_label(theme, "Worktree folder"))
+        .child(input_label(theme, crate::tr!("ui.worktree_folder_7816ae")))
         .child(
             div()
                 .px_2()
@@ -545,7 +545,7 @@ pub(super) fn panel(
                         .child(this.worktree_path_input.clone()),
                 )
                 .child(
-                    components::Button::new("worktree_browse", "Browse")
+                    components::Button::new("worktree_browse", crate::tr!("ui.browse_2f3b5c"))
                         .focus_handle(this.worktree_browse_focus_handle.clone())
                         .style(components::ButtonStyle::Outlined)
                         .on_click(theme, cx, move |this, _e, window, cx| {

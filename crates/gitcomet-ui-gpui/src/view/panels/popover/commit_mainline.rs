@@ -153,7 +153,7 @@ pub(super) fn mainline_section(
             div()
                 .text_size(theme.ui_text(12.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Mainline parent"),
+                .child(crate::tr!("ui.mainline_parent_061707")),
         )
         .child(
             div()

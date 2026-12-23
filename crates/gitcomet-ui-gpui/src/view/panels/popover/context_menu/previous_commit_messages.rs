@@ -20,7 +20,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
 fn model_for_recent_commit_messages(
     messages: Option<&Loadable<Arc<Vec<RecentCommitMessage>>>>,
 ) -> ContextMenuModel {
-    let mut items = vec![ContextMenuItem::Header("Previous commit messages".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.previous_commit_messages_439e41").into())];
 
     match messages {
         Some(Loadable::Ready(messages)) if !messages.is_empty() => {
@@ -39,7 +39,7 @@ fn model_for_recent_commit_messages(
         }
         Some(Loadable::Loading) => {
             items.push(ContextMenuItem::Separator);
-            items.push(ContextMenuItem::Label("Loading...".into()));
+            items.push(ContextMenuItem::Label(crate::tr!("ui.loading_b04ba4").into()));
         }
         Some(Loadable::Error(error)) => {
             items.push(ContextMenuItem::Separator);
@@ -47,7 +47,7 @@ fn model_for_recent_commit_messages(
         }
         Some(Loadable::Ready(_)) | Some(Loadable::NotLoaded) | None => {
             items.push(ContextMenuItem::Separator);
-            items.push(ContextMenuItem::Label("No previous commit messages".into()));
+            items.push(ContextMenuItem::Label(crate::tr!("ui.no_previous_commit_messages_55bc1e").into()));
         }
     }
 

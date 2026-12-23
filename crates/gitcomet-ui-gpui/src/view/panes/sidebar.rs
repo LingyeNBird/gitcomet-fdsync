@@ -736,7 +736,7 @@ impl SidebarPaneView {
         let file_browser_search_input = cx.new(|cx| {
             let mut input = TextInput::new(
                 TextInputOptions {
-                    placeholder: "Search files".into(),
+                    placeholder: crate::tr!("ui.search_files_ec8825"),
                     chrome: TextInputChrome::None,
                     multiline: true,
                     ..Default::default()
@@ -779,7 +779,7 @@ impl SidebarPaneView {
         let branch_filter_input = cx.new(|cx| {
             TextInput::new(
                 TextInputOptions {
-                    placeholder: "Search branches".into(),
+                    placeholder: crate::tr!("ui.search_branches_ab2f83"),
                     chrome: TextInputChrome::None,
                     ..Default::default()
                 },
@@ -814,7 +814,7 @@ impl SidebarPaneView {
             explorer_name_input: cx.new(|cx| {
                 TextInput::new(
                     TextInputOptions {
-                        placeholder: "Name".into(),
+                        placeholder: crate::tr!("ui.name_709a23"),
                         chrome: TextInputChrome::None,
                         ..Default::default()
                     },
@@ -2251,7 +2251,7 @@ impl SidebarPaneView {
                             .child(format!("Focusing {}/{}", count.focused, count.total)),
                     )
                     .child(
-                        components::Button::new("branch_sidebar_focus_banner_stop", "Stop focus")
+                        components::Button::new("branch_sidebar_focus_banner_stop", crate::tr!("ui.stop_focus_e178a7"))
                             .borderless()
                             .on_click(theme, cx, move |_this, _e, _w, _cx| {
                                 store.dispatch(HistoryFilterMsg::SetFocus {
@@ -2326,7 +2326,7 @@ impl SidebarPaneView {
                 .children(filter_bar)
                 .child(components::empty_state(
                     theme,
-                    "Branches",
+                    crate::tr!("ui.branches_f57822"),
                     "No repository selected.",
                 ))
                 .into_any();
@@ -2817,7 +2817,7 @@ fn unsaved_file_row(
                 .debug_selector(move || format!("file_browser_unsaved_discard_{ix}"))
                 .gitcomet_tooltip(
                     theme,
-                    "Throw away the unsaved changes and reload this file from disk".into(),
+                    crate::tr!("ui.throw_away_the_unsaved_changes_and_r_6b6725"),
                 ),
         )
         .into_any_element()

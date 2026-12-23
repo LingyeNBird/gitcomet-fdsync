@@ -20,7 +20,7 @@ pub(in super::super) fn model_for_layout(
     current: crate::view::FileListLayout,
 ) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("Layout".into()),
+        ContextMenuItem::Header(crate::tr!("ui.layout_972ad8").into()),
         ContextMenuItem::Separator,
     ];
     for layout in crate::view::FileListLayout::ALL {

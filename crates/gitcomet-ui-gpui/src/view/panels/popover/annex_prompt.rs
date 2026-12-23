@@ -294,7 +294,7 @@ pub(super) fn panel(
         _ => "Apply",
     };
     let force_unused = is_unused.then(|| {
-        components::Button::new("annex_prompt_force_unused", "Drop without verified copies")
+        components::Button::new("annex_prompt_force_unused", crate::tr!("ui.drop_without_verified_copies_d1e5a0"))
             .style(components::ButtonStyle::Danger)
             .disabled_reason(disabled_reason)
             .on_click(theme, cx, move |this, _e, window, cx| {

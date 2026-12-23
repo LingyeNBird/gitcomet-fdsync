@@ -4,6 +4,7 @@
 use super::*;
 use gitcomet_state::history_filter::HistoryFilterMsg;
 
+#[allow(dead_code)]
 const REMOTE_HIDDEN_IN_HISTORY_TOOLTIP: &str =
     "Hidden from the history graph (right-click to show it again)";
 
@@ -66,8 +67,8 @@ impl SidebarPaneView {
         let theme = ctx.theme;
         let repo_id = ctx.repo_id;
         let label: SharedString = match section {
-            BranchSection::Local => "Local Branches".into(),
-            BranchSection::Remote => "Remote Branches".into(),
+            BranchSection::Local => crate::tr!("core_tables.sidebar_local_branches"),
+            BranchSection::Remote => crate::tr!("core_tables.sidebar_remote_branches"),
         };
         let tooltip = label.clone();
         let section_key = match section {
@@ -142,7 +143,7 @@ impl SidebarPaneView {
         ctx.section_row(ix, fold.collapse_key.clone())
             .debug_selector(move || format!("stash_section_{ix}"))
             .interactive_row(row_style, row_state)
-            .child(ctx.section_title(ix, "Stashes", &fold))
+            .child(ctx.section_title(ix, crate::tr!("core_tables.sidebar_stashes"), &fold))
             .when(show_stash_spinner, |d| {
                 d.child(
                     div()
@@ -151,7 +152,7 @@ impl SidebarPaneView {
                 )
             })
             .child(ctx.section_actions(this, ix, &fold.collapse_key, cx))
-            .gitcomet_tooltip(theme, "Stashes (Right-click for actions)".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.stashes_right_click_for_actions_dc7366"))
             .on_activate(
                 false,
                 controls::ControlActivation::Composite,
@@ -207,7 +208,7 @@ impl SidebarPaneView {
         ctx.section_row(ix, fold.collapse_key.clone())
             .debug_selector(move || format!("tags_section_{ix}"))
             .interactive_row(row_style, row_state)
-            .child(ctx.section_title(ix, "Tags", &fold))
+            .child(ctx.section_title(ix, crate::tr!("core_tables.sidebar_tags"), &fold))
             .when(show_tags_spinner, |d| {
                 d.child(
                     div()
@@ -216,7 +217,7 @@ impl SidebarPaneView {
                 )
             })
             .child(ctx.section_actions(this, ix, &fold.collapse_key, cx))
-            .gitcomet_tooltip(theme, "Tags (Right-click for actions)".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.tags_right_click_for_actions_5cc833"))
             .on_activate(
                 false,
                 controls::ControlActivation::Composite,
@@ -375,7 +376,7 @@ impl SidebarPaneView {
         ctx.section_row(ix, fold.collapse_key.clone())
             .debug_selector(move || format!("worktrees_section_{ix}"))
             .interactive_row(row_style, row_state)
-            .child(ctx.section_title(ix, "Worktrees", &fold))
+            .child(ctx.section_title(ix, crate::tr!("core_tables.sidebar_worktrees"), &fold))
             .when(show_worktrees_spinner, |d| {
                 d.child(
                     div()
@@ -391,7 +392,7 @@ impl SidebarPaneView {
             .child(this.worktree_sort_button(theme, button_size, cx))
             .gitcomet_tooltip(
                 theme,
-                "Worktrees (Sort / Add / Refresh / Open / Remove)".into(),
+                crate::tr!("ui.worktrees_sort_add_refresh_open_remo_9be6a7"),
             )
             .on_activate(
                 false,
@@ -449,7 +450,7 @@ impl SidebarPaneView {
         ctx.section_row(ix, fold.collapse_key.clone())
             .debug_selector(move || format!("submodules_section_{ix}"))
             .interactive_row(row_style, row_state)
-            .child(ctx.section_title(ix, "Submodules", &fold))
+            .child(ctx.section_title(ix, crate::tr!("core_tables.sidebar_submodules"), &fold))
             .when(show_submodules_spinner, |d| {
                 d.child(
                     div()
@@ -462,7 +463,7 @@ impl SidebarPaneView {
                 )
             })
             .child(ctx.section_actions(this, ix, &fold.collapse_key, cx))
-            .gitcomet_tooltip(theme, "Submodules (Add / Update / Open / Remove)".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.submodules_add_update_open_remove_505076"))
             .on_activate(
                 false,
                 controls::ControlActivation::Composite,
@@ -553,11 +554,10 @@ impl SidebarPaneView {
                     .gitcomet_tooltip(
                         theme,
                         if remote_in_history_focus {
-                            "Stop focus"
+                            crate::tr!("core_tables.sidebar_stop_focus")
                         } else {
-                            "Focus"
-                        }
-                        .into(),
+                            crate::tr!("core_tables.sidebar_focus")
+                        },
                     )
                     .on_activate(
                         false,
@@ -635,7 +635,7 @@ impl SidebarPaneView {
                         .debug_selector(move || format!("sidebar_remote_hidden_in_history_{ix}"))
                         .child(ctx.svg_icon("icons/eye_off.svg", ctx.icon_primary, 14.0)),
                 )
-                .gitcomet_tooltip(theme, REMOTE_HIDDEN_IN_HISTORY_TOOLTIP.into())
+                .gitcomet_tooltip(theme, crate::tr!("core_tables.sidebar_remote_hidden_tip"))
             })
             .on_activate(
                 false,
@@ -769,11 +769,10 @@ impl SidebarPaneView {
                     .gitcomet_tooltip(
                         theme,
                         if all_focused {
-                            "Stop focusing group"
+                            crate::tr!("core_tables.sidebar_stop_focus_group")
                         } else {
-                            "Focus group"
-                        }
-                        .into(),
+                            crate::tr!("core_tables.sidebar_focus_group")
+                        },
                     )
                     .on_activate(
                         false,

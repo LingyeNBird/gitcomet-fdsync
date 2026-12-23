@@ -159,6 +159,7 @@ pub(super) fn apply_ui_settings(
     apply_setting!(remote_markdown_image_policy);
     apply_setting!(allowed_remote_protocols);
     apply_setting!(check_for_updates_on_startup);
+    apply_setting!(ui_language);
     apply_setting!(auto_save_file_edits);
     apply_setting!(open_next_file_after_last_change);
     apply_setting!(commit_message_auto_wrap);

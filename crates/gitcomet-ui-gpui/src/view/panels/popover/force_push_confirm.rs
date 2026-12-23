@@ -33,7 +33,7 @@ pub(super) fn panel(
     dialog.render(
         theme,
         dialog_cancel_button("force_push_cancel", "force_push_cancel_hint", theme, cx),
-        components::Button::new("force_push_go", "Force push with lease")
+        components::Button::new("force_push_go", crate::tr!("ui.force_push_with_lease_909e33"))
             .style(components::ButtonStyle::Danger)
             .disabled_when(
                 lease.is_none(),

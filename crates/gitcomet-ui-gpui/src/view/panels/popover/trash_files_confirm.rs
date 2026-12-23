@@ -138,7 +138,7 @@ pub(super) fn panel(
     .render(
         theme,
         dialog_cancel_button("trash_files_cancel", "trash_files_cancel_hint", theme, cx),
-        components::Button::new("trash_files_confirm", "Move to Trash")
+        components::Button::new("trash_files_confirm", crate::tr!("ui.move_to_trash_dffd3b"))
             .style(components::ButtonStyle::Danger)
             .disabled_reason(blocked)
             .on_click(theme, cx, move |this, _e, window, cx| {

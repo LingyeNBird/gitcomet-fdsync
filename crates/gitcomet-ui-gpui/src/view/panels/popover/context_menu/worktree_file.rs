@@ -67,7 +67,7 @@ pub(super) fn model(
         entry(
             "View diff",
             "icons/file.svg",
-            (!can_view).then_some("This change is no longer listed for the worktree.".into()),
+            (!can_view).then_some(crate::tr!("ui.this_change_is_no_longer_listed_for_be02df")),
             ContextMenuAction::OpenWorktreeDiff {
                 repo_id,
                 worktree_path: worktree_path.to_path_buf(),
@@ -77,7 +77,7 @@ pub(super) fn model(
         entry(
             "Open in worktree tab",
             "icons/open_external.svg",
-            (!can_view).then_some("This change is no longer listed for the worktree.".into()),
+            (!can_view).then_some(crate::tr!("ui.this_change_is_no_longer_listed_for_be02df")),
             ContextMenuAction::OpenSubmoduleDiffInTab {
                 path: worktree_path.to_path_buf(),
                 target: target.clone(),
@@ -86,7 +86,7 @@ pub(super) fn model(
         entry(
             "Open file",
             "icons/file.svg",
-            (!exists).then_some("The file is missing from this worktree.".into()),
+            (!exists).then_some(crate::tr!("ui.the_file_is_missing_from_this_worktr_8b3853")),
             ContextMenuAction::OpenWorktreeFile {
                 worktree_path: worktree_path.to_path_buf(),
                 path: path.to_path_buf(),
@@ -97,7 +97,7 @@ pub(super) fn model(
             "icons/folder.svg",
             absolute
                 .is_none()
-                .then_some("The file path could not be resolved in this worktree.".into()),
+                .then_some(crate::tr!("ui.the_file_path_could_not_be_resolved_6b1ccc")),
             ContextMenuAction::OpenWorktreeFileLocation {
                 worktree_path: worktree_path.to_path_buf(),
                 path: path.to_path_buf(),
@@ -108,7 +108,7 @@ pub(super) fn model(
         items.push(entry(
             "Open in code editor",
             "icons/open_external.svg",
-            (!exists).then_some("The file is missing from this worktree.".into()),
+            (!exists).then_some(crate::tr!("ui.the_file_is_missing_from_this_worktr_8b3853")),
             ContextMenuAction::OpenInCodeEditor {
                 repo_id: None,
                 path: absolute.clone().unwrap_or_default(),
@@ -125,7 +125,7 @@ pub(super) fn model(
         ));
     }
     items.push(ContextMenuItem::Entry {
-        label: "Copy relative path".into(),
+        label: crate::tr!("ui.copy_relative_path_755860"),
         icon: Some("icons/copy.svg".into()),
         shortcut: Some("C".into()),
         disabled_reason: None,

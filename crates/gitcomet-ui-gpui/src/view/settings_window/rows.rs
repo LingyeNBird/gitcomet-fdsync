@@ -38,11 +38,12 @@ impl SettingsWindowView {
     pub(super) fn choice_list<
         T: Copy + Eq + 'static,
         Id: Into<SharedString>,
+        Label: Into<SharedString>,
         Description: Into<SharedString>,
     >(
         &self,
         id: &'static str,
-        options: impl IntoIterator<Item = (T, Id, &'static str, Description)>,
+        options: impl IntoIterator<Item = (T, Id, Label, Description)>,
         selected: T,
         select: fn(&mut Self, T, &mut gpui::Context<Self>),
         theme: AppTheme,
@@ -56,10 +57,14 @@ impl SettingsWindowView {
     }
 
     /// A [`Self::choice_list`] whose labels need no description.
-    pub(super) fn plain_choice_list<T: Copy + Eq + 'static, Id: Into<SharedString>>(
+    pub(super) fn plain_choice_list<
+        T: Copy + Eq + 'static,
+        Id: Into<SharedString>,
+        Label: Into<SharedString>,
+    >(
         &self,
         id: &'static str,
-        options: impl IntoIterator<Item = (T, Id, &'static str)>,
+        options: impl IntoIterator<Item = (T, Id, Label)>,
         selected: T,
         select: fn(&mut Self, T, &mut gpui::Context<Self>),
         theme: AppTheme,
@@ -71,10 +76,10 @@ impl SettingsWindowView {
         self.choice_rows(id, options, selected, select, theme, cx)
     }
 
-    fn choice_rows<T: Copy + Eq + 'static, Id: Into<SharedString>>(
+    fn choice_rows<T: Copy + Eq + 'static, Id: Into<SharedString>, Label: Into<SharedString>>(
         &self,
         id: &'static str,
-        options: impl IntoIterator<Item = (T, Id, &'static str, components::SettingsOptionDetail)>,
+        options: impl IntoIterator<Item = (T, Id, Label, components::SettingsOptionDetail)>,
         selected: T,
         select: fn(&mut Self, T, &mut gpui::Context<Self>),
         theme: AppTheme,
@@ -97,7 +102,7 @@ impl SettingsWindowView {
     pub(super) fn empty_dropdown_list(
         &self,
         id: &'static str,
-        message: &'static str,
+        message: impl Into<SharedString>,
         theme: AppTheme,
     ) -> Stateful<gpui::Div> {
         self.detail_container(id, theme)
@@ -106,7 +111,7 @@ impl SettingsWindowView {
             .px_2()
             .text_size(theme.ui_text(14.0))
             .text_color(theme.colors.foreground.secondary)
-            .child(message)
+            .child(message.into())
     }
 
     /// Let GPUI measure short lists. For long lists the viewport fits an
@@ -165,7 +170,7 @@ impl SettingsWindowView {
     pub(super) fn summary_row(
         &self,
         id: &'static str,
-        label: &'static str,
+        label: impl Into<SharedString>,
         value: SharedString,
         expanded: bool,
         theme: AppTheme,
@@ -233,7 +238,7 @@ impl SettingsWindowView {
         theme: AppTheme,
         cx: &mut gpui::Context<Self>,
     ) -> Stateful<gpui::Div> {
-        let copy_button = components::Button::new("settings_window_copy_environment", "Copy")
+        let copy_button = components::Button::new("settings_window_copy_environment", crate::tr!("ui.copy_af74f7"))
             .style(components::ButtonStyle::Outlined)
             .start_slot(svg_icon(
                 "icons/copy.svg",
@@ -245,7 +250,7 @@ impl SettingsWindowView {
             });
         let mut card = self.card_with_action(
             "settings_window_environment",
-            "Environment",
+            crate::tr!("ui.environment_d443a1"),
             copy_button,
             theme,
         );
@@ -317,7 +322,7 @@ impl SettingsWindowView {
     pub(super) fn link_row(
         &self,
         id: &'static str,
-        label: &'static str,
+        label: impl Into<SharedString>,
         value: SharedString,
         theme: AppTheme,
     ) -> Stateful<gpui::Div> {
@@ -580,10 +585,10 @@ impl SettingsWindowView {
             .gap_3()
             .p_3()
             .child(
-                self.card("settings_window_overflow_probe_card", "Overflow probe", theme)
+                self.card("settings_window_overflow_probe_card", crate::tr!("ui.overflow_probe_369d90"), theme)
                     .child(self.summary_row(
                         "settings_window_overflow_summary",
-                        "Deliberately long summary label for overflow coverage",
+                        crate::tr!("ui.deliberately_long_summary_label_for_cd8b34"),
                         "Extraordinarily long monospace-friendly summary value used to verify clipping"
                             .into(),
                         false,
@@ -591,19 +596,19 @@ impl SettingsWindowView {
                     ))
                     .child(self.toggle_row(
                         "settings_window_overflow_toggle",
-                        "Deliberately long toggle label for overflow coverage",
+                        crate::tr!("ui.deliberately_long_toggle_label_for_o_76eb0c"),
                         true,
                         theme,
                     ))
                     .child(self.info_row(
                         "settings_window_overflow_info",
-                        "Deliberately long info label for overflow coverage",
+                        crate::tr!("ui.deliberately_long_info_label_for_ove_7276b1"),
                         info_value,
                         theme,
                     ))
                     .child(self.link_row(
                         "settings_window_overflow_link",
-                        "Deliberately long link label for overflow coverage",
+                        crate::tr!("ui.deliberately_long_link_label_for_ove_4ff356"),
                         "https://github.com/Auto-Explore/GitComet/releases/tag/settings-overflow-regression"
                             .into(),
                         theme,
@@ -1164,7 +1169,7 @@ impl SettingsWindowView {
     pub(super) fn card(
         &self,
         id: &'static str,
-        title: &'static str,
+        title: impl Into<SharedString>,
         theme: AppTheme,
     ) -> Stateful<gpui::Div> {
         components::settings_card(id, title, theme)
@@ -1174,7 +1179,7 @@ impl SettingsWindowView {
     pub(super) fn card_with_action(
         &self,
         id: &'static str,
-        title: &'static str,
+        title: impl Into<SharedString>,
         action: impl IntoElement,
         theme: AppTheme,
     ) -> Stateful<gpui::Div> {
@@ -1184,7 +1189,7 @@ impl SettingsWindowView {
     pub(super) fn subsection_heading(
         &self,
         id: &'static str,
-        title: &'static str,
+        title: impl Into<SharedString>,
         theme: AppTheme,
     ) -> Stateful<gpui::Div> {
         components::settings_subsection_heading(id, title, theme, self.row_scale(theme))

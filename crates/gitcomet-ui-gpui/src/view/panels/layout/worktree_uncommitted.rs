@@ -25,7 +25,7 @@ impl DetailsPaneView {
                     .font_weight(FontWeight::BOLD)
                     // Not "Uncommitted changes": that is the current repo's
                     // own row, and these are somebody else's.
-                    .child(SharedString::from("Worktree changes")),
+                    .child(crate::tr!("ui.worktree_changes_331a8e")),
             )
             .child(div().flex_1().min_w(px(0.0)))
             .child({
@@ -75,7 +75,7 @@ impl DetailsPaneView {
                     .on_click(theme, cx, move |this, _e, window, cx| {
                         this.close_review_details(window, cx);
                     })
-                    .gitcomet_tooltip(theme, "Close".into()),
+                    .gitcomet_tooltip(theme, crate::tr!("ui.close_bbfa77")),
             )
     }
 
@@ -201,7 +201,7 @@ impl DetailsPaneView {
                         .px_2()
                         .text_size(theme.ui_text(12.0))
                         .text_color(theme.colors.status.warning.foreground)
-                        .child("Status unavailable. Showing the last known changes."),
+                        .child(crate::tr!("ui.status_unavailable_showing_the_last_8917e4")),
                 )
             })
             .child(

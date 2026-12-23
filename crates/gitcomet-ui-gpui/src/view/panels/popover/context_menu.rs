@@ -89,7 +89,7 @@ fn external_diff_entry(
     kind: gitcomet_core::domain::FileStatusKind,
 ) -> ContextMenuItem {
     ContextMenuItem::Entry {
-        label: "View diff in external tool".into(),
+        label: crate::tr!("ui.view_diff_in_external_tool_39cf37"),
         icon: Some("icons/open_external.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -103,7 +103,7 @@ fn external_diff_entry(
 
 fn file_history_entry(repo_id: RepoId, path: &std::path::Path) -> ContextMenuItem {
     ContextMenuItem::Entry {
-        label: "File history".into(),
+        label: crate::tr!("ui.file_history_72a912"),
         icon: Some("icons/history.svg".into()),
         // Ctrl on macOS too: Cmd+H hides the app.
         shortcut: Some("Ctrl+H".into()),
@@ -140,7 +140,7 @@ fn comparison_submenu(
             }),
         },
         ContextMenuItem::Entry {
-            label: "Compare with working tree".into(),
+            label: crate::tr!("ui.compare_with_working_tree_f4ef0c"),
             icon: Some("icons/open_external.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -191,7 +191,7 @@ fn marked_comparison_entries(
             }),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Compare with merge base".into(),
+            label: crate::tr!("ui.compare_with_merge_base_39d810"),
             icon: Some("icons/open_external.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -203,7 +203,7 @@ fn marked_comparison_entries(
         });
     }
     items.push(ContextMenuItem::Entry {
-        label: "Clear comparison mark".into(),
+        label: crate::tr!("ui.clear_comparison_mark_d69dff"),
         icon: Some("icons/generic_close.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -243,7 +243,7 @@ pub(super) fn push_copy_path_entries(
     // labels promise different things.
     if let Ok(absolute) = host.resolve_workdir_path(repo_id, path) {
         items.push(ContextMenuItem::Entry {
-            label: "Copy absolute path".into(),
+            label: crate::tr!("ui.copy_absolute_path_b96d42"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -258,7 +258,7 @@ pub(super) fn push_copy_path_entries(
         return;
     }
     items.push(ContextMenuItem::Entry {
-        label: "Copy relative path".into(),
+        label: crate::tr!("ui.copy_relative_path_755860"),
         icon: Some("icons/copy.svg".into()),
         shortcut: relative_shortcut,
         disabled_reason: None,
@@ -323,7 +323,7 @@ fn reset_submenu(repo_id: RepoId, target: &str) -> ContextMenuItem {
     })
     .collect();
     ContextMenuItem::Submenu {
-        label: "Reset".into(),
+        label: crate::tr!("ui.reset_44c57a"),
         icon: "icons/refresh.svg",
         tone: components::ContextMenuTone::Danger,
         menu: Rc::new(ContextMenuModel::new(entries)),
@@ -577,7 +577,7 @@ impl PopoverHost {
                     .px(scale.px(8.0))
                     .py(scale.px(6.0))
                     .text_size(theme.ui_text(12.0))
-                    .child("More pinned items"),
+                    .child(crate::tr!("ui.more_pinned_items_1b4bff")),
             )
             .child(
                 div().relative().h(height).min_h(px(0.0)).child(list).child(
@@ -995,7 +995,7 @@ impl PopoverHost {
                 *collapsed,
             )),
             PopoverKind::SidebarAncestorMenu { section, .. } => {
-                let mut items = vec![ContextMenuItem::Header("Active branch groups".into())];
+                let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.active_branch_groups_f934e9").into())];
                 for (label, key) in self
                     .sidebar_pane
                     .read(cx)
@@ -1721,7 +1721,7 @@ impl PopoverHost {
             .tooltip(ix)
             .cloned()
             .or(default_tooltip)
-            .or_else(|| disabled.then_some("There are no actions for this selection.".into()));
+            .or_else(|| disabled.then_some(crate::tr!("ui.there_are_no_actions_for_this_select_e0e2e3")));
         let has_tooltip = tooltip_text.is_some();
         let move_model = menu_model.clone();
         let activate_model = menu_model.clone();
@@ -1898,7 +1898,7 @@ impl DiffRenderer {
 
 fn edit_file_disabled_reason(path: &std::path::Path) -> Option<SharedString> {
     crate::view::should_bypass_text_file_preview_for_path(path)
-        .then_some("Image files cannot be edited in the text editor.".into())
+        .then_some(crate::tr!("ui.image_files_cannot_be_edited_in_the_1941fb"))
 }
 
 fn interactive_rebase_action_menu_model(
@@ -1909,7 +1909,7 @@ fn interactive_rebase_action_menu_model(
 ) -> ContextMenuModel {
     let mut items = vec![
         ContextMenuItem::Entry {
-            label: "pick".into(),
+            label: crate::tr!("ui.pick_4c2e85"),
             icon: None,
             shortcut: None,
             // A squash run's target is auto-managed: it stays Reword while
@@ -1926,7 +1926,7 @@ fn interactive_rebase_action_menu_model(
             }),
         },
         ContextMenuItem::Entry {
-            label: "reword".into(),
+            label: crate::tr!("ui.reword_4791f3"),
             icon: None,
             shortcut: None,
             disabled_reason: None,
@@ -1936,11 +1936,11 @@ fn interactive_rebase_action_menu_model(
             }),
         },
         ContextMenuItem::Entry {
-            label: "drop".into(),
+            label: crate::tr!("ui.drop_aa20c3"),
             icon: None,
             shortcut: None,
             disabled_reason: (!can_drop)
-                .then_some("Keep at least one commit in the rebase.".into()),
+                .then_some(crate::tr!("ui.keep_at_least_one_commit_in_the_reba_b8180c")),
             action: Box::new(ContextMenuAction::SetInteractiveRebaseAction {
                 ix,
                 action: InteractiveRebaseAction::Drop,
@@ -1949,7 +1949,7 @@ fn interactive_rebase_action_menu_model(
     ];
     if can_squash {
         items.push(ContextMenuItem::Entry {
-            label: "squash".into(),
+            label: crate::tr!("ui.squash_f77695"),
             icon: None,
             shortcut: None,
             disabled_reason: None,
@@ -1973,7 +1973,7 @@ fn interactive_rebase_autosquash_menu_model() -> ContextMenuModel {
         action: Box::new(ContextMenuAction::SetInteractiveRebaseAutosquashMode { mode }),
     };
     ContextMenuModel::new(vec![
-        ContextMenuItem::Header("Auto Squash".into()),
+        ContextMenuItem::Header(crate::tr!("ui.auto_squash_bab7e9").into()),
         entry(AutosquashMode::ToTop),
         entry(AutosquashMode::Neighbor),
         entry(AutosquashMode::ToBottom),

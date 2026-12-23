@@ -43,7 +43,7 @@ pub(super) fn panel(
                 theme,
             )
             .on_click(theme, cx, resolve(prompt_id, false)),
-            components::Button::new("delete_permanently_confirm", "Delete permanently")
+            components::Button::new("delete_permanently_confirm", crate::tr!("ui.delete_permanently_e63b51"))
                 .style(components::ButtonStyle::Danger)
                 .on_click(theme, cx, resolve(prompt_id, true)),
             cx,

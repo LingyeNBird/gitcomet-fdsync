@@ -69,7 +69,7 @@ pub(super) fn panel(
         )
         .section(
             div().px_2().pb_1().child(
-                components::Button::new("submodule_trust_cve_link", "Read about CVE-2022-39253")
+                components::Button::new("submodule_trust_cve_link", crate::tr!("ui.read_about_cve_2022_39253_d5baaa"))
                     .style(components::ButtonStyle::Filled)
                     .borderless()
                     .end_slot(svg_icon(
@@ -147,7 +147,7 @@ pub(super) fn panel(
                         div()
                             .text_size(theme.ui_text(12.0))
                             .text_color(theme.colors.foreground.secondary)
-                            .child("Force: enabled"),
+                            .child(crate::tr!("ui.force_enabled_9f8bc2")),
                     )
                 }),
         );
@@ -228,7 +228,7 @@ fn checking_panel(theme: AppTheme, cx: &mut gpui::Context<PopoverHost>) -> gpui:
         .flex()
         .flex_col()
         .min_w(scaled_px(460.0))
-        .child(popover_title(theme, "Checking submodule trust…"))
+        .child(popover_title(theme, crate::tr!("ui.checking_submodule_trust_f9cda5")))
         .child(super::popover_rule(theme))
         .child(
             div()
@@ -246,7 +246,7 @@ fn checking_panel(theme: AppTheme, cx: &mut gpui::Context<PopoverHost>) -> gpui:
                     div()
                         .text_size(theme.ui_text(14.0))
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Checking local submodule sources…"),
+                        .child(crate::tr!("ui.checking_local_submodule_sources_750228")),
                 ),
         )
 }

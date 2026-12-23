@@ -109,7 +109,7 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
         .and_then(|repo| repo.head_branch.ready().cloned())
         .unwrap_or_default();
     let pull_from_remote_branch = ContextMenuItem::Entry {
-        label: "Pull from remote branch…".into(),
+        label: crate::tr!("ui.pull_from_remote_branch_92b9e5"),
         icon: Some("icons/arrow_down.svg".into()),
         shortcut: Some("B".into()),
         disabled_reason: pull_branch_unavailable.map(Into::into),
@@ -122,7 +122,7 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
         ContextMenuItem::Header(super::action_menu_title("Pull", upstream).into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Pull (default)".into(),
+            label: crate::tr!("ui.pull_default_fcc00b"),
             icon: Some("icons/arrow_down.svg".into()),
             shortcut: None,
             disabled_reason: pull_unavailable.map(Into::into),
@@ -132,7 +132,7 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
             }),
         },
         ContextMenuItem::Entry {
-            label: "Pull (fast-forward if possible)".into(),
+            label: crate::tr!("ui.pull_fast_forward_if_possible_6ae550"),
             icon: Some("icons/arrow_down.svg".into()),
             shortcut: Some("F".into()),
             disabled_reason: pull_unavailable.map(Into::into),
@@ -142,7 +142,7 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
             }),
         },
         ContextMenuItem::Entry {
-            label: "Pull (fast-forward only)".into(),
+            label: crate::tr!("ui.pull_fast_forward_only_5ddf36"),
             icon: Some("icons/arrow_down.svg".into()),
             shortcut: Some("O".into()),
             disabled_reason: pull_unavailable.map(Into::into),
@@ -152,7 +152,7 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
             }),
         },
         ContextMenuItem::Entry {
-            label: "Pull (rebase)".into(),
+            label: crate::tr!("ui.pull_rebase_5c35b7"),
             icon: Some("icons/arrow_down.svg".into()),
             shortcut: Some("R".into()),
             disabled_reason: pull_unavailable.map(Into::into),
@@ -166,7 +166,7 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
     model.items.extend([
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Fetch all".into(),
+            label: crate::tr!("ui.fetch_all_2b418c"),
             icon: Some("icons/arrow_down.svg".into()),
             shortcut: Some("A".into()),
             disabled_reason: repo_blocker.map(Into::into),
@@ -184,14 +184,14 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
     }
     model.items.extend([
         ContextMenuItem::Entry {
-            label: "Prune merged branches".into(),
+            label: crate::tr!("ui.prune_merged_branches_0532fe"),
             icon: Some("icons/broom.svg".into()),
             shortcut: None,
             disabled_reason: repo_blocker.map(Into::into),
             action: Box::new(ContextMenuAction::PruneMergedBranches { repo_id }),
         },
         ContextMenuItem::Entry {
-            label: "Prune local tags".into(),
+            label: crate::tr!("ui.prune_local_tags_00574b"),
             icon: Some("icons/tag.svg".into()),
             shortcut: None,
             disabled_reason: repo_blocker.map(Into::into),

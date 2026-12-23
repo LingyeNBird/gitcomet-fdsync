@@ -58,7 +58,7 @@ pub(super) fn panel(
             theme,
             cx,
         ),
-        components::Button::new("worktree_remove_go", "Remove")
+        components::Button::new("worktree_remove_go", crate::tr!("ui.remove_e96390"))
             .style(components::ButtonStyle::Danger)
             .disabled_when(stale, STALE_WORKTREE_STATUS)
             .on_click(theme, cx, move |this, _e, _w, cx| {

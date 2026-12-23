@@ -96,7 +96,7 @@ fn update_to_recorded_entry(
 ) -> Option<ContextMenuItem> {
     (state.status == Some(SubmoduleStatus::HeadMismatch) && !state.nested).then(|| {
         ContextMenuItem::Entry {
-            label: "Update to recorded commit".into(),
+            label: crate::tr!("ui.update_to_recorded_commit_caf481"),
             icon: Some("icons/arrow_down_to_line.svg".into()),
             shortcut: Some("U".into()),
             disabled_reason: None,
@@ -148,7 +148,7 @@ pub(super) fn model(
     path: &std::path::Path,
 ) -> ContextMenuModel {
     let (state, listed) = state_and_listing(this, repo_id, path);
-    let mut items = vec![ContextMenuItem::Header("Submodule".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.submodule_a96555").into())];
     items.push(ContextMenuItem::Label(
         components::ContextMenuText::path_single_line(path.display().to_string()),
     ));
@@ -161,7 +161,7 @@ pub(super) fn model(
     items.push(ContextMenuItem::Separator);
 
     items.push(ContextMenuItem::Entry {
-        label: "Open submodule".into(),
+        label: crate::tr!("ui.open_submodule_b45598"),
         icon: Some(crate::view::icons::SUBMODULE_ICON_PATH.into()),
         shortcut: Some("O".into()),
         disabled_reason: state.disabled_reason(),
@@ -193,7 +193,7 @@ pub(super) fn model(
     }
 
     items.push(ContextMenuItem::Entry {
-        label: "Change pointer".into(),
+        label: crate::tr!("ui.change_pointer_e626f6"),
         icon: Some("icons/swap.svg".into()),
         shortcut: None,
         disabled_reason: state.disabled_reason(),
@@ -211,7 +211,7 @@ pub(super) fn model(
         items.push(ContextMenuItem::Separator);
         if this.external_editor_available() {
             items.push(ContextMenuItem::Entry {
-                label: "Open in code editor".into(),
+                label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
                 icon: Some("icons/code.svg".into()),
                 shortcut: Some(crate::kit::components::secondary_shortcut("Shift+E").into()),
                 disabled_reason: state.disabled_reason(),
@@ -222,7 +222,7 @@ pub(super) fn model(
             });
         }
         items.push(ContextMenuItem::Entry {
-            label: "Reveal in file manager".into(),
+            label: crate::tr!("ui.reveal_in_file_manager_494d00"),
             icon: Some("icons/folder.svg".into()),
             shortcut: None,
             disabled_reason: state.disabled_reason(),
@@ -232,7 +232,7 @@ pub(super) fn model(
 
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Copy path".into(),
+        label: crate::tr!("ui.copy_path_980455"),
         icon: Some("icons/copy.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -243,7 +243,7 @@ pub(super) fn model(
     });
     if let Some(url) = listed.and_then(|submodule| submodule.url.as_deref()) {
         items.push(ContextMenuItem::Entry {
-            label: "Copy URL".into(),
+            label: crate::tr!("ui.copy_url_1ad646"),
             icon: Some("icons/link.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -268,7 +268,7 @@ pub(super) fn model(
     let extension_slot = items.len();
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Remove".into(),
+        label: crate::tr!("ui.remove_e96390"),
         icon: Some("icons/trash.svg".into()),
         shortcut: None,
         disabled_reason: None,

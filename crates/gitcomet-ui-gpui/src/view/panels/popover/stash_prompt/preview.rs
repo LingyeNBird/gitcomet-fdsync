@@ -106,7 +106,7 @@ impl PatchLines {
                     lane = lane.child(
                         hunk.w(size)
                             .h_full()
-                            .gitcomet_tooltip(theme, "Select hunk".into()),
+                            .gitcomet_tooltip(theme, crate::tr!("ui.select_hunk_995eff")),
                     );
                 }
                 let control = host
@@ -114,9 +114,9 @@ impl PatchLines {
                     .w(size)
                     .h_full();
                 let control = if header {
-                    control.gitcomet_tooltip(theme, "Select hunk".into())
+                    control.gitcomet_tooltip(theme, crate::tr!("ui.select_hunk_995eff"))
                 } else if extra_hunk.is_some() {
-                    control.gitcomet_tooltip(theme, "Select line".into())
+                    control.gitcomet_tooltip(theme, crate::tr!("ui.select_line_fb84c2"))
                 } else {
                     control
                 };
@@ -581,7 +581,7 @@ impl Draft {
                         .child(DiffRenderer::measured_view(preview.renderer.clone())),
                 ),
             Loadable::Error(error) => panel.child(popover_detail(theme, error.clone())),
-            _ => panel.child(popover_detail(theme, "Loading changes…")),
+            _ => panel.child(popover_detail(theme, crate::tr!("ui.loading_changes_bed14a"))),
         }
     }
 }

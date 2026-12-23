@@ -30,7 +30,7 @@ pub(super) fn model(
         .then_some("The existing worktree file is protected from being overwritten.");
     if is_three_way {
         items.push(ContextMenuItem::Entry {
-            label: "Pick A (Base)".into(),
+            label: crate::tr!("ui.pick_a_base_30841a"),
             icon: Some(conflict_source_icon(
                 selected_choices.contains(&conflict_resolver::ConflictChoice::Base),
                 "icons/box.svg",
@@ -48,7 +48,7 @@ pub(super) fn model(
             }),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Pick B (Local)".into(),
+            label: crate::tr!("ui.pick_b_local_d56b7d"),
             icon: Some(conflict_source_icon(
                 selected_choices.contains(&conflict_resolver::ConflictChoice::Ours),
                 "icons/computer.svg",
@@ -64,7 +64,7 @@ pub(super) fn model(
             }),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Pick C (Remote)".into(),
+            label: crate::tr!("ui.pick_c_remote_c4d5c0"),
             icon: Some(conflict_source_icon(
                 selected_choices.contains(&conflict_resolver::ConflictChoice::Theirs),
                 "icons/cloud.svg",
@@ -81,7 +81,7 @@ pub(super) fn model(
         });
     } else {
         items.push(ContextMenuItem::Entry {
-            label: "Pick A (Local)".into(),
+            label: crate::tr!("ui.pick_a_local_4427d5"),
             icon: Some(conflict_source_icon(
                 selected_choices.contains(&conflict_resolver::ConflictChoice::Ours),
                 "icons/computer.svg",
@@ -97,7 +97,7 @@ pub(super) fn model(
             }),
         });
         items.push(ContextMenuItem::Entry {
-            label: "Pick B (Remote)".into(),
+            label: crate::tr!("ui.pick_b_remote_19c2f8"),
             icon: Some(conflict_source_icon(
                 selected_choices.contains(&conflict_resolver::ConflictChoice::Theirs),
                 "icons/cloud.svg",
@@ -143,7 +143,7 @@ pub(super) fn model(
     // without a plain choice, and un-resolving an unresolved chunk is a no-op.
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Unresolve".into(),
+        label: crate::tr!("ui.unresolve_5a0269"),
         icon: Some("icons/undo.svg".into()),
         shortcut: Some("U".into()),
         disabled_reason: output_blocker.map(Into::into),
@@ -158,7 +158,7 @@ pub(super) fn model(
     }
     if let Some(rows) = split_selection_rows {
         items.push(ContextMenuItem::Entry {
-            label: "Split selection into own conflict".into(),
+            label: crate::tr!("ui.split_selection_into_own_conflict_f68670"),
             icon: Some("icons/unlink.svg".into()),
             shortcut: Some(
                 if rows == 1 {
@@ -190,7 +190,7 @@ pub(super) fn model(
     }
     if alignment_marked_columns > 0 {
         items.push(ContextMenuItem::Entry {
-            label: "Align marked lines".into(),
+            label: crate::tr!("ui.align_marked_lines_c89b41"),
             icon: Some("icons/link.svg".into()),
             shortcut: Some("Ctrl+Y".into()),
             disabled_reason: None,
@@ -199,7 +199,7 @@ pub(super) fn model(
     }
     if has_manual_alignments {
         items.push(ContextMenuItem::Entry {
-            label: "Clear manual alignments".into(),
+            label: crate::tr!("ui.clear_manual_alignments_790a63"),
             icon: Some("icons/undo.svg".into()),
             shortcut: Some("Ctrl+Shift+Y".into()),
             disabled_reason: None,

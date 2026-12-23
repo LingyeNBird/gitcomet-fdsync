@@ -106,7 +106,7 @@ fn edition_link(
             label()
                 .debug_selector(|| "bottom_status_bar_free_badge".into())
                 .text_color(theme.colors.foreground.secondary)
-                .child("Free"),
+                .child(crate::tr!("ui.free_75f527")),
         )
         .child(
             div()
@@ -117,7 +117,7 @@ fn edition_link(
         .child(
             label()
                 .font_weight(FontWeight::SEMIBOLD)
-                .child("Explore Pro"),
+                .child(crate::tr!("ui.explore_pro_ff9255")),
         )
         .child(svg_icon(
             "icons/open_external.svg",
@@ -165,7 +165,7 @@ fn dev_badge(ui_scale_percent: u32, theme: AppTheme) -> gpui::Stateful<gpui::Div
         .line_height(crate::ui_scale::scaler(ui_scale_percent)(
             theme.metrics.ui_text(12.0),
         ))
-        .child("DEV")
+        .child(crate::tr!("ui.dev_2fada4"))
 }
 
 /// One box height for every chip and text item, so their glyphs snap to the
@@ -393,7 +393,7 @@ impl BarItemOwner for BottomStatusBarView {
                     cx,
                 );
             })
-            .gitcomet_tooltip(theme, "Zoom this window".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.zoom_this_window_cda29e"))
             .debug_selector(|| "bottom_status_bar_zoom".to_string());
 
         // Pane collapse toggles live here (not floating inside the panes) so
@@ -661,7 +661,7 @@ impl BarItemOwner for BottomStatusBarView {
                         cx,
                     );
                 })
-                .gitcomet_tooltip(theme, "Open a file".into())
+                .gitcomet_tooltip(theme, crate::tr!("ui.open_a_file_5d607b"))
                 .debug_selector(|| "bottom_documents".into())
         };
         items.push(BuiltinBarItem::Documents, documents);
@@ -679,7 +679,7 @@ impl BarItemOwner for BottomStatusBarView {
                         this.root_view
                             .request(RootRequest::ToggleShortcutHelp, Some(window), cx);
                 })
-                .gitcomet_tooltip(theme, "Keyboard shortcuts".into()),
+                .gitcomet_tooltip(theme, crate::tr!("ui.keyboard_shortcuts_266695")),
         );
         items.push(BuiltinBarItem::Zoom, zoom_button);
         let chips = branding_chips(ui_scale_percent, theme)

@@ -16,13 +16,13 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(540.0))
-        .child(popover_title(theme, "Checkout remote branch"))
+        .child(popover_title(theme, crate::tr!("ui.checkout_remote_branch_f64f87")))
         .child(super::popover_rule(theme))
         .child(super::popover_detail(
             theme,
             format!("Remote branch: {upstream}"),
         ))
-        .child(input_label(theme, "Local branch name"))
+        .child(input_label(theme, crate::tr!("ui.local_branch_name_397c35")))
         .child(
             div()
                 .px_2()
@@ -46,7 +46,7 @@ pub(super) fn panel(
                     }),
                 )
                 .child(
-                    components::Button::new("checkout_remote_branch_go", "Checkout")
+                    components::Button::new("checkout_remote_branch_go", crate::tr!("ui.checkout_3ac8e9"))
                         .focus_handle(this.checkout_remote_branch_focus.submit.clone())
                         .disabled_when(!can_submit, "Enter a name for the local branch.")
                         .separated_end_slot(super::hotkey_hint(

@@ -10,7 +10,7 @@ pub(super) fn location_and_settings(
 ) -> [ContextMenuItem; 2] {
     [
         ContextMenuItem::Entry {
-            label: "Open repository location".into(),
+            label: crate::tr!("ui.open_repository_location_a99fa8"),
             icon: Some("icons/folder.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -38,7 +38,7 @@ pub(super) fn group_model(
     let mut items = Vec::new();
     if let Some(id) = crate::workspaces::with_workspace_for_window(cx, host.window_id, |ws| ws.id) {
         items.push(ContextMenuItem::Entry {
-            label: "Rename group".into(),
+            label: crate::tr!("ui.rename_group_673e72"),
             icon: Some("icons/pencil.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -52,7 +52,7 @@ pub(super) fn group_model(
         });
     }
     items.push(ContextMenuItem::Entry {
-        label: "Close group".into(),
+        label: crate::tr!("ui.close_group_193eb9"),
         icon: Some("icons/repo_tab_close.svg".into()),
         shortcut: None,
         disabled_reason: None,

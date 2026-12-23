@@ -43,7 +43,7 @@ impl ActionBarView {
                     );
                 })
                 .debug_selector(|| INVOKER.to_owned())
-                .gitcomet_tooltip(theme, "Git Flow".into()),
+                .gitcomet_tooltip(theme, crate::tr!("ui.git_flow_bef46b")),
         )
     }
 }

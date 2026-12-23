@@ -353,7 +353,7 @@ impl GitCometView {
                     .text_size(theme.ui_text(18.0))
                     .font_weight(FontWeight::BOLD)
                     .text_center()
-                    .child("Git executable unavailable"),
+                    .child(crate::tr!("ui.git_executable_unavailable_f15637")),
             )
             .child(
                 div()
@@ -465,7 +465,7 @@ impl GitCometView {
                     div()
                         .text_size(theme.ui_text(18.0))
                         .font_weight(FontWeight::BOLD)
-                        .child("Loading repository session"),
+                        .child(crate::tr!("ui.loading_repository_session_26bd3b")),
                 )
                 .child(
                     div()
@@ -489,7 +489,7 @@ impl GitCometView {
                             theme.colors.accent.foreground,
                             scaled_px(16.0),
                         ))
-                        .child("Please wait…"),
+                        .child(crate::tr!("ui.please_wait_5afeca")),
                 ),
             theme,
         )

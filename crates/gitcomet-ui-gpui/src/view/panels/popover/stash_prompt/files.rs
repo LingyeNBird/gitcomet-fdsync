@@ -620,7 +620,7 @@ impl Draft {
                     .cursor_pointer()
                     .text_size(theme.ui_text(14.0))
                     .child(checkbox_mark(mark, theme, cx))
-                    .child("Select all")
+                    .child(crate::tr!("ui.select_all_913aff"))
                     .on_activate(
                         false,
                         ControlActivation::Action,
@@ -662,7 +662,7 @@ impl Draft {
             return if self.has_change_notice() {
                 div()
             } else {
-                popover_detail(theme, "No changes to stash.")
+                popover_detail(theme, crate::tr!("ui.no_changes_to_stash_105a67"))
                     .debug_selector(|| "stash_empty".to_owned())
             };
         }

@@ -84,7 +84,7 @@ pub(super) fn panel(
             )
             .when(!waiting_for_writes, |buttons| {
                 buttons.child(
-                    components::Button::new("unsaved_file_edits_save", "Save all")
+                    components::Button::new("unsaved_file_edits_save", crate::tr!("ui.save_all_9b0ce2"))
                         .style(components::ButtonStyle::Filled)
                         .on_click(theme, cx, move |this, _e, _window, cx| {
                             let root_view = this.root_view.clone();

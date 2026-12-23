@@ -872,7 +872,7 @@ impl SidebarPaneView {
                 .absolute()
                 .inset_0(),
             )
-            .child(components::empty_state(theme, "Files", message))
+            .child(components::empty_state(theme, crate::tr!("ui.files_6ce6c5"), message))
             .into_any_element()
     }
 

@@ -522,7 +522,7 @@ impl DetailsPaneView {
         let review_search_input = cx.new(|cx| {
             components::TextInput::new(
                 components::TextInputOptions {
-                    placeholder: "Filter files".into(),
+                    placeholder: crate::tr!("ui.filter_files_1c07a4"),
                     chrome: components::TextInputChrome::None,
                     ..Default::default()
                 },

@@ -883,7 +883,7 @@ impl GitCometView {
     ) -> (components::PanelHeader, Vec<Option<usize>>) {
         let builtin = (
             "details_tab_details".to_string(),
-            SharedString::from("Details"),
+            crate::tr!("ui.details_dc3dec"),
             Some(SharedString::from(DETAILS_TAB_ICON)),
             None,
         );

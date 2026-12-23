@@ -20,7 +20,7 @@ fn advanced_toggle(
         div()
             .debug_selector(|| "submodule_add_advanced_label".to_string())
             .text_size(theme.ui_text(14.0))
-            .child("Advanced"),
+            .child(crate::tr!("ui.advanced_4d0647")),
     )
     .child(svg_icon(
         if expanded {
@@ -50,7 +50,7 @@ fn force_toggle(
     .child(
         div()
             .text_size(theme.ui_text(14.0))
-            .child("Force reuse / bypass collision checks"),
+            .child(crate::tr!("ui.force_reuse_bypass_collision_checks_b69231")),
     )
     .child(
         div()
@@ -79,7 +79,7 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(640.0))
-        .child(popover_title(theme, "Add submodule"))
+        .child(popover_title(theme, crate::tr!("ui.add_submodule_fdd901")))
         .child(super::popover_rule(theme))
         .child(input_label(theme, "URL"))
         .child(
@@ -90,7 +90,7 @@ pub(super) fn panel(
                 .min_w(px(0.0))
                 .child(this.submodule_url_input.clone()),
         )
-        .child(input_label(theme, "Path (relative)"))
+        .child(input_label(theme, crate::tr!("ui.path_relative_7cb1cd")))
         .child(
             div()
                 .px_2()
@@ -99,7 +99,7 @@ pub(super) fn panel(
                 .min_w(px(0.0))
                 .child(this.submodule_path_input.clone()),
         )
-        .child(input_label(theme, "Branch (optional)"))
+        .child(input_label(theme, crate::tr!("ui.branch_optional_38d4dd")))
         .child(
             div()
                 .px_2()
@@ -122,7 +122,7 @@ pub(super) fn panel(
         )
         .when(advanced_expanded, |this_panel| {
             this_panel
-                .child(input_label(theme, "Logical name (optional)"))
+                .child(input_label(theme, crate::tr!("ui.logical_name_optional_84a40e")))
                 .child(
                     div()
                         .px_2()
@@ -165,7 +165,7 @@ pub(super) fn panel(
                         }),
                 )
                 .child(
-                    components::Button::new("submodule_add_go", "Add")
+                    components::Button::new("submodule_add_go", crate::tr!("ui.add_61cc55"))
                         .focus_handle(this.submodule_focus.submit.clone())
                         .disabled_reason(disabled_reason)
                         .separated_end_slot(super::hotkey_hint(

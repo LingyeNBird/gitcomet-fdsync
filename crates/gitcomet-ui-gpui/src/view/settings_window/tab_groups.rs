@@ -272,14 +272,14 @@ impl SettingsWindowView {
                     row.on_prepaint(cx.listener(Self::reveal_group_editor))
                         .child(info.child(editor.input.clone()).child(detail))
                         .child(
-                            components::Button::new("workspace_tab_group_cancel", "Cancel")
+                            components::Button::new("workspace_tab_group_cancel", crate::tr!("ui.cancel_77dfd2"))
                                 .on_click(theme, cx, |this, _, _, cx| {
                                     this.tab_group_editor = None;
                                     cx.notify();
                                 }),
                         )
                         .child(
-                            components::Button::new("workspace_tab_group_save", "Save")
+                            components::Button::new("workspace_tab_group_save", crate::tr!("ui.save_efc007"))
                                 .style(components::ButtonStyle::Filled)
                                 .disabled_when(
                                     editor.input.read(cx).text().trim() == name.unwrap_or_default(),
@@ -308,7 +308,7 @@ impl SettingsWindowView {
                         .on_click(theme, cx, move |_, _, _, cx| {
                             Self::set_group_name(id, &reset_key, "", cx)
                         })
-                        .gitcomet_tooltip(theme, "Use the repository name".into()),
+                        .gitcomet_tooltip(theme, crate::tr!("ui.use_the_repository_name_b1f154")),
                     );
                 }
                 let key = key.to_owned();
@@ -332,14 +332,14 @@ impl SettingsWindowView {
                 .flex()
                 .flex_col()
                 .gap_2()
-                .child(self.subsection_heading("workspace_tab_groups", "Tab groups", theme))
+                .child(self.subsection_heading("workspace_tab_groups", crate::tr!("ui.tab_groups_d89bc8"), theme))
                 .child(list)
                 .child(
                     div()
                         .px_2()
                         .text_size(theme.ui_text(13.))
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Tab group names apply only to this workspace."),
+                        .child(crate::tr!("ui.tab_group_names_apply_only_to_this_w_a3005e")),
                 ),
         )
     }

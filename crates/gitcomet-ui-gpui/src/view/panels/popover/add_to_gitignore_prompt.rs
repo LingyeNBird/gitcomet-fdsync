@@ -56,7 +56,7 @@ fn scope_picker(
             div()
                 .text_size(theme.ui_text(12.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Ignore"),
+                .child(crate::tr!("ui.ignore_98f55d")),
         )
         .child(pill)
         .min_h(scaled_px(24.0))
@@ -120,7 +120,7 @@ pub(super) fn panel(
     }
 
     dialog = dialog
-        .section(input_label(theme, "Pattern"))
+        .section(input_label(theme, crate::tr!("ui.pattern_1fff6a")))
         .section(
             div().px_2().pb_1().w_full().min_w(px(0.0)).child(
                 components::ScrollContainer::vertical(
@@ -162,7 +162,7 @@ pub(super) fn panel(
             theme,
             cx,
         ),
-        components::Button::new("add_to_gitignore_go", "Add")
+        components::Button::new("add_to_gitignore_go", crate::tr!("ui.add_61cc55"))
             .style(components::ButtonStyle::Filled)
             .disabled_when(!can_submit, "Enter at least one ignore pattern.")
             .on_click(theme, cx, move |this, _e, _w, cx| {

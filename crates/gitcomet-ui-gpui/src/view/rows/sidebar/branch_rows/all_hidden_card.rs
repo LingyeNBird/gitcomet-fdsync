@@ -27,7 +27,7 @@ impl SidebarPaneView {
                     .whitespace_nowrap()
                     .font_weight(FontWeight::MEDIUM)
                     .text_color(theme.colors.foreground.primary)
-                    .child("Every section is hidden"),
+                    .child(crate::tr!("ui.every_section_is_hidden_ac0784")),
             );
         // The outline's bottom edge sits inside the last slot.
         let action_line = line().h(row_height - px(1.0)).child(

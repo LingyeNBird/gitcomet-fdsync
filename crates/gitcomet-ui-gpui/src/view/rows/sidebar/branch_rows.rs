@@ -651,7 +651,7 @@ impl SidebarRowContext {
                 div()
                     .debug_selector(|| format!("{selector}_dot"))
                     .flex_none()
-                    .child("\u{b7}"),
+                    .child(crate::tr!("ui.u_b7_13fc41")),
             )
             .children(parts)
     }
@@ -1310,7 +1310,7 @@ impl SidebarRowContext {
                         colors.secondary,
                         11.0,
                     ))
-                    .gitcomet_tooltip(theme, "No upstream; every commit is on a remote".into())
+                    .gitcomet_tooltip(theme, crate::tr!("ui.no_upstream_every_commit_is_on_a_rem_25b532"))
                     .into_any_element(),
             );
         }
@@ -1326,7 +1326,7 @@ impl SidebarRowContext {
                         with_alpha(colors.secondary, 0.7),
                         11.0,
                     ))
-                    .gitcomet_tooltip(theme, "Its remote branch was deleted".into())
+                    .gitcomet_tooltip(theme, crate::tr!("ui.its_remote_branch_was_deleted_887b8a"))
                     .into_any_element(),
             );
         }
@@ -1521,7 +1521,7 @@ impl SidebarRowContext {
             .id(("branch_upstream_badge", ix))
             .debug_selector(move || format!("branch_upstream_badge_{ix}"))
             .child(self.svg_icon("icons/cloud.svg", colors.icon, 9.0))
-            .child("Upstream")
+            .child(crate::tr!("ui.upstream_63b008"))
     }
 }
 

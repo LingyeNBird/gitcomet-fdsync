@@ -198,7 +198,7 @@ impl SidebarPaneView {
             .square(tool_size)
             .open(explorer_settings_open)
             .disabled_when(explorer_settings.is_none(), OPEN_REPO_REASON)
-            .tooltip("Files settings")
+            .tooltip(crate::tr!("ui.files_settings_f05971"))
             .selected_bg(with_alpha(
                 theme.colors.accent.foreground,
                 if theme.is_dark { 0.34 } else { 0.24 },
@@ -244,7 +244,7 @@ impl SidebarPaneView {
                     ))
                     .and_then(|_| self.active_repo());
                 let tooltip = worktree.map_or_else(
-                    || SharedString::from("No active worktree to show"),
+                    || crate::tr!("ui.no_active_worktree_to_show_b416b3"),
                     |repo| {
                         format!(
                             "Show and select the active worktree: {}",

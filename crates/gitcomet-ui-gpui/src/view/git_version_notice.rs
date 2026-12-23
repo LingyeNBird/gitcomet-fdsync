@@ -10,9 +10,13 @@ static ANNOUNCED_OUTDATED_GIT: std::sync::Mutex<Option<GitVersion>> = std::sync:
 
 /// The notice for a git older than GitComet supports, if `runtime` is one.
 pub(super) fn outdated_git_message(runtime: &GitRuntimeState) -> Option<(GitVersion, String)> {
+    const FDSYNC_MIN_GIT: GitVersion = GitVersion {
+        major: 2,
+        minor: 30,
+    };
     let version = runtime
         .version()
-        .filter(|version| !version.is_supported())?;
+        .filter(|version| *version < FDSYNC_MIN_GIT)?;
     Some((
         version,
         format!(

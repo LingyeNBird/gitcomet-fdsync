@@ -304,9 +304,28 @@ impl GitCometView {
         cx: &mut gpui::Context<Self>,
     ) -> Option<TerminalInstance> {
         let window_id = 0u64;
-        let spawned = match resolve_embedded_shell_program()
-            .and_then(|shell| spawn_alacritty_terminal(&shell, workdir, window_id))
-        {
+        let spawned = match resolve_embedded_shell_program().and_then(|shell| {
+            if gitcomet_core::fdsync::is_enabled()
+                && matches!(
+                    gitcomet_core::fdsync::resolve_repo(workdir),
+                    Some(gitcomet_core::fdsync::FdsyncRepoState::Active { .. })
+                )
+                && let Some(fdsync) = gitcomet_core::fdsync::fdsync_executable()
+            {
+                let args = vec![
+                    "repo".to_string(),
+                    "exec".to_string(),
+                    "--dir".to_string(),
+                    workdir.to_string_lossy().to_string(),
+                    shell.to_string_lossy().to_string(),
+                ];
+                gitcomet_ui_terminal::spawn_alacritty_terminal_with_args(
+                    &fdsync, args, workdir, window_id,
+                )
+            } else {
+                spawn_alacritty_terminal(&shell, workdir, window_id)
+            }
+        }) {
             Ok(spawned) => spawned,
             Err(err) => {
                 self.push_toast(
@@ -1747,10 +1766,29 @@ fn terminal_process_has_running_child_command(pid: u32) -> bool {
         sysinfo::ProcessRefreshKind::nothing(),
     );
     let target = sysinfo::Pid::from_u32(pid);
-    system
+    let direct_children: Vec<sysinfo::Pid> = system
         .processes()
         .values()
-        .any(|process| process.parent() == Some(target))
+        .filter(|process| process.parent() == Some(target))
+        .map(|process| process.pid())
+        .collect();
+    if direct_children.is_empty() {
+        return false;
+    }
+    // When launched via `fdsync repo exec --dir <dir> <shell>`, `fdsync` is
+    // the PTY leader and the interactive shell is its sole direct child.
+    if system
+        .process(target)
+        .is_some_and(|proc| proc.name() == std::ffi::OsStr::new("fdsync"))
+        && direct_children.len() == 1
+    {
+        let shell_pid = direct_children[0];
+        return system
+            .processes()
+            .values()
+            .any(|process| process.parent() == Some(shell_pid));
+    }
+    true
 }
 
 #[cfg(unix)]

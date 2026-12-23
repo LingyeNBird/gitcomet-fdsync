@@ -21,18 +21,18 @@ fn workspace_model(
     ContextMenuModel::new(vec![
         ContextMenuItem::Header(workspace.display_name().into()),
         ContextMenuItem::Entry {
-            label: "Activate".into(),
+            label: crate::tr!("ui.activate_92ef08"),
             // Same icon as a repository row's Activate.
             icon: Some("icons/check.svg".into()),
             shortcut: None,
             // This window already is that workspace.
             disabled_reason: (host.cached_workspace_id == Some(workspace_id))
-                .then_some("This workspace is already active.".into()),
+                .then_some(crate::tr!("ui.this_workspace_is_already_active_d78232")),
             action: Box::new(ContextMenuAction::ActivateWorkspace { workspace_id }),
         },
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Workspace Settings".into(),
+            label: crate::tr!("ui.workspace_settings_d90ec0"),
             icon: Some("icons/cog.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -43,7 +43,7 @@ fn workspace_model(
         // Destructive last, as on repository rows; the trash icon makes it red.
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Delete workspace".into(),
+            label: crate::tr!("ui.delete_workspace_bc2cf9"),
             icon: Some("icons/trash.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -66,7 +66,7 @@ pub(super) fn model(host: &PopoverHost, entry: &repo_picker::RepoPickerEntry) ->
     if let Some(workdir) = workdir.clone() {
         items.push(if pinned {
             ContextMenuItem::Entry {
-                label: "Unpin repository".into(),
+                label: crate::tr!("ui.unpin_repository_1491ce"),
                 icon: Some("icons/pin.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -74,7 +74,7 @@ pub(super) fn model(host: &PopoverHost, entry: &repo_picker::RepoPickerEntry) ->
             }
         } else {
             ContextMenuItem::Entry {
-                label: "Pin repository".into(),
+                label: crate::tr!("ui.pin_repository_041fd4"),
                 icon: Some("icons/pin.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -87,19 +87,19 @@ pub(super) fn model(host: &PopoverHost, entry: &repo_picker::RepoPickerEntry) ->
     match entry {
         repo_picker::RepoPickerEntry::Workspace(_) => {}
         repo_picker::RepoPickerEntry::Open(repo_id) => items.push(ContextMenuItem::Entry {
-            label: "Activate".into(),
+            label: crate::tr!("ui.activate_92ef08"),
             icon: Some("icons/check.svg".into()),
             shortcut: None,
             // The active repository cannot be activated again — a row menu
             // never offers a no-op.
             disabled_reason: (host.state.active_repo == Some(*repo_id))
-                .then_some("This repository is already active.".into()),
+                .then_some(crate::tr!("ui.this_repository_is_already_active_724a79")),
             action: Box::new(ContextMenuAction::ActivateRepo { repo_id: *repo_id }),
         }),
         // Same wording and icon as the "+" menu's Open repository, which is the
         // other way into this action.
         repo_picker::RepoPickerEntry::Closed(path) => items.push(ContextMenuItem::Entry {
-            label: "Open repository".into(),
+            label: crate::tr!("ui.open_repository_47d70b"),
             icon: Some("icons/disk.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -124,7 +124,7 @@ pub(super) fn model(host: &PopoverHost, entry: &repo_picker::RepoPickerEntry) ->
         ));
         if host.external_editor_available() {
             items.push(ContextMenuItem::Entry {
-                label: "Open in code editor".into(),
+                label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
                 icon: Some("icons/open_external.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -139,7 +139,7 @@ pub(super) fn model(host: &PopoverHost, entry: &repo_picker::RepoPickerEntry) ->
             // counterpart to pair this with — but it is named the same way as
             // the file menus' entry so the app has one vocabulary for the
             // action.
-            label: "Copy absolute path".into(),
+            label: crate::tr!("ui.copy_absolute_path_b96d42"),
             icon: Some("icons/copy.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -156,7 +156,7 @@ pub(super) fn model(host: &PopoverHost, entry: &repo_picker::RepoPickerEntry) ->
     let last_action = match entry {
         repo_picker::RepoPickerEntry::Workspace(_) => None,
         repo_picker::RepoPickerEntry::Open(repo_id) => Some(ContextMenuItem::Entry {
-            label: "Close repository".into(),
+            label: crate::tr!("ui.close_repository_c799e6"),
             icon: Some("icons/repo_tab_close.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -164,7 +164,7 @@ pub(super) fn model(host: &PopoverHost, entry: &repo_picker::RepoPickerEntry) ->
         }),
         repo_picker::RepoPickerEntry::Closed(_) if pinned => None,
         repo_picker::RepoPickerEntry::Closed(path) => Some(ContextMenuItem::Entry {
-            label: "Remove from recently closed".into(),
+            label: crate::tr!("ui.remove_from_recently_closed_2a372a"),
             icon: Some("icons/repo_tab_close.svg".into()),
             shortcut: None,
             disabled_reason: None,

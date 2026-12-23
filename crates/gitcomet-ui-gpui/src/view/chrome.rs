@@ -106,7 +106,7 @@ fn main_window_control(
         .id("win_min")
         .debug_selector(|| "titlebar_win_min".to_string())
         .window_control_area(WindowControlArea::Min)
-        .gitcomet_tooltip(theme, SharedString::from("Minimize window"))
+        .gitcomet_tooltip(theme, crate::tr!("ui.minimize_window_72115a"))
         .on_activate(
             false,
             components::ControlActivation::Action,
@@ -152,7 +152,7 @@ fn main_window_control(
         .id("win_close")
         .debug_selector(|| "titlebar_win_close".to_string())
         .window_control_area(WindowControlArea::Close)
-        .gitcomet_tooltip(theme, SharedString::from("Close window"))
+        .gitcomet_tooltip(theme, crate::tr!("ui.close_window_e3896a"))
         .on_activate(
             false,
             components::ControlActivation::Action,
@@ -408,7 +408,7 @@ impl Render for TitleBarView {
                 .rounded(px(theme.radii.control))
                 .block_mouse_except_scroll()
                 .debug_selector(|| "app_menu".to_string())
-                .gitcomet_tooltip(theme, "Application menu".into()),
+                .gitcomet_tooltip(theme, crate::tr!("ui.application_menu_4fd0ed")),
         );
 
         // The group name and color identify this window beside the repository

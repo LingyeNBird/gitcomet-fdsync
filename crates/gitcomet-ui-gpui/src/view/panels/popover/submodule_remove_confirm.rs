@@ -18,7 +18,7 @@ pub(super) fn panel(
                 theme,
                 cx,
             ),
-            components::Button::new("submodule_remove_go", "Remove")
+            components::Button::new("submodule_remove_go", crate::tr!("ui.remove_e96390"))
                 .style(components::ButtonStyle::Danger)
                 .on_click(theme, cx, move |this, _e, _w, cx| {
                     this.store.dispatch(Msg::RemoveSubmodule {

@@ -47,7 +47,9 @@ pub(super) fn configure_non_interactive_git(cmd: &mut Command) {
 /// For reads nobody is waiting on: credential helpers may answer from stored
 /// credentials but must not open a sign-in dialog. Call before the subcommand.
 pub(crate) fn credentials_without_prompts(cmd: &mut Command) {
-    cmd.args(["-c", "credential.interactive=false"]);
+    if !gitcomet_core::process::is_fdsync_git_command(cmd) {
+        cmd.args(["-c", "credential.interactive=false"]);
+    }
     cmd.env("GCM_INTERACTIVE", "Never");
 }
 

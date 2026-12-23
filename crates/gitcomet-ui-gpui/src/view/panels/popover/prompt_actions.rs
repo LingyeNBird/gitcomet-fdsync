@@ -661,7 +661,7 @@ impl PopoverHost {
                             .py_1()
                             .text_size(theme.ui_text(14.0))
                             .font_weight(FontWeight::BOLD)
-                            .child("Reword commit message"),
+                            .child(crate::tr!("ui.reword_commit_message_e5aac7")),
                     )
                     .child(super::popover_rule(theme))
                     .child(
@@ -676,7 +676,7 @@ impl PopoverHost {
                                 div()
                                     .text_size(theme.ui_text(12.0))
                                     .text_color(theme.colors.foreground.secondary)
-                                    .child("Commit message"),
+                                    .child(crate::tr!("ui.commit_message_a63595")),
                             )
                             .child(self.rebase_reword_input.clone()),
                     )
@@ -692,7 +692,7 @@ impl PopoverHost {
                                 div()
                                     .text_size(theme.ui_text(12.0))
                                     .text_color(theme.colors.foreground.secondary)
-                                    .child("Description"),
+                                    .child(crate::tr!("ui.description_55f8eb")),
                             )
                             .child(
                                 components::ScrollContainer::vertical(
@@ -719,7 +719,7 @@ impl PopoverHost {
                     .child(
                         super::prompt_footer_row()
                             .child(
-                                components::Button::new("reword_cancel", "Cancel")
+                                components::Button::new("reword_cancel", crate::tr!("ui.cancel_77dfd2"))
                                     .separated_end_slot(hotkey_hint(
                                         theme,
                                         "reword_cancel_hint",
@@ -729,7 +729,7 @@ impl PopoverHost {
                                     .on_click_handler(theme, ui_scale_percent, cancel),
                             )
                             .child(
-                                components::Button::new(submit_button_id, "Save message")
+                                components::Button::new(submit_button_id, crate::tr!("ui.save_message_8ad12b"))
                                     .style(components::ButtonStyle::Filled)
                                     .on_click_handler(theme, ui_scale_percent, submit),
                             ),

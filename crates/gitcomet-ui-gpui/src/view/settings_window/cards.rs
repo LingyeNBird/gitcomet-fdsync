@@ -46,7 +46,7 @@ impl SettingsWindowView {
         theme: AppTheme,
         cx: &mut gpui::Context<Self>,
     ) -> Stateful<gpui::Div> {
-        let card = self.card("settings_window_general", "General", theme);
+        let card = self.card("settings_window_general", crate::tr!("ui.general_9239ee"), theme);
         let card = self.general_integration_rows(card, theme, cx);
         let card = self.general_date_time_rows(card, theme, cx);
         #[cfg(target_os = "windows")]
@@ -64,7 +64,7 @@ impl SettingsWindowView {
         let external_editor_row = self
             .summary_row(
                 "settings_window_external_code_editor",
-                "External code editor",
+                crate::tr!("ui.external_code_editor_c51026"),
                 crate::external_editor::label_for_setting(self.external_editor_setting.as_ref())
                     .into(),
                 self.expanded_section == Some(SettingsSection::ExternalCodeEditor),
@@ -82,7 +82,7 @@ impl SettingsWindowView {
         let browser_open_target_row = self
             .summary_row(
                 "settings_window_browser_open_target",
-                "Command-line repository opens",
+                crate::tr!("ui.command_line_repository_opens_6540e5"),
                 self.browser_open_target.label().into(),
                 self.expanded_section == Some(SettingsSection::BrowserOpenTarget),
                 theme,
@@ -97,7 +97,7 @@ impl SettingsWindowView {
 
         general_card = general_card.child(self.subsection_heading(
             "settings_window_general_integrations",
-            "Integrations",
+            crate::tr!("ui.integrations_a7881c"),
             theme,
         ));
         general_card = general_card.child(browser_open_target_row);
@@ -124,7 +124,7 @@ impl SettingsWindowView {
         if self.expanded_section == Some(SettingsSection::ExternalCodeEditor) {
             let id = "settings_window_external_code_editor_list_container";
             general_card = general_card.child(if self.external_editor_options_loading() {
-                self.empty_dropdown_list(id, "Detecting installed editors…", theme)
+                self.empty_dropdown_list(id, crate::tr!("ui.detecting_installed_editors_c558f9"), theme)
             } else {
                 self.dropdown_list(
                     id,
@@ -143,7 +143,7 @@ impl SettingsWindowView {
 
         if self.external_editor_is_custom() {
             let browse_button =
-                components::Button::new("settings_window_external_code_editor_browse", "Browse")
+                components::Button::new("settings_window_external_code_editor_browse", crate::tr!("ui.browse_2f3b5c"))
                     .style(components::ButtonStyle::Outlined)
                     .on_click(theme, cx, |this, _e, window, cx| {
                         let view = cx.weak_entity();
@@ -183,7 +183,7 @@ impl SettingsWindowView {
                         .pt_1()
                         .text_size(theme.ui_text(12.0))
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Custom editor executable"),
+                        .child(crate::tr!("ui.custom_editor_executable_4ea8fd")),
                 )
                 .child(
                     div()
@@ -208,7 +208,7 @@ impl SettingsWindowView {
                         .pt_1()
                         .text_size(theme.ui_text(12.0))
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Arguments"),
+                        .child(crate::tr!("ui.arguments_cbb9fa")),
                 )
                 .child(
                     div()
@@ -233,7 +233,7 @@ impl SettingsWindowView {
         let date_format_row = self
             .summary_row(
                 "settings_window_date_format",
-                "Date format",
+                crate::tr!("ui.date_format_94ee88"),
                 self.date_time_format.label().into(),
                 self.expanded_section == Some(SettingsSection::DateFormat),
                 theme,
@@ -249,7 +249,7 @@ impl SettingsWindowView {
         let timezone_row = self
             .summary_row(
                 "settings_window_timezone",
-                "Date timezone",
+                crate::tr!("ui.date_timezone_36e9d3"),
                 self.timezone.label().into(),
                 self.expanded_section == Some(SettingsSection::Timezone),
                 theme,
@@ -265,7 +265,7 @@ impl SettingsWindowView {
         let show_timezone_row = self
             .toggle_row(
                 "settings_window_show_timezone",
-                "Show timezone",
+                crate::tr!("ui.show_timezone_cc9aff"),
                 self.show_timezone,
                 theme,
             )
@@ -281,7 +281,7 @@ impl SettingsWindowView {
         general_card = general_card
             .child(self.subsection_heading(
                 "settings_window_general_date_time",
-                "Date & Time",
+                crate::tr!("ui.date_time_63ae7c"),
                 theme,
             ))
             .child(date_format_row);
@@ -325,7 +325,7 @@ impl SettingsWindowView {
         let terminal_external_row = self
             .summary_row(
                 "settings_window_terminal_external",
-                "External terminal",
+                crate::tr!("ui.external_terminal_11e07e"),
                 self.terminal_preferences.external_summary().into(),
                 self.expanded_section == Some(SettingsSection::TerminalExternal),
                 theme,
@@ -341,7 +341,7 @@ impl SettingsWindowView {
         let terminal_button_row = self
             .summary_row(
                 "settings_window_terminal_button",
-                "Terminal button opens",
+                crate::tr!("ui.terminal_button_opens_55d5ea"),
                 self.terminal_preferences
                     .terminal_button_target
                     .label()
@@ -358,7 +358,7 @@ impl SettingsWindowView {
                 }),
             );
 
-        let mut terminal_card = self.card("settings_window_terminal_card", "Terminal", theme);
+        let mut terminal_card = self.card("settings_window_terminal_card", crate::tr!("ui.terminal_a1f52c"), theme);
 
         terminal_card = terminal_card.child(terminal_external_row);
         if self.expanded_section == Some(SettingsSection::TerminalExternal) {
@@ -405,7 +405,7 @@ impl SettingsWindowView {
                             .pt_1()
                             .text_size(theme.ui_text(12.0))
                             .text_color(theme.colors.foreground.secondary)
-                            .child("Program"),
+                            .child(crate::tr!("ui.program_9d6800")),
                     )
                     .child(
                         div()
@@ -447,7 +447,7 @@ impl SettingsWindowView {
                             .pt_1()
                             .text_size(theme.ui_text(12.0))
                             .text_color(theme.colors.foreground.secondary)
-                            .child("Arguments"),
+                            .child(crate::tr!("ui.arguments_cbb9fa")),
                     )
                     .child(
                         div()
@@ -529,7 +529,7 @@ impl SettingsWindowView {
                         .pb_1()
                         .text_size(theme.ui_text(12.0))
                         .text_color(theme.colors.foreground.secondary)
-                        .child("Each option can have its own global shortcut."),
+                        .child(crate::tr!("ui.each_option_can_have_its_own_global_cb1970")),
                 )
                 .child(self.plain_choice_list(
                     "settings_window_terminal_button_list",
@@ -578,7 +578,7 @@ impl SettingsWindowView {
         let allowed_remote_protocols_row = self
             .summary_row(
                 "settings_window_allowed_remote_protocols",
-                "Allowed remote protocols",
+                crate::tr!("ui.allowed_remote_protocols_d16d59"),
                 remote_url_policy_settings_label(self.remote_url_policy).into(),
                 self.expanded_section == Some(SettingsSection::AllowedRemoteProtocols),
                 theme,
@@ -594,7 +594,7 @@ impl SettingsWindowView {
         let remote_markdown_images_row = self
             .summary_row(
                 "settings_window_remote_markdown_images",
-                "Remote Markdown images",
+                crate::tr!("ui.remote_markdown_images_08f0cf"),
                 self.remote_markdown_image_policy.settings_label().into(),
                 self.expanded_section == Some(SettingsSection::RemoteMarkdownImages),
                 theme,
@@ -638,7 +638,7 @@ impl SettingsWindowView {
         let mut security_privacy_card = self
             .card(
                 "settings_window_security_privacy_card",
-                "Security / Privacy",
+                crate::tr!("ui.security_privacy_5c15da"),
                 theme,
             )
             .child(
@@ -727,7 +727,7 @@ impl SettingsWindowView {
         let change_tracking_row = self
             .summary_row(
                 "settings_window_change_tracking",
-                "Untracked files",
+                crate::tr!("ui.untracked_files_e6813c"),
                 self.change_tracking_view.settings_label().into(),
                 self.expanded_section == Some(SettingsSection::ChangeTracking),
                 theme,
@@ -744,7 +744,7 @@ impl SettingsWindowView {
         let file_list_layout_row = self
             .summary_row(
                 "settings_window_file_list_layout",
-                "Changed-file lists",
+                crate::tr!("ui.changed_file_lists_bff376"),
                 self.file_list_layout.label().into(),
                 self.expanded_section == Some(SettingsSection::FileListLayout),
                 theme,
@@ -761,7 +761,7 @@ impl SettingsWindowView {
         let file_list_sort_row = self
             .summary_row(
                 "settings_window_file_list_sort",
-                "Changed-file sort",
+                crate::tr!("ui.changed_file_sort_1999c5"),
                 self.file_list_sort.label().into(),
                 self.expanded_section == Some(SettingsSection::FileListSort),
                 theme,
@@ -778,7 +778,7 @@ impl SettingsWindowView {
         let mut change_tracking_card = self
             .card(
                 "settings_window_change_tracking_card",
-                "Change tracking",
+                crate::tr!("ui.change_tracking_7ccc05"),
                 theme,
             )
             .child(change_tracking_row);
@@ -835,7 +835,7 @@ impl SettingsWindowView {
             .child(
                 self.toggle_row(
                     "settings_window_open_next_file_after_last_change",
-                    "Automatically open the next file when the current one has no changes left",
+                    crate::tr!("ui.automatically_open_the_next_file_whe_fc5a03"),
                     self.open_next_file_after_last_change,
                     theme,
                 )
@@ -866,7 +866,7 @@ impl SettingsWindowView {
             )
             .child(self.info_row(
                 "settings_window_commit_summary_warning",
-                "Commit summary warning (columns)",
+                crate::tr!("ui.commit_summary_warning_columns_d02a8f"),
                 div()
                     .w(ui_scale::design_px(NUMBER_INPUT_WIDTH_PX, cx))
                     .child(self.commit_summary_warning_input.clone()),
@@ -874,7 +874,7 @@ impl SettingsWindowView {
             ))
             .child(self.info_row(
                 "settings_window_commit_line_limit",
-                "Commit message line limit (columns)",
+                crate::tr!("ui.commit_message_line_limit_columns_121628"),
                 div()
                     .w(ui_scale::design_px(NUMBER_INPUT_WIDTH_PX, cx))
                     .child(self.commit_line_limit_input.clone()),
@@ -886,7 +886,7 @@ impl SettingsWindowView {
             .child(
                 self.toggle_row(
                     "settings_window_commit_message_auto_wrap",
-                    "Wrap commit descriptions as you type",
+                    crate::tr!("ui.wrap_commit_descriptions_as_you_type_f6c228"),
                     self.commit_message_auto_wrap,
                     theme,
                 )
@@ -912,7 +912,7 @@ impl SettingsWindowView {
         [
             self.toggle_row(
                 "settings_window_follow_submodule_pointers",
-                "Move submodules to their new commits",
+                crate::tr!("ui.move_submodules_to_their_new_commits_89fb67"),
                 self.follow_submodule_pointers,
                 theme,
             )
@@ -942,7 +942,7 @@ impl SettingsWindowView {
         let diff_scroll_sync_row = self
             .summary_row(
                 "settings_window_diff_scroll_sync",
-                "Scroll sync",
+                crate::tr!("ui.scroll_sync_bb41f1"),
                 self.diff_scroll_sync.label().into(),
                 self.expanded_section == Some(SettingsSection::Diff),
                 theme,
@@ -958,7 +958,7 @@ impl SettingsWindowView {
         let diff_content_mode_row = self
             .summary_row(
                 "settings_window_diff_content_mode",
-                "Diff mode",
+                crate::tr!("ui.diff_mode_6302a9"),
                 self.diff_content_mode.settings_label().into(),
                 self.expanded_section == Some(SettingsSection::DiffContentMode),
                 theme,
@@ -1014,7 +1014,7 @@ impl SettingsWindowView {
         let diff_tab_size_row = self
             .summary_row(
                 "settings_window_diff_tab_size",
-                "Tab size",
+                crate::tr!("ui.tab_size_f55f74"),
                 format!("{} spaces", self.diff_tab_size).into(),
                 self.expanded_section == Some(SettingsSection::DiffTabSize),
                 theme,
@@ -1042,7 +1042,7 @@ impl SettingsWindowView {
         );
 
         let mut diff_card = self
-            .card("settings_window_diff_card", "Diff", theme)
+            .card("settings_window_diff_card", crate::tr!("ui.diff_d23a1c"), theme)
             .child(self.diff_engine_row(theme, cx));
         if self.expanded_section == Some(SettingsSection::DiffEngine) {
             let engines = DiffEngine::ALL.map(|engine| {
@@ -1086,7 +1086,7 @@ impl SettingsWindowView {
         let diff_view_mode_row = self
             .summary_row(
                 "settings_window_diff_view_mode",
-                "View mode",
+                crate::tr!("ui.view_mode_1b3603"),
                 self.diff_view_mode.settings_label().into(),
                 self.expanded_section == Some(SettingsSection::DiffViewMode),
                 theme,
@@ -1168,7 +1168,7 @@ impl SettingsWindowView {
     ) -> Stateful<gpui::Div> {
         self.summary_row(
             "settings_window_diff_engine",
-            "Diff engine",
+            crate::tr!("ui.diff_engine_9cdddb"),
             self.diff_engine.label().into(),
             self.expanded_section == Some(SettingsSection::DiffEngine),
             theme,
@@ -1230,7 +1230,7 @@ impl SettingsWindowView {
             })
         });
         let input = field.input.clone();
-        let reset = components::Button::new(reset_id, "Use Git default")
+        let reset = components::Button::new(reset_id, crate::tr!("ui.use_git_default_8441de"))
             .style(components::ButtonStyle::Outlined)
             .disabled_when(command.is_none(), "This tool already uses the Git default.")
             .on_click(theme, cx, move |_, _, _, cx| {
@@ -1276,11 +1276,11 @@ impl SettingsWindowView {
         cx: &mut gpui::Context<Self>,
     ) -> Stateful<gpui::Div> {
         let no_separator = gpui::rgba(0x00000000);
-        self.card("settings_window_file_editing_card", "File editing", theme)
+        self.card("settings_window_file_editing_card", crate::tr!("ui.file_editing_77c509"), theme)
             .child(
                 self.toggle_row(
                     "settings_window_auto_save_file_edits",
-                    "Auto-save edits",
+                    crate::tr!("ui.auto_save_edits_2b3d46"),
                     self.auto_save_file_edits,
                     theme,
                 )
@@ -1300,7 +1300,7 @@ impl SettingsWindowView {
         let history_default_mode_row = self
             .summary_row(
                 "settings_window_git_log_default_mode",
-                "Default history mode",
+                crate::tr!("ui.default_history_mode_49c1ac"),
                 crate::view::history_mode::history_mode_label(self.default_history_mode).into(),
                 self.expanded_section == Some(SettingsSection::GitLogDefaultMode),
                 theme,
@@ -1316,7 +1316,7 @@ impl SettingsWindowView {
         let history_columns_row = self
             .summary_row(
                 "settings_window_git_log_columns",
-                "History columns",
+                crate::tr!("ui.history_columns_f049d9"),
                 history_columns_settings_label(
                     self.history_show_graph,
                     self.history_show_author,
@@ -1337,7 +1337,7 @@ impl SettingsWindowView {
         let highlight_commit_chain_row = self
             .toggle_row(
                 "settings_window_git_log_highlight_commit_chain",
-                "Highlight selected commit lane",
+                crate::tr!("ui.highlight_selected_commit_lane_f2ec38"),
                 self.history_highlight_commit_chain,
                 theme,
             )
@@ -1355,7 +1355,7 @@ impl SettingsWindowView {
         let files_follow_selected_commit_row = self
             .toggle_row(
                 "settings_window_git_log_files_follow_selected_commit",
-                "Follow selected commit while file browsing",
+                crate::tr!("ui.follow_selected_commit_while_file_br_f26626"),
                 self.files_follow_selected_commit,
                 theme,
             )
@@ -1370,7 +1370,7 @@ impl SettingsWindowView {
         let relative_dates_row = self
             .toggle_row(
                 "settings_window_git_log_relative_dates",
-                "Relative dates in history view",
+                crate::tr!("ui.relative_dates_in_history_view_91da93"),
                 self.history_relative_dates,
                 theme,
             )
@@ -1385,7 +1385,7 @@ impl SettingsWindowView {
         let verify_commit_signatures_row = self
             .toggle_row(
                 "settings_window_git_log_verify_signatures",
-                "Verify commit signatures",
+                crate::tr!("ui.verify_commit_signatures_ffb9ee"),
                 self.history_verify_commit_signatures,
                 theme,
             )
@@ -1400,7 +1400,7 @@ impl SettingsWindowView {
         let show_history_tags_row = self
             .toggle_row(
                 "settings_window_git_log_show_tags",
-                "Show tags in history view",
+                crate::tr!("ui.show_tags_in_history_view_b6dddb"),
                 self.history_show_tags,
                 theme,
             )
@@ -1414,7 +1414,7 @@ impl SettingsWindowView {
             );
 
         let mut git_log_card = self
-            .card("settings_window_git_log_card", "Git log", theme)
+            .card("settings_window_git_log_card", crate::tr!("ui.git_log_a764c5"), theme)
             .child(history_default_mode_row);
 
         if self.expanded_section == Some(SettingsSection::GitLogDefaultMode) {
@@ -1453,7 +1453,7 @@ impl SettingsWindowView {
         git_log_card = git_log_card.child(
             self.summary_row(
                 "settings_window_git_log_branch_names",
-                "Branch names",
+                crate::tr!("ui.branch_names_de557e"),
                 self.history_branch_names.settings_label().into(),
                 self.expanded_section == Some(SettingsSection::GitLogBranchNames),
                 theme,
@@ -1508,7 +1508,7 @@ impl SettingsWindowView {
                     .child(
                         self.toggle_row(
                             "settings_window_git_log_column_graph",
-                            "Graph",
+                            crate::tr!("ui.graph_9a7405"),
                             self.history_show_graph,
                             theme,
                         )
@@ -1529,7 +1529,7 @@ impl SettingsWindowView {
                     .child(
                         self.toggle_row(
                             "settings_window_git_log_column_author",
-                            "Author",
+                            crate::tr!("ui.author_5fda23"),
                             self.history_show_author,
                             theme,
                         )
@@ -1550,7 +1550,7 @@ impl SettingsWindowView {
                     .child(
                         self.toggle_row(
                             "settings_window_git_log_column_date",
-                            "Commit date",
+                            crate::tr!("ui.commit_date_d2b830"),
                             self.history_show_date,
                             theme,
                         )
@@ -1595,12 +1595,12 @@ impl SettingsWindowView {
                             .pb_1()
                             .text_size(theme.ui_text(12.0))
                             .text_color(theme.colors.foreground.secondary)
-                            .child("Columns may auto-hide in narrow windows."),
+                            .child(crate::tr!("ui.columns_may_auto_hide_in_narrow_wind_1310b3")),
                     )
                     .child(
                         self.link_row(
                             "settings_window_git_log_reset_widths",
-                            "Reset column widths",
+                            crate::tr!("ui.reset_column_widths_0d1aad"),
                             "Reset".into(),
                             theme,
                         )
@@ -1623,7 +1623,7 @@ impl SettingsWindowView {
         git_log_card = git_log_card.child(
             self.toggle_row(
                 "settings_window_git_log_show_graph_gradient",
-                "Show graph gradient",
+                crate::tr!("ui.show_graph_gradient_6afdc0"),
                 self.history_show_graph_gradient,
                 theme,
             )
@@ -1658,7 +1658,7 @@ impl SettingsWindowView {
         let card = card.child(
             self.summary_row(
                 "settings_window_git_log_hidden_refs",
-                "Hidden refs",
+                crate::tr!("ui.hidden_refs_34edfe"),
                 hidden_refs_summary(settings, presets, &self.fixed_hidden_refs),
                 expanded,
                 theme,
@@ -1680,7 +1680,7 @@ impl SettingsWindowView {
             .child(
                 self.toggle_row(
                     "settings_window_git_log_hidden_refs_enabled",
-                    "Hide tool and bookkeeping refs",
+                    crate::tr!("ui.hide_tool_and_bookkeeping_refs_e33b6e"),
                     settings.enabled,
                     theme,
                 )
@@ -1785,7 +1785,7 @@ impl SettingsWindowView {
                         .child(self.hidden_ref_prefix_input.clone()),
                 )
                 .child(
-                    components::Button::new("settings_window_git_log_hidden_ref_add", "Add")
+                    components::Button::new("settings_window_git_log_hidden_ref_add", crate::tr!("ui.add_61cc55"))
                         .style(components::ButtonStyle::Outlined)
                         .on_click(theme, cx, |this, _e, _window, cx| {
                             this.add_hidden_ref_prefix(cx);
@@ -1805,11 +1805,11 @@ impl SettingsWindowView {
     fn remotes_card(&self, theme: AppTheme, cx: &mut gpui::Context<Self>) -> Stateful<gpui::Div> {
         let no_separator = gpui::rgba(0x00000000);
         self
-            .card("settings_window_remotes_card", "Remotes", theme)
+            .card("settings_window_remotes_card", crate::tr!("ui.remotes_7f9d95"), theme)
             .child(
                 self.toggle_row(
                     "settings_window_auto_fetch_enabled",
-                    "Automatically fetch repositories",
+                    crate::tr!("ui.automatically_fetch_repositories_4751b3"),
                     self.auto_fetch.enabled,
                     theme,
                 )
@@ -1821,7 +1821,7 @@ impl SettingsWindowView {
             )
             .child(self.info_row(
                 "settings_window_auto_fetch_interval",
-                "Fetch interval (minutes)",
+                crate::tr!("ui.fetch_interval_minutes_27fbf3"),
                 div()
                     .w(ui_scale::design_px(NUMBER_INPUT_WIDTH_PX, cx))
                     .child(self.auto_fetch_interval_input.clone()),
@@ -1849,7 +1849,7 @@ impl SettingsWindowView {
             .child(
                 self.toggle_row(
                     "settings_window_pull_fetch_all_branches",
-                    "Pull fetches every branch of the remote",
+                    crate::tr!("ui.pull_fetches_every_branch_of_the_rem_9ac1b0"),
                     self.pull_fetch_scope == gitcomet_core::services::PullFetchScope::AllBranches,
                     theme,
                 )
@@ -1881,7 +1881,7 @@ impl SettingsWindowView {
             .child(
                 self.toggle_row(
                     "settings_window_prune_deleted_remote_branches",
-                    "Prune deleted remote branches during Fetch All",
+                    crate::tr!("ui.prune_deleted_remote_branches_during_81430c"),
                     self.prune_deleted_remote_branches_on_fetch,
                     theme,
                 )
@@ -1908,7 +1908,7 @@ impl SettingsWindowView {
             .child(
                 self.toggle_row(
                     "settings_window_auto_fetch_tags",
-                    "Automatically fetch tags",
+                    crate::tr!("ui.automatically_fetch_tags_819d45"),
                     self.history_tag_fetch_mode == GitLogTagFetchMode::OnRepositoryActivation,
                     theme,
                 )
@@ -1971,7 +1971,7 @@ impl SettingsWindowView {
                 .text_color(theme.colors.foreground.secondary)
                 .child(text)
         };
-        self.card("settings_window_large_files_card", "Large files", theme)
+        self.card("settings_window_large_files_card", crate::tr!("ui.large_files_73dd2f"), theme)
             .child(large_file_toggle(
                 "settings_window_annex_hide_refs",
                 "Hide git-annex bookkeeping branches",
@@ -2004,11 +2004,11 @@ impl SettingsWindowView {
         cx: &mut gpui::Context<Self>,
     ) -> Stateful<gpui::Div> {
         let no_separator = gpui::rgba(0x00000000);
-        self.card("settings_window_maintenance_card", "Maintenance", theme)
+        self.card("settings_window_maintenance_card", crate::tr!("ui.maintenance_94de30"), theme)
             .child(
                 self.toggle_row(
                     "settings_window_recommend_maintenance",
-                    "Recommend repository maintenance",
+                    crate::tr!("ui.recommend_repository_maintenance_a18c1f"),
                     self.recommend_repo_maintenance,
                     theme,
                 )
@@ -2067,8 +2067,8 @@ impl SettingsWindowView {
             .chain(unordered.into_iter().map(|section| (section, None)));
         let no_separator = gpui::rgba(0x00000000);
         let mut card = self
-            .card("settings_window_sidebar_card", "Sidebar", theme)
-            .child(self.subsection_heading("settings_window_sidebar_sections", "Sections", theme));
+            .card("settings_window_sidebar_card", crate::tr!("ui.sidebar_f5171c"), theme)
+            .child(self.subsection_heading("settings_window_sidebar_sections", crate::tr!("ui.sections_7ff5a6"), theme));
         for (ix, (section, position)) in sections.enumerate() {
             let shown = !hidden.contains(section.key.as_ref());
             let key = section.key.clone();
@@ -2121,7 +2121,7 @@ impl SettingsWindowView {
                         ),
                 )
                 .child(
-                    components::Button::new("settings_window_sidebar_reset_order", "Reset order")
+                    components::Button::new("settings_window_sidebar_reset_order", crate::tr!("ui.reset_order_b74221"))
                         .style(components::ButtonStyle::Outlined)
                         .disabled_when(order.is_default(), "The sections are in their default order.")
                         .on_click(theme, cx, |this, _, _window, cx| {
@@ -2219,14 +2219,14 @@ impl SettingsWindowView {
             ),
         ];
         let card = self
-            .card("settings_window_git_activity_card", "Git activity", theme)
+            .card("settings_window_git_activity_card", crate::tr!("ui.git_activity_85959f"), theme)
             .child(
                 div()
                     .px_2()
                     .pt_1()
                     .pb_2()
                     .text_size(theme.ui_text(14.0))
-                    .child("Open Git activity automatically"),
+                    .child(crate::tr!("ui.open_git_activity_automatically_bebe27")),
             );
         card.child(self.choice_list(
             "settings_window_git_activity_list",
@@ -2253,7 +2253,7 @@ impl SettingsWindowView {
                 "Stores tag author, date, and an optional message. Supports GPG signing.",
             ),
         ];
-        self.card("settings_window_tags_card", "Tags", theme)
+        self.card("settings_window_tags_card", crate::tr!("ui.tags_848eed"), theme)
             .child(self.choice_list(
                 "settings_window_tags_list",
                 options,
@@ -2299,7 +2299,7 @@ impl SettingsWindowView {
         cx: &mut gpui::Context<Self>,
     ) -> Stateful<gpui::Div> {
         let mut git_executable_card = self
-            .card("settings_window_git_executable", "Executables", theme)
+            .card("settings_window_git_executable", crate::tr!("ui.executables_406556"), theme)
             .child(
                 div()
                     .id("settings_window_git_executable_scope_note")
@@ -2311,7 +2311,7 @@ impl SettingsWindowView {
             )
             .child(self.git_executable_choices(theme, cx))
             .child(
-                components::Button::new("settings_window_recheck_executables", "Recheck")
+                components::Button::new("settings_window_recheck_executables", crate::tr!("ui.recheck_1fe7b6"))
                     .style(components::ButtonStyle::Outlined)
                     .on_click(theme, cx, |_this, _e, _window, cx| {
                         super::super::runtime_probe::request(cx, true);
@@ -2320,7 +2320,7 @@ impl SettingsWindowView {
 
         if self.git_executable_mode == GitExecutableMode::Custom {
             let browse_button =
-                components::Button::new("settings_window_git_executable_browse", "Browse")
+                components::Button::new("settings_window_git_executable_browse", crate::tr!("ui.browse_2f3b5c"))
                     .style(components::ButtonStyle::Outlined)
                     .on_click(theme, cx, |this, _e, window, cx| {
                         let view = cx.weak_entity();
@@ -2331,7 +2331,7 @@ impl SettingsWindowView {
                             files: true,
                             directories: false,
                             multiple: false,
-                            prompt: Some("Select Git executable".into()),
+                            prompt: Some(crate::tr!("ui.select_git_executable_5536ba")),
                             directory,
                         });
 
@@ -2358,7 +2358,7 @@ impl SettingsWindowView {
                     });
 
             let use_path_button =
-                components::Button::new("settings_window_git_executable_apply", "Use Path")
+                components::Button::new("settings_window_git_executable_apply", crate::tr!("ui.use_path_0f7711"))
                     .style(components::ButtonStyle::Filled)
                     .on_click(theme, cx, |this, _e, _window, cx| {
                         this.apply_git_executable_settings(cx);
@@ -2372,7 +2372,7 @@ impl SettingsWindowView {
                             .pt_1()
                             .text_size(theme.ui_text(12.0))
                             .text_color(theme.colors.foreground.secondary)
-                            .child("Custom Git executable"),
+                            .child(crate::tr!("ui.custom_git_executable_6b8790")),
                     )
                     .child(
                         div()
@@ -2398,7 +2398,7 @@ impl SettingsWindowView {
                             .pb_1()
                             .text_size(theme.ui_text(12.0))
                             .text_color(theme.colors.foreground.secondary)
-                            .child("Press Enter after editing the path to apply it immediately."),
+                            .child(crate::tr!("ui.press_enter_after_editing_the_path_t_e17244")),
                     ),
             );
         }
@@ -2473,7 +2473,7 @@ impl SettingsWindowView {
             git_executable_card = git_executable_card.child(
                 self.link_row(
                     "settings_window_signature_guide",
-                    "Signature verification guide",
+                    crate::tr!("ui.signature_verification_guide_952e4c"),
                     "docs/commit-signatures.md".into(),
                     theme,
                 )
@@ -2491,12 +2491,12 @@ impl SettingsWindowView {
 
     fn links_card(&self, theme: AppTheme, cx: &mut gpui::Context<Self>) -> Stateful<gpui::Div> {
         let no_separator = gpui::rgba(0x00000000);
-        self.card("settings_window_links", "Links", theme)
+        self.card("settings_window_links", crate::tr!("ui.links_014bcd"), theme)
             .when_some(themes_guide_url(), |card, url| {
                 card.child(
                     self.link_row(
                         "settings_window_links_theme_guide",
-                        "Theme guide",
+                        crate::tr!("ui.theme_guide_8b8e66"),
                         "docs/themes.md".into(),
                         theme,
                     )
@@ -2530,7 +2530,7 @@ impl SettingsWindowView {
                 card.child(
                     self.link_row(
                         "settings_window_license",
-                        "License",
+                        crate::tr!("ui.license_322960"),
                         license.name.to_string().into(),
                         theme,
                     )
@@ -2554,7 +2554,7 @@ impl SettingsWindowView {
                 card.child(
                     self.link_row(
                         "settings_window_professional_edition_upgrade",
-                        "Upgrade to Professional edition",
+                        crate::tr!("ui.upgrade_to_professional_edition_00d72a"),
                         host,
                         theme,
                     )
@@ -2570,7 +2570,7 @@ impl SettingsWindowView {
             .child(
                 self.link_row(
                     "settings_window_open_source_licenses",
-                    "Open source licenses",
+                    crate::tr!("ui.open_source_licenses_6d319d"),
                     "Show".into(),
                     theme,
                 )

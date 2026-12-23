@@ -57,7 +57,7 @@ pub(super) fn section(
     if differs {
         let trust = form.trust_paths;
         actions = actions.child(
-            components::Button::new("git_flow_use_shared", "Use the team's settings")
+            components::Button::new("git_flow_use_shared", crate::tr!("ui.use_the_team_s_settings_37e1e9"))
                 .style(components::ButtonStyle::Outlined)
                 .disabled_when(dirty, summary)
                 .on_click(theme, cx, move |this, _e, window, cx| {
@@ -66,7 +66,7 @@ pub(super) fn section(
         );
     }
     actions = actions.child(
-        components::Button::new("git_flow_save_shared", "Save to .gitflow")
+        components::Button::new("git_flow_save_shared", crate::tr!("ui.save_to_gitflow_bc60c8"))
             .style(components::ButtonStyle::Outlined)
             .disabled_when(dirty, summary)
             .on_click(theme, cx, |this, _e, window, cx| {

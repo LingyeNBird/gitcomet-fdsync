@@ -176,20 +176,20 @@ impl DetailsPaneView {
             .map(|(_, revision)| *revision)
             .unwrap_or_default();
         let body: AnyElement = match active_commit_details.as_ref().map(|(details, _)| details) {
-            None => components::empty_state(theme, "Commit", "No repository.").into_any_element(),
+            None => components::empty_state(theme, crate::tr!("ui.commit_1a1873"), crate::tr!("ui.no_repository_42cf61")).into_any_element(),
             Some(Loadable::Loading) => {
                 if show_delayed_loading {
-                    components::empty_state(theme, "Commit", "Loading").into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.commit_1a1873"), crate::tr!("ui.loading_8f26c6")).into_any_element()
                 } else {
                     div().into_any_element()
                 }
             }
             Some(Loadable::Error(e)) => {
-                components::empty_state(theme, "Commit", e.clone()).into_any_element()
+                components::empty_state(theme, crate::tr!("ui.commit_1a1873"), e.clone()).into_any_element()
             }
             Some(Loadable::NotLoaded) => {
                 if show_delayed_loading {
-                    components::empty_state(theme, "Commit", "Loading").into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.commit_1a1873"), crate::tr!("ui.loading_8f26c6")).into_any_element()
                 } else {
                     div().into_any_element()
                 }
@@ -197,7 +197,7 @@ impl DetailsPaneView {
             Some(Loadable::Ready(details)) => {
                 let current = details.id == selected_id;
                 if !current && show_delayed_loading {
-                    components::empty_state(theme, "Commit", "Loading").into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.commit_1a1873"), crate::tr!("ui.loading_8f26c6")).into_any_element()
                 } else {
                     let find = self.commit_details_find_highlights(details);
 

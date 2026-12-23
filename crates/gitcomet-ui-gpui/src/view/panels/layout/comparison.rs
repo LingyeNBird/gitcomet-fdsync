@@ -454,14 +454,14 @@ impl DetailsPaneView {
                         div()
                             .text_size(theme.ui_text(14.0))
                             .line_clamp(1)
-                            .child("Uncommitted changes"),
+                            .child(crate::tr!("ui.uncommitted_changes_79d1ac")),
                     )
                     .child(
                         div()
                             .text_size(theme.ui_text(12.0))
                             .text_color(theme.colors.foreground.secondary)
                             .line_clamp(1)
-                            .child("Working tree"),
+                            .child(crate::tr!("ui.working_tree_b1e99b")),
                     ),
             )
             .into_any_element()
@@ -523,7 +523,7 @@ impl DetailsPaneView {
                     .on_click(theme, cx, |this, _e, window, cx| {
                         this.close_review_details(window, cx);
                     })
-                    .gitcomet_tooltip(theme, "Close commit details".into()),
+                    .gitcomet_tooltip(theme, crate::tr!("ui.close_commit_details_779181")),
             );
 
         // Shown when the selection has no comparison: three or more rows
@@ -533,7 +533,7 @@ impl DetailsPaneView {
             .debug_selector(|| "multi_commit_no_merged_diff".to_string())
             .text_size(theme.ui_text(14.0))
             .text_color(theme.colors.foreground.secondary)
-            .child("Select two rows to compare them, or consecutive rows to see their combined changes.");
+            .child(crate::tr!("ui.select_two_rows_to_compare_them_or_c_f2a0b0"));
         let body = self.commit_cards_list(repo_id, count, cx);
 
         div()
@@ -618,7 +618,7 @@ impl DetailsPaneView {
                         }
                         cx.notify();
                     })
-                    .gitcomet_tooltip(theme, "Close comparison".into()),
+                    .gitcomet_tooltip(theme, crate::tr!("ui.close_comparison_45b1fd")),
             );
 
         // Compared-commit preview cards. A two-point comparison has one or two,
@@ -692,7 +692,7 @@ impl DetailsPaneView {
                 .debug_selector(|| "range_files_loading".to_string())
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Loading")
+                .child(crate::tr!("ui.loading_8f26c6"))
                 .into_any_element(),
             // An error must not render as "No files." — that is exactly what a
             // pair of identical commits looks like, so the user would read a
@@ -707,7 +707,7 @@ impl DetailsPaneView {
                 .debug_selector(|| "range_files_empty".to_string())
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("No files.")
+                .child(crate::tr!("ui.no_files_80442f"))
                 .into_any_element(),
             RangeFilesState::Loaded(_) => Self::vertical_scroll_frame_content(
                 theme,

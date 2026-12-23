@@ -31,21 +31,23 @@ struct StatusViewInputs {
 }
 
 impl StatusViewInputs {
-    fn action_disabled_reason(&self) -> Option<&'static str> {
+    fn action_disabled_reason(&self) -> Option<SharedString> {
         self.local_actions_in_flight
-            .then_some("Wait for the current Git operation to finish.")
+            .then(|| crate::tr!("core_tables.status_wait_git_op"))
     }
 
     fn stage_section_disabled_reason(
         &self,
         section: StatusSectionState,
-        empty: &'static str,
-    ) -> Option<&'static str> {
+        empty: SharedString,
+    ) -> Option<SharedString> {
         self.action_disabled_reason().or_else(|| {
-            (section.count == 0).then_some(if section.loading {
-                "Wait for file status to load."
-            } else {
-                empty
+            (section.count == 0).then(|| {
+                if section.loading {
+                    crate::tr!("core_tables.status_wait_file_load")
+                } else {
+                    empty
+                }
             })
         })
     }
@@ -71,6 +73,7 @@ struct StatusSectionNames {
     controls_id_prefix: &'static str,
     spinner_id: &'static str,
     empty_icon: &'static str,
+    #[allow(dead_code)]
     empty_title: &'static str,
 }
 
@@ -110,13 +113,25 @@ const STAGED_NAMES: StatusSectionNames = StatusSectionNames {
     empty_title: "No staged changes",
 };
 
+impl StatusSectionNames {
+    fn localized_empty_title(self) -> SharedString {
+        match self.section {
+            StatusSection::CombinedUnstaged | StatusSection::Unstaged => {
+                crate::tr!("core_tables.status_no_unstaged")
+            }
+            StatusSection::Untracked => crate::tr!("core_tables.status_no_untracked"),
+            StatusSection::Staged => crate::tr!("core_tables.status_no_staged"),
+        }
+    }
+}
+
 impl DetailsPaneView {
     pub(super) fn status_sections_view(&mut self, cx: &mut gpui::Context<Self>) -> AnyElement {
         if self.active_repo().is_some_and(RepoState::is_bare) {
             return components::empty_state(
                 AppTheme::current(cx),
-                "No working tree in bare mode",
-                "Select a commit to browse its files and changes. Fetch and push remain available.",
+                crate::tr!("core_tables.status_bare_title"),
+                crate::tr!("core_tables.status_bare_desc"),
             )
             .debug_selector(|| "bare_mode_status".to_owned())
             .into_any_element();
@@ -146,7 +161,7 @@ impl DetailsPaneView {
                     .child(div().px_2().py_2().child(self.commit_box(cx)))
                     .into_any_element()
             } else {
-                components::empty_state(v.theme, "Changes", "No repository selected.")
+                components::empty_state(v.theme, crate::tr!("ui.changes_8aa57d"), crate::tr!("ui.no_repository_selected_c4e138"))
                     .into_any_element()
             })
             .into_any_element()
@@ -310,7 +325,7 @@ impl DetailsPaneView {
             v,
             "change_tracking_unstaged_header",
             "change_tracking_unstaged_header",
-            "Unstaged",
+            crate::tr!("core_tables.status_unstaged"),
             cx,
         );
         self.status_section_frame(v, names, title, actions, body, cx)
@@ -340,7 +355,7 @@ impl DetailsPaneView {
             v,
             "change_tracking_untracked_header",
             "change_tracking_untracked_header",
-            "Untracked",
+            crate::tr!("core_tables.status_untracked"),
             cx,
         );
         self.status_section_frame(v, names, title, actions, body, cx)
@@ -375,7 +390,7 @@ impl DetailsPaneView {
             v,
             "change_tracking_unstaged_header",
             "change_tracking_unstaged_header",
-            "Unstaged",
+            crate::tr!("core_tables.status_unstaged"),
             cx,
         );
         self.status_section_frame(v, names, title, actions, body, cx)
@@ -387,7 +402,7 @@ impl DetailsPaneView {
         let unstage_selected = Self::unstage_selected_button(v, cx);
         let actions = self.status_section_actions(v, names, [unstage_selected], unstage_all, cx);
         let body = self.status_section_body(v, names, cx);
-        let title = status_section_title(v.theme, "Staged");
+        let title = status_section_title(v.theme, crate::tr!("core_tables.status_staged"));
         self.status_section_frame(v, names, title, actions, body, cx)
     }
 
@@ -464,7 +479,7 @@ impl DetailsPaneView {
                     theme.colors.foreground.secondary,
                     ui_scale.px(14.0),
                 ))
-                .child(names.empty_title),
+                .child(names.localized_empty_title()),
         )
     }
 
@@ -477,7 +492,7 @@ impl DetailsPaneView {
     ) -> AnyElement {
         let state = v.state(names.section);
         if state.loading {
-            components::empty_state_message(v.theme, "Loading…").into_any_element()
+            components::empty_state_message(v.theme, crate::tr!("ui.loading_33ce41")).into_any_element()
         } else if state.count == 0 {
             Self::status_empty_card(v.theme, v.ui_scale, names).into_any_element()
         } else {
@@ -567,7 +582,7 @@ impl DetailsPaneView {
                     .on_click(theme, cx, |this, _, _, cx| this.refresh_active_repo(cx))
                     .role(gpui::Role::Button)
                     .aria_label("Refresh repository")
-                    .gitcomet_tooltip(theme, "Refresh repository".into()),
+                    .gitcomet_tooltip(theme, crate::tr!("ui.refresh_repository_b93f0f")),
             )
     }
 
@@ -578,9 +593,10 @@ impl DetailsPaneView {
         v: &StatusViewInputs,
         id: &'static str,
         invoker_key: &'static str,
-        label: &'static str,
+        label: impl Into<SharedString>,
         cx: &gpui::Context<Self>,
     ) -> AnyElement {
+        let label = label.into();
         let theme = v.theme;
         let ui_scale = v.ui_scale;
         let change_tracking_invoker: SharedString = invoker_key.into();
@@ -639,10 +655,13 @@ impl DetailsPaneView {
         let theme = v.theme;
         components::Button::new(
             "stage_all",
-            status_action_all_label(v.unstaged.labels, "Stage all changes"),
+            status_action_all_label(
+                v.unstaged.labels,
+                crate::tr!("core_tables.status_stage_all_changes"),
+            ),
         )
         .disabled_reason(v.action_disabled_reason())
-        .tooltip("Stage all changes")
+        .tooltip(crate::tr!("ui.stage_all_changes_8e7fea"))
         .on_click(theme, cx, |this, _e, _w, cx| {
             let Some(repo_id) = this.active_repo_id() else {
                 return;
@@ -669,9 +688,9 @@ impl DetailsPaneView {
             status_action_count_label(state.labels, "Stage", selected),
         )
         .disabled_reason(v.action_disabled_reason())
-        .tooltip(format!(
-            "Stage {selected} selected {}",
-            status_action_file_count(selected)
+        .tooltip(crate::tr!(
+            "core_tables.status_stage_selected_tip",
+            count = selected
         ))
         .on_click(theme, cx, move |this, _e, _w, cx| {
             let Some(repo_id) = this.active_repo_id() else {
@@ -716,9 +735,9 @@ impl DetailsPaneView {
             status_action_count_label(state.labels, "Discard", selected),
         )
         .disabled_reason(v.action_disabled_reason())
-        .tooltip(format!(
-            "Discard changes in {selected} selected {}",
-            status_action_file_count(selected)
+        .tooltip(crate::tr!(
+            "core_tables.status_discard_selected_tip",
+            count = selected
         ))
         .on_click(theme, cx, move |this, e, window, cx| {
             let Some(repo_id) = this.active_repo_id() else {
@@ -749,12 +768,16 @@ impl DetailsPaneView {
         let theme = v.theme;
         components::Button::new(
             "stage_all_untracked",
-            status_action_all_label(v.untracked.labels, "Stage all"),
+            status_action_all_label(
+                v.untracked.labels,
+                crate::tr!("core_tables.status_stage_all"),
+            ),
         )
-        .disabled_reason(
-            v.stage_section_disabled_reason(v.untracked, "There are no untracked files to stage."),
-        )
-        .tooltip("Stage all untracked files")
+        .disabled_reason(v.stage_section_disabled_reason(
+            v.untracked,
+            crate::tr!("core_tables.status_no_untracked_to_stage"),
+        ))
+        .tooltip(crate::tr!("ui.stage_all_untracked_files_f7e683"))
         .on_click(theme, cx, move |this, _e, _w, cx| {
             let Some(repo_id) = this.active_repo_id() else {
                 return;
@@ -784,13 +807,16 @@ impl DetailsPaneView {
         let theme = v.theme;
         components::Button::new(
             "stage_all_split_unstaged",
-            status_action_all_label(v.split_unstaged.labels, "Stage all"),
+            status_action_all_label(
+                v.split_unstaged.labels,
+                crate::tr!("core_tables.status_stage_all"),
+            ),
         )
         .disabled_reason(v.stage_section_disabled_reason(
             v.split_unstaged,
-            "There are no unstaged changes to stage.",
+            crate::tr!("core_tables.status_no_unstaged_to_stage"),
         ))
-        .tooltip("Stage all unstaged changes")
+        .tooltip(crate::tr!("ui.stage_all_unstaged_changes_7193ac"))
         .on_click(theme, cx, move |this, _e, _w, cx| {
             let Some(repo_id) = this.active_repo_id() else {
                 return;
@@ -817,10 +843,13 @@ impl DetailsPaneView {
         let theme = v.theme;
         components::Button::new(
             "unstage_all",
-            status_action_all_label(v.staged.labels, "Unstage all changes"),
+            status_action_all_label(
+                v.staged.labels,
+                crate::tr!("core_tables.status_unstage_all_changes"),
+            ),
         )
         .disabled_reason(v.action_disabled_reason())
-        .tooltip("Unstage all changes")
+        .tooltip(crate::tr!("ui.unstage_all_changes_609c6e"))
         .on_click(theme, cx, |this, _e, _w, cx| {
             let Some(repo_id) = this.active_repo_id() else {
                 return;
@@ -848,9 +877,9 @@ impl DetailsPaneView {
             status_action_count_label(v.staged.labels, "Unstage", selected_staged),
         )
         .disabled_reason(v.action_disabled_reason())
-        .tooltip(format!(
-            "Unstage {selected_staged} selected {}",
-            status_action_file_count(selected_staged)
+        .tooltip(crate::tr!(
+            "core_tables.status_unstage_selected_tip",
+            count = selected_staged
         ))
         .on_click(theme, cx, |this, _e, _w, cx| {
             let Some(repo_id) = this.active_repo_id() else {
@@ -1219,14 +1248,14 @@ fn status_action_label_chars(section: StatusSection, selected: usize) -> (usize,
 /// A plain bold section title (the staged section's).
 pub(in crate::view::panels) fn status_section_title(
     theme: AppTheme,
-    label: &'static str,
+    label: impl Into<SharedString>,
 ) -> AnyElement {
     div()
         .text_size(theme.ui_text(14.0))
         .font_weight(FontWeight::BOLD)
         .line_clamp(1)
         .whitespace_nowrap()
-        .child(label)
+        .child(label.into())
         .into_any_element()
 }
 

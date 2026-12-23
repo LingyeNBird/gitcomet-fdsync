@@ -51,7 +51,7 @@ pub(super) fn panel(
             .on_click(theme, cx, |this, _event, window, cx| {
                 this.close_popover_and_restore_focus(window, cx);
             }),
-            components::Button::new("stage_conflict_markers_go", "Stage anyway")
+            components::Button::new("stage_conflict_markers_go", crate::tr!("ui.stage_anyway_1e0eaf"))
                 .style(components::ButtonStyle::Danger)
                 .on_click(theme, cx, move |this, _e, _w, cx| {
                     // The stage is going ahead, so the row selection it came out

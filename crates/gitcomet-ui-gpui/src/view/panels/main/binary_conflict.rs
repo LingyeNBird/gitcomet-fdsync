@@ -317,7 +317,7 @@ impl DiffRenderer {
                                     Loadable::NotLoaded | Loadable::Loading if has_source => div()
                                         .text_size(theme.ui_text(12.0))
                                         .text_color(theme.colors.foreground.secondary)
-                                        .child("Processing image...")
+                                        .child(crate::tr!("ui.processing_image_1a4263"))
                                         .into_any_element(),
                                     Loadable::Error(error) => div()
                                         .text_size(theme.ui_text(12.0))
@@ -327,12 +327,12 @@ impl DiffRenderer {
                                     Loadable::Ready(None) if has_source => div()
                                         .text_size(theme.ui_text(12.0))
                                         .text_color(theme.colors.foreground.secondary)
-                                        .child("Preview unavailable.")
+                                        .child(crate::tr!("ui.preview_unavailable_34cdbc"))
                                         .into_any_element(),
                                     _ => div()
                                         .text_size(theme.ui_text(12.0))
                                         .text_color(theme.colors.foreground.secondary)
-                                        .child("No image")
+                                        .child(crate::tr!("ui.no_image_fc5e5b"))
                                         .into_any_element(),
                                 }
                             }),
@@ -347,7 +347,7 @@ impl DiffRenderer {
                         .text_size(theme.ui_text(14.0))
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_color(theme.colors.foreground.primary)
-                        .child("Image preview"),
+                        .child(crate::tr!("ui.image_preview_6c5de6")),
                 )
                 .child(
                     div()

@@ -22,13 +22,13 @@ impl SettingsWindowView {
         };
         card = card.child(self.subsection_heading(
             "settings_window_general_graphics",
-            "Graphics",
+            crate::tr!("ui.graphics_ab255c"),
             theme,
         ));
         card = card.child(
             self.summary_row(
                 "settings_graphics_renderer",
-                "Graphics renderer",
+                crate::tr!("ui.graphics_renderer_1e91b3"),
                 state.saved.label().into(),
                 self.expanded_section == Some(SettingsSection::GraphicsRenderer),
                 theme,

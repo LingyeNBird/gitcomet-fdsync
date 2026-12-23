@@ -1160,7 +1160,7 @@ impl DiffRenderer {
             .start_slot(svg_icon("icons/infinity.svg", color, scale.px(16.0)))
             .selected(enabled)
             .selected_bg(theme.colors.interaction.selected_background)
-            .tooltip("Scroll through all files")
+            .tooltip(crate::tr!("ui.scroll_through_all_files_03afe3"))
             .on_click(theme, cx, move |this, _, window, cx| {
                 this.commands.defer(
                     DiffCommand::Preference(DiffPreference::Stream(!enabled)),
@@ -1216,7 +1216,7 @@ impl DiffRenderer {
         } else {
             selected_bg
         };
-        components::Button::new(id, "Blame")
+        components::Button::new(id, crate::tr!("ui.blame_9063ea"))
             .borderless()
             .disabled_when(unavailable, tooltip.clone())
             .tooltip_keyed(tooltip, shortcuts)
@@ -1497,7 +1497,7 @@ impl DiffRenderer {
             "modified"
         };
 
-        let reload_button = components::Button::new("file_disk_notice_reload", "Reload")
+        let reload_button = components::Button::new("file_disk_notice_reload", crate::tr!("ui.reload_cce715"))
             .style(if discards_edits {
                 components::ButtonStyle::Danger
             } else {
@@ -1553,7 +1553,7 @@ impl DiffRenderer {
                             div()
                                 .font_weight(gpui::FontWeight::BOLD)
                                 .text_color(theme.colors.notice.foreground)
-                                .child("File changed on disk"),
+                                .child(crate::tr!("ui.file_changed_on_disk_d4b240")),
                         )
                         .child(
                             div()
@@ -1564,7 +1564,7 @@ impl DiffRenderer {
                             d.child(
                                 div()
                                     .text_color(theme.colors.notice.secondary)
-                                    .child("Reloading discards your unsaved edits."),
+                                    .child(crate::tr!("ui.reloading_discards_your_unsaved_edit_a66e0e")),
                             )
                         }),
                 )
@@ -2338,7 +2338,7 @@ impl DiffRenderer {
             ) {
                 if self.effective_diff_content_mode() == DiffContentMode::Collapsed {
                     notice = notice.child(
-                        components::Button::new("difftastic_show_full", "Show full text").on_click(
+                        components::Button::new("difftastic_show_full", crate::tr!("ui.show_full_text_53e82e")).on_click(
                             theme,
                             cx,
                             |this, _, _, cx| this.set_diff_content_mode(DiffContentMode::Full, cx),
@@ -2346,7 +2346,7 @@ impl DiffRenderer {
                     );
                 }
                 notice = notice.child(
-                    components::Button::new("difftastic_show_line_changes", "Show line changes")
+                    components::Button::new("difftastic_show_line_changes", crate::tr!("ui.show_line_changes_9f47b3"))
                         .on_click(theme, cx, |this, _, _, cx| this.show_line_changes(cx)),
                 );
             }
@@ -2402,17 +2402,17 @@ impl DiffRenderer {
         } else if has_submodule_summary && !inline_submodule_diff_active {
             self.render_submodule_summary(theme, cx)
         } else if let Some(message) = untracked_directory_notice {
-            components::empty_state(theme, "Directory", message).into_any_element()
+            components::empty_state(theme, crate::tr!("ui.directory_4b892f"), message).into_any_element()
         } else if is_file_editor {
             self.render_file_editor(theme, window, cx)
         } else if is_file_preview {
             if is_markdown_preview_view || is_diagram_preview_view {
                 match &self.worktree_preview {
                     Loadable::NotLoaded | Loadable::Loading => {
-                        components::empty_state(theme, "Preview", "Loading").into_any_element()
+                        components::empty_state(theme, crate::tr!("ui.preview_f1fbb2"), crate::tr!("ui.loading_8f26c6")).into_any_element()
                     }
                     Loadable::Error(e) => {
-                        components::empty_state(theme, "Preview", e.clone()).into_any_element()
+                        components::empty_state(theme, crate::tr!("ui.preview_f1fbb2"), e.clone()).into_any_element()
                     }
                     Loadable::Ready(_) if is_diagram_preview_view => {
                         self.render_diagram_file(theme, ui_scale_percent)
@@ -2421,11 +2421,11 @@ impl DiffRenderer {
                         self.ensure_single_markdown_preview_cache(cx);
                         match &self.worktree_markdown.document {
                             Loadable::NotLoaded | Loadable::Loading => {
-                                components::empty_state(theme, "Preview", "Loading")
+                                components::empty_state(theme, crate::tr!("ui.preview_f1fbb2"), crate::tr!("ui.loading_8f26c6"))
                                     .into_any_element()
                             }
                             Loadable::Error(e) => {
-                                components::empty_state(theme, "Preview", e.clone())
+                                components::empty_state(theme, crate::tr!("ui.preview_f1fbb2"), e.clone())
                                     .into_any_element()
                             }
                             Loadable::Ready(document) => {
@@ -2438,7 +2438,7 @@ impl DiffRenderer {
                                     empty_diff_text_document(
                                         cx.entity(),
                                         DiffTextRegion::Inline,
-                                        components::empty_state(theme, "Preview", message)
+                                        components::empty_state(theme, crate::tr!("ui.preview_f1fbb2"), message)
                                             .into_any_element(),
                                     )
                                 } else {
@@ -2550,7 +2550,7 @@ impl DiffRenderer {
             } else {
                 match &self.worktree_preview {
                     Loadable::NotLoaded | Loadable::Loading => {
-                        components::empty_state(theme, "File", "Loading").into_any_element()
+                        components::empty_state(theme, crate::tr!("ui.file_2c3caf"), crate::tr!("ui.loading_8f26c6")).into_any_element()
                     }
                     Loadable::Error(e) => {
                         self.diff_raw_input.update(cx, |input, cx| {
@@ -2576,7 +2576,7 @@ impl DiffRenderer {
                             empty_diff_text_document(
                                 cx.entity(),
                                 DiffTextRegion::Inline,
-                                components::empty_state(theme, "File", "Empty file.")
+                                components::empty_state(theme, crate::tr!("ui.file_2c3caf"), crate::tr!("ui.empty_file_495e8b"))
                                     .into_any_element(),
                             )
                         } else {
@@ -2661,10 +2661,10 @@ impl DiffRenderer {
         } else if is_conflict_compare {
             match (repo, conflict_target_path) {
                 (None, _) => {
-                    components::empty_state(theme, "Resolve", "No repository.").into_any_element()
+                    components::empty_state(theme, crate::tr!("ui.resolve_ac7f95"), crate::tr!("ui.no_repository_42cf61")).into_any_element()
                 }
                 (_, None) => {
-                    components::empty_state(theme, "Resolve", "No conflicted file selected.")
+                    components::empty_state(theme, crate::tr!("ui.resolve_ac7f95"), crate::tr!("ui.no_conflicted_file_selected_840ae3"))
                         .into_any_element()
                 }
                 (Some(repo), Some(path)) => {
@@ -2713,7 +2713,7 @@ impl DiffRenderer {
                             let diff_len = self.conflict_resolver.two_way_split_visible_len();
 
                             let diff_body: AnyElement = if diff_len == 0 {
-                                components::empty_state(theme, "Diff", "No conflict diff to show.")
+                                components::empty_state(theme, crate::tr!("ui.diff_d23a1c"), crate::tr!("ui.no_conflict_diff_to_show_d66b92"))
                                     .into_any_element()
                             } else {
                                 self.note_diff_list_built(diff_len, window, cx);
@@ -2779,7 +2779,7 @@ impl DiffRenderer {
         } else {
             components::empty_state(
                 theme,
-                "Changes",
+                crate::tr!("ui.changes_8aa57d"),
                 if repo.is_some() {
                     "Select a file to view its changes."
                 } else {

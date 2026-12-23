@@ -18,7 +18,7 @@ fn model_for_scope(
     focused_refs: Option<usize>,
 ) -> ContextMenuModel {
     let mut items = vec![
-        ContextMenuItem::Header("History mode".into()),
+        ContextMenuItem::Header(crate::tr!("ui.history_mode_cd8b43").into()),
         ContextMenuItem::Separator,
     ];
     items.extend(
@@ -51,7 +51,7 @@ fn model_for_scope(
             .into(),
         ));
         items.push(ContextMenuItem::Entry {
-            label: "Stop focus".into(),
+            label: crate::tr!("ui.stop_focus_e178a7"),
             icon: Some("icons/eye_off.svg".into()),
             shortcut: None,
             disabled_reason: None,

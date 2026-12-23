@@ -87,6 +87,11 @@ impl GixRepo {
         path: &Path,
         checkout: &WorktreeCheckout,
     ) -> Result<CommandOutput> {
+        if gitcomet_core::fdsync::is_managed_worktree(&self.spec.workdir) {
+            return Err(Error::new(ErrorKind::Backend(
+                "This repository is managed by fdsync. Use `fdsync git clone <project-dir> <new-dir>` instead of `git worktree` so `.git` stays outside the project.".into(),
+            )));
+        }
         let mut cmd = self.git_workdir_cmd();
         let label = match checkout {
             WorktreeCheckout::Existing { reference } => {
@@ -282,7 +287,9 @@ fn configured_primary_checkout(
     let checkout = primary
         .path
         .join(path_buf_from_git_bytes(&configured, "core.worktree").ok()?);
-    let git_dir = gix::discover::path::from_gitdir_file(&checkout.join(".git")).ok()?;
+    let git_dir = gix::discover::path::from_gitdir_file(&checkout.join(".git"))
+        .ok()
+        .or_else(|| gitcomet_core::fdsync::active_git_dir_for_worktree(&checkout))?;
     same_file::is_same_file(git_dir, &primary.path)
         .ok()?
         .then(|| canonicalize_or_original(checkout))

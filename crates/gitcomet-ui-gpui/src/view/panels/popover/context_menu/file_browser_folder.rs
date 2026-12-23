@@ -44,7 +44,7 @@ pub(super) fn model(
                 }),
             });
             items.push(ContextMenuItem::Entry {
-                label: "Expand all under here".into(),
+                label: crate::tr!("ui.expand_all_under_here_411e30"),
                 icon: Some("icons/chevron_down.svg".into()),
                 shortcut: None,
                 disabled_reason: (filtered_by_search).then_some(
@@ -57,7 +57,7 @@ pub(super) fn model(
                 }),
             });
             items.push(ContextMenuItem::Entry {
-                label: "Collapse all under here".into(),
+                label: crate::tr!("ui.collapse_all_under_here_ce0c76"),
                 icon: Some("icons/chevron_up.svg".into()),
                 shortcut: None,
                 disabled_reason: (filtered_by_search).then_some(
@@ -82,7 +82,7 @@ pub(super) fn model(
         // menu draws.
         if matches!(source, FileSource::WorkingDirectory) {
             items.push(ContextMenuItem::Entry {
-                label: "Open folder location".into(),
+                label: crate::tr!("ui.open_folder_location_4a0767"),
                 icon: Some("icons/folder.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -97,7 +97,7 @@ pub(super) fn model(
             // entry can only ever produce a "not configured" error toast.
             if this.external_editor_available() {
                 items.push(ContextMenuItem::Entry {
-                    label: "Open in code editor".into(),
+                    label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
                     icon: Some("icons/open_external.svg".into()),
                     shortcut: None,
                     disabled_reason: None,

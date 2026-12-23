@@ -481,7 +481,7 @@ fn worktree_entries(
         && Some(path.as_path()) != parent_worktree
     {
         items.push(ContextMenuItem::Entry {
-            label: "Open worktree".into(),
+            label: crate::tr!("ui.open_worktree_fd1579"),
             icon: Some("icons/git_worktree.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -494,7 +494,7 @@ fn worktree_entries(
         open_after: true,
     };
     items.push(ContextMenuItem::Entry {
-        label: "Open in new worktree".into(),
+        label: crate::tr!("ui.open_in_new_worktree_465647"),
         icon: Some("icons/git_worktree.svg".into()),
         shortcut: None,
         disabled_reason: None,

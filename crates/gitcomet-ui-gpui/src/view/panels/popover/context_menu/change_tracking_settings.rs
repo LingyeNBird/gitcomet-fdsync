@@ -8,7 +8,7 @@ fn model_for_view(view: ChangeTrackingView) -> ContextMenuModel {
     let check = |enabled: bool| enabled.then_some("icons/check.svg".into());
 
     ContextMenuModel::new(vec![
-        ContextMenuItem::Header("Change tracking".into()),
+        ContextMenuItem::Header(crate::tr!("ui.change_tracking_7ccc05").into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
             label: ChangeTrackingView::Combined.menu_label().into(),

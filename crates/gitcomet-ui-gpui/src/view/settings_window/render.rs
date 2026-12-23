@@ -67,7 +67,7 @@ impl Render for SettingsWindowView {
                             .on_click(theme, cx, move |_, _, _, cx| action.invoke(cx))
                         }))
                         .child(
-                            components::Button::new("settings_notice_close", "Dismiss").on_click(
+                            components::Button::new("settings_notice_close", crate::tr!("ui.dismiss_70afe9")).on_click(
                                 theme,
                                 cx,
                                 |view, _, _, cx| {
@@ -163,7 +163,7 @@ impl Render for SettingsWindowView {
                 .child(title)
                 .child(view)
                 .child(
-                    components::Button::new("settings_dialog_close", "Close").on_click(
+                    components::Button::new("settings_dialog_close", crate::tr!("ui.close_bbfa77")).on_click(
                         theme,
                         cx,
                         |view, _, window, cx| view.close_hosted_dialog(window, cx),
@@ -285,7 +285,7 @@ impl SettingsWindowView {
                     )
                     .text_size(theme.ui_text(14.0))
                     .text_color(theme.colors.accent.foreground)
-                    .child("< Global Settings")
+                    .child(crate::tr!("ui.global_settings_bf7058"))
                     .on_activate(
                         false,
                         controls::ControlActivation::Action,
@@ -304,7 +304,7 @@ impl SettingsWindowView {
                 div()
                     .text_size(theme.ui_text(14.0))
                     .font_weight(FontWeight::BOLD)
-                    .child("Open source licenses"),
+                    .child(crate::tr!("ui.open_source_licenses_6d319d")),
             );
 
         let list = if rows.is_empty() {
@@ -313,7 +313,7 @@ impl SettingsWindowView {
                 .py_1()
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("No dependency licenses found.")
+                .child(crate::tr!("ui.no_dependency_licenses_found_ca0293"))
                 .into_any_element()
         } else {
             restrict_scroll_to_vertical_axis(
@@ -359,7 +359,7 @@ impl SettingsWindowView {
         let licenses_card = self
             .card(
                 "settings_window_open_source_licenses_card",
-                "Open source licenses",
+                crate::tr!("ui.open_source_licenses_6d319d"),
                 theme,
             )
             .flex_1()
@@ -389,7 +389,7 @@ impl SettingsWindowView {
                                 super::rows::SETTINGS_LICENSE_NAME_COLUMN_PX,
                                 self.ui_scale_percent,
                             ))
-                            .child("Crate"),
+                            .child(crate::tr!("ui.crate_2180b3")),
                     )
                     .child(
                         div()
@@ -397,9 +397,9 @@ impl SettingsWindowView {
                                 super::rows::SETTINGS_LICENSE_VERSION_COLUMN_PX,
                                 self.ui_scale_percent,
                             ))
-                            .child("Version"),
+                            .child(crate::tr!("ui.version_2da600")),
                     )
-                    .child(div().flex_1().min_w(px(0.0)).child("License")),
+                    .child(div().flex_1().min_w(px(0.0)).child(crate::tr!("ui.license_322960"))),
             )
             .child(list_container);
 
@@ -432,7 +432,7 @@ impl SettingsWindowView {
                 div()
                     .flex_1()
                     .text_size(theme.ui_text(14.0))
-                    .child("UI density"),
+                    .child(crate::tr!("ui.ui_density_835069")),
             );
         for value in UiDensity::ALL {
             density = density.child(
@@ -475,7 +475,7 @@ impl SettingsWindowView {
                         .w(ui_scale::design_px(56.0, cx))
                         .child(self.font_size_inputs[role.index()].clone()),
                 )
-                .child("px")
+                .child(crate::tr!("ui.px_07a65d"))
                 .child(
                     components::Button::new(format!("font_size_{}_increase", role.index()), "+")
                         .disabled_when(
@@ -518,7 +518,7 @@ impl SettingsWindowView {
             div()
                 .text_size(theme.ui_text(12.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Font sizes are measured at 100% UI scale."),
+                .child(crate::tr!("ui.font_sizes_are_measured_at_100_ui_sc_41f45a")),
         )
     }
 }

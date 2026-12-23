@@ -17,19 +17,19 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
             label: label.to_owned().into(),
             icon: Some(icon.to_owned().into()),
             shortcut: shortcut.map(|key| key.to_owned().into()),
-            disabled_reason: (!has_stashes).then_some("No stashes".into()),
+            disabled_reason: (!has_stashes).then_some(crate::tr!("ui.no_stashes_d748ef")),
             action: Box::new(ContextMenuAction::OpenPopover {
                 kind: PopoverKind::StashPickerPrompt { repo_id, purpose },
             }),
         };
     let mut items = vec![
-        ContextMenuItem::Header("Stashes".into()),
+        ContextMenuItem::Header(crate::tr!("ui.stashes_96df4d").into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Stash changes".into(),
+            label: crate::tr!("ui.stash_changes_c747d7"),
             icon: Some("icons/plus.svg".into()),
             shortcut: Some("S".into()),
-            disabled_reason: (!has_changes).then_some("No changes to stash".into()),
+            disabled_reason: (!has_changes).then_some(crate::tr!("ui.no_changes_to_stash_277f9e")),
             action: Box::new(ContextMenuAction::OpenPopover {
                 kind: PopoverKind::stash_all(),
             }),
@@ -53,7 +53,7 @@ pub(super) fn model(this: &PopoverHost, repo_id: RepoId) -> ContextMenuModel {
     }
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Refresh stashes".into(),
+        label: crate::tr!("ui.refresh_stashes_c53d6f"),
         icon: Some("icons/refresh.svg".into()),
         shortcut: None,
         disabled_reason: None,

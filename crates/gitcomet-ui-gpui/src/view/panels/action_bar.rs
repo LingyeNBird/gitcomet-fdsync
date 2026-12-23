@@ -104,12 +104,12 @@ fn tight_badge_label_max_chars(ui_density: crate::appearance::UiDensity) -> usiz
 fn secondary_action_label(
     density: ActionBarDensity,
     beside_view_tabs: bool,
-    label: &'static str,
-) -> &'static str {
+    label: impl Into<SharedString>,
+) -> SharedString {
     match density {
-        ActionBarDensity::Compact => "",
-        ActionBarDensity::Condensed if beside_view_tabs => "",
-        _ => label,
+        ActionBarDensity::Compact => SharedString::from(""),
+        ActionBarDensity::Condensed if beside_view_tabs => SharedString::from(""),
+        _ => label.into(),
     }
 }
 
@@ -148,7 +148,7 @@ fn branch_badge_text(repo: &RepoState, max_chars: usize) -> Option<(SharedString
     // commits made here propagate to the base via git-annex.
     let adjusted = gitcomet_core::annex::adjusted_branch(head);
     let label: SharedString = if detached {
-        "detached".into()
+        crate::tr!("core_tables.action_detached")
     } else if let Some((base, mode)) = adjusted {
         truncate_badge_label_to(&format!("{base} · adjusted ({mode})"), max_chars)
     } else {
@@ -161,11 +161,11 @@ fn branch_badge_text(repo: &RepoState, max_chars: usize) -> Option<(SharedString
         )
         .into()
     } else if detached {
-        "Detached HEAD — click to check out a branch".into()
+        crate::tr!("core_tables.action_detached_tip")
     } else if let Some((base, _)) = adjusted {
         format!("On git-annex adjusted branch {head}; commits propagate to {base} through git-annex sync, pull and push").into()
     } else {
-        format!("On branch {head} — click to switch").into()
+        crate::tr!("core_tables.action_on_branch_tip", branch = head)
     };
     Some((label, tooltip))
 }
@@ -219,24 +219,32 @@ fn upstream_badge_state<'a>(
 
 fn pull_tooltip_text(pull_count: usize, tracking_branch_name: Option<&str>) -> SharedString {
     match tracking_branch_name {
-        Some(name) => format!("Pull {pull_count} behind\n{name}").into(),
-        None => format!("Pull {pull_count} behind").into(),
+        Some(name) => crate::tr!(
+            "core_tables.action_pull_tip_branch",
+            count = pull_count,
+            branch = name
+        ),
+        None => crate::tr!("core_tables.action_pull_tip", count = pull_count),
     }
 }
 
 fn push_tooltip_text(push_count: usize, tracking_branch_name: Option<&str>) -> SharedString {
     match tracking_branch_name {
-        Some(name) => format!("Push {push_count} ahead\n{name}").into(),
-        None => format!("Push {push_count} ahead").into(),
+        Some(name) => crate::tr!(
+            "core_tables.action_push_tip_branch",
+            count = push_count,
+            branch = name
+        ),
+        None => crate::tr!("core_tables.action_push_tip", count = push_count),
     }
 }
 
-fn stash_disabled_reason(repo: Option<&RepoState>) -> Option<&'static str> {
+fn stash_disabled_reason(repo: Option<&RepoState>) -> Option<SharedString> {
     let Some(repo) = repo else {
-        return Some(OPEN_REPO_REASON);
+        return Some(OPEN_REPO_REASON.into());
     };
     if repo.is_bare() {
-        return Some(gitcomet_core::domain::WORKING_TREE_REQUIRED_MESSAGE);
+        return Some(gitcomet_core::domain::WORKING_TREE_REQUIRED_MESSAGE.into());
     }
     let working = repo.worktree_status_entries();
     let staged = repo.staged_status_entries();
@@ -245,13 +253,14 @@ fn stash_disabled_reason(repo: Option<&RepoState>) -> Option<&'static str> {
     {
         None
     } else if working.is_none() || staged.is_none() {
-        Some(file_status_unavailable_reason(repo))
+        Some(file_status_unavailable_reason(repo).into())
     } else {
-        Some("No changes to stash")
+        Some(crate::tr!("core_tables.action_no_changes_to_stash"))
     }
 }
 
 /// The second line of the Back and Forward tooltips.
+#[allow(dead_code)]
 const NAVIGATION_LIST_HINT: &str = "Hold or right-click to list places";
 
 pub(in super::super) struct ActionBarView {
@@ -520,7 +529,7 @@ impl ActionBarView {
             .h_full();
         let history = (
             None,
-            SharedString::from("History"),
+            crate::tr!("core_tables.action_history"),
             Some(SharedString::from("icons/history.svg")),
         );
         let entries = std::iter::once(history).chain(
@@ -571,7 +580,7 @@ impl ActionBarView {
                     tab = tab.label(view.title.clone());
                 }
             }
-            None if labelled => tab = tab.label("More"),
+            None if labelled => tab = tab.label(crate::tr!("core_tables.action_more")),
             None => tab = tab.icon("icons/more_vertical.svg"),
         }
         // The menu opens below the tab, so keep where it was drawn.
@@ -592,7 +601,7 @@ impl ActionBarView {
                     });
                 }),
             )
-            .gitcomet_tooltip(theme, "More views".into());
+            .gitcomet_tooltip(theme, crate::tr!("core_tables.action_more_views"));
         group.child(
             div()
                 .flex()
@@ -749,11 +758,11 @@ impl BarItemOwner for ActionBarView {
             && items
                 .location(BuiltinBarItem::RepositoryViews)
                 .is_action_bar();
-        let action_label = |label: &'static str| {
+        let action_label = |label: SharedString| {
             if action_bar {
                 secondary_action_label(density, beside_view_tabs, label)
             } else {
-                ""
+                SharedString::from("")
             }
         };
         // Two independent things called density: the responsive breakpoint above
@@ -869,11 +878,11 @@ impl BarItemOwner for ActionBarView {
             .style(components::ButtonStyle::Transparent)
             .disabled_when(
                 !nav_can_back,
-                "There is no earlier location in your navigation history.",
+                crate::tr!("core_tables.action_nav_back_empty"),
             )
-            .tooltip(format!(
-                "Navigate Back ({})\n{NAVIGATION_LIST_HINT}",
-                crate::kit::components::alt_shortcut("Left")
+            .tooltip(crate::tr!(
+                "core_tables.action_nav_back_tip",
+                shortcut = crate::kit::components::alt_shortcut("Left")
             ))
             .on_click(theme, cx, |this, _e, _w, cx| {
                 let _ = this.root_view.request(RootRequest::NavigateBack, None, cx);
@@ -892,14 +901,14 @@ impl BarItemOwner for ActionBarView {
             .disabled_when(
                 !nav_can_forward,
                 if self.canvas_covered {
-                    "Go back to the repository view before navigating forward."
+                    crate::tr!("core_tables.action_nav_forward_covered")
                 } else {
-                    "There is no later location in your navigation history."
+                    crate::tr!("core_tables.action_nav_forward_empty")
                 },
             )
-            .tooltip(format!(
-                "Navigate Forward ({})\n{NAVIGATION_LIST_HINT}",
-                crate::kit::components::alt_shortcut("Right")
+            .tooltip(crate::tr!(
+                "core_tables.action_nav_forward_tip",
+                shortcut = crate::kit::components::alt_shortcut("Right")
             ))
             .on_click(theme, cx, |this, _e, _w, cx| {
                 let _ = this
@@ -945,7 +954,10 @@ impl BarItemOwner for ActionBarView {
                 })
                 .min_w(badge_min_width)
                 .debug_selector(|| "worktree_badge".to_string())
-                .gitcomet_tooltip(theme, format!("Switch worktree\n{workdir}").into())
+                .gitcomet_tooltip(
+                    theme,
+                    crate::tr!("core_tables.action_switch_worktree_tip", workdir = workdir),
+                )
         });
 
         let branch_badge = self.active_repo().and_then(|repo| {
@@ -985,16 +997,19 @@ impl BarItemOwner for ActionBarView {
             let label = upstream
                 .as_deref()
                 .map(|upstream| truncate_badge_label_to(upstream, badge_label_max_chars))
-                .unwrap_or_else(|| "No upstream".into());
+                .unwrap_or_else(|| crate::tr!("core_tables.action_no_upstream"));
             let badge_color = if has_upstream {
                 icon_primary
             } else {
                 theme.colors.foreground.secondary
             };
             let tooltip: SharedString = upstream.as_deref().map_or_else(
-                || "No upstream branch configured\nClick to select one".into(),
+                || crate::tr!("core_tables.action_no_upstream_tip"),
                 |upstream| {
-                    format!("Tracking upstream {upstream}\nClick to change or unlink").into()
+                    crate::tr!(
+                        "core_tables.action_tracking_upstream_tip",
+                        upstream = upstream
+                    )
                 },
             );
             let invoker: SharedString = "upstream_badge".into();
@@ -1043,7 +1058,14 @@ impl BarItemOwner for ActionBarView {
         } else {
             icon_muted
         };
-        let mut pull_main = components::Button::new("pull_main", if tight { "" } else { "Pull" })
+        let mut pull_main = components::Button::new(
+            "pull_main",
+            if tight {
+                SharedString::from("")
+            } else {
+                crate::tr!("core_tables.action_pull")
+            },
+        )
             .busy(pull_loading)
             .start_slot(if pull_loading {
                 spinner(("pull_spinner", active_repo_key), pull_color)
@@ -1071,7 +1093,7 @@ impl BarItemOwner for ActionBarView {
         let pull_menu = components::Button::new("pull_menu", "")
             .start_slot(icon("icons/chevron_down.svg", pull_menu_icon_color))
             .tooltip(if pull_unavailable.is_some() {
-                SharedString::from("Pull options")
+                crate::tr!("core_tables.action_pull_options")
             } else {
                 pull_tooltip.clone()
             })
@@ -1120,7 +1142,14 @@ impl BarItemOwner for ActionBarView {
         } else {
             icon_muted
         };
-        let mut push_main = components::Button::new("push_main", if tight { "" } else { "Push" })
+        let mut push_main = components::Button::new(
+            "push_main",
+            if tight {
+                SharedString::from("")
+            } else {
+                crate::tr!("core_tables.action_push")
+            },
+        )
             .busy(push_loading)
             .start_slot(if push_loading {
                 spinner(("push_spinner", active_repo_key), push_color)
@@ -1147,7 +1176,7 @@ impl BarItemOwner for ActionBarView {
         let push_menu = components::Button::new("push_menu", "")
             .start_slot(icon("icons/chevron_down.svg", push_menu_icon_color))
             .tooltip(if push_unavailable.is_some() {
-                SharedString::from("Push options")
+                crate::tr!("core_tables.action_push_options")
             } else {
                 push_tooltip.clone()
             })
@@ -1204,11 +1233,11 @@ impl BarItemOwner for ActionBarView {
             .as_ref()
             .is_some_and(|id| id.as_ref() == stash_prompt_invoker.as_ref());
         let stash = div().debug_selector(|| "stash".to_string()).child(
-            components::Button::new("stash", action_label("Stash"))
+            components::Button::new("stash", action_label(crate::tr!("core_tables.action_stash")))
                 .start_slot(icon(crate::view::icons::STASH_ICON_PATH, icon_primary))
                 .open(stash_prompt_active)
                 .disabled_reason(stash_disabled_reason(self.active_repo()))
-                .tooltip("Create stash")
+                .tooltip(crate::tr!("core_tables.action_create_stash"))
                 .on_click_with_bounds(theme, cx, move |this, _e, bounds, window, cx| {
                     this.open_popover_for_bounds(
                         PopoverKind::stash_all().invoked_by(stash_prompt_invoker.clone()),
@@ -1225,7 +1254,10 @@ impl BarItemOwner for ActionBarView {
             .as_ref()
             .is_some_and(|id| id.as_ref() == create_branch_invoker.as_ref());
         let create_branch = div().debug_selector(|| "create_branch".to_string()).child(
-            components::Button::new("create_branch", action_label("Branch"))
+            components::Button::new(
+                "create_branch",
+                action_label(crate::tr!("core_tables.action_branch")),
+            )
                 .start_slot(icon("icons/git_branch.svg", icon_primary))
                 .open(create_branch_active)
                 .on_click_with_bounds(theme, cx, move |this, _e, bounds, window, cx| {
@@ -1254,7 +1286,7 @@ impl BarItemOwner for ActionBarView {
                         );
                     }
                 })
-                .gitcomet_tooltip(theme, "Create branch".into()),
+                .gitcomet_tooltip(theme, crate::tr!("core_tables.action_create_branch")),
         );
 
         // Keep the branch, its tracking target, and the operations that use
@@ -1336,17 +1368,20 @@ impl BarItemOwner for ActionBarView {
                 .active_repo_id()
                 .is_some_and(|repo| self.open_terminal_repo_ids.contains(&repo));
         let terminal = div().debug_selector(|| "terminal".to_string()).child(
-            components::Button::new("terminal", action_label("Terminal"))
+            components::Button::new(
+                "terminal",
+                action_label(crate::tr!("core_tables.action_terminal")),
+            )
                 .start_slot(icon("icons/terminal.svg", icon_primary))
                 .selected(terminal_is_open)
                 .selected_bg(components::control_open_background(theme))
                 .disabled_when(self.active_repo_id().is_none(), OPEN_REPO_REASON)
                 .tooltip(if terminal_opens_external {
-                    "Open external terminal"
+                    crate::tr!("core_tables.action_open_ext_terminal")
                 } else if terminal_is_open {
-                    "Hide terminal"
+                    crate::tr!("core_tables.action_hide_terminal")
                 } else {
-                    "Show terminal"
+                    crate::tr!("core_tables.action_show_terminal")
                 })
                 .on_click(theme, cx, |this, _, window, cx| {
                     let _ = this.root_view.update(cx, |root, cx| {

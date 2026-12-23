@@ -131,12 +131,15 @@ pub(super) fn status_action_labels_for_width(
 /// Clipped forms of the action verbs. A bare initial was ambiguous — `S` and
 /// `U` read as the same family, and the two of them plus `D` gave no clue which
 /// button did what. These stay pronounceable at a glance.
-fn status_action_short_word(word: &'static str) -> &'static str {
-    match word {
-        "Stage" => "Stg",
-        "Discard" => "Disc",
-        "Unstage" => "Ustg",
-        other => other,
+fn status_action_word(word: &'static str, compact: bool) -> SharedString {
+    match (word, compact) {
+        ("Stage", false) => crate::tr!("core_tables.status_stage"),
+        ("Stage", true) => crate::tr!("core_tables.status_stage_compact"),
+        ("Discard", false) => crate::tr!("core_tables.status_discard"),
+        ("Discard", true) => crate::tr!("core_tables.status_discard_compact"),
+        ("Unstage", false) => crate::tr!("core_tables.status_unstage"),
+        ("Unstage", true) => crate::tr!("core_tables.status_unstage_compact"),
+        (other, _) => SharedString::from(other),
     }
 }
 
@@ -146,24 +149,21 @@ pub(super) fn status_action_count_label(
     word: &'static str,
     count: usize,
 ) -> String {
-    match labels {
-        StatusActionLabels::Full => format!("{word} ({count})"),
-        StatusActionLabels::Compact => {
-            format!("{} ({count})", status_action_short_word(word))
-        }
-    }
+    let label = status_action_word(word, matches!(labels, StatusActionLabels::Compact));
+    format!("{label} ({count})")
 }
 
 pub(super) fn status_action_all_label(
     labels: StatusActionLabels,
-    full: &'static str,
-) -> &'static str {
+    full: impl Into<SharedString>,
+) -> SharedString {
     match labels {
-        StatusActionLabels::Full => full,
-        StatusActionLabels::Compact => "All",
+        StatusActionLabels::Full => full.into(),
+        StatusActionLabels::Compact => crate::tr!("core_tables.status_all_compact"),
     }
 }
 
+#[allow(dead_code)]
 pub(super) fn status_action_file_count(count: usize) -> &'static str {
     if count == 1 { "file" } else { "files" }
 }
@@ -650,7 +650,7 @@ impl DetailsPaneView {
     ) -> AnyElement {
         let theme = AppTheme::current(cx);
         if count == 0 {
-            return components::empty_state_message(theme, "Working tree clean.")
+            return components::empty_state_message(theme, crate::tr!("ui.working_tree_clean_fe2cdf"))
                 .into_any_element();
         }
         // `count` is the file count the header shows; the list is indexed in

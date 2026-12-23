@@ -104,12 +104,12 @@ pub(super) fn panel(
         .items_center()
         .gap_1()
         .child(
-            components::Button::new("submodule_leave_behind_commit", "Leave and commit")
+            components::Button::new("submodule_leave_behind_commit", crate::tr!("ui.leave_and_commit_3df3a0"))
                 .style(components::ButtonStyle::Outlined)
                 .on_click(theme, cx, answer(None)),
         )
         .child(
-            components::Button::new("submodule_leave_behind_shelve", "Shelve and commit")
+            components::Button::new("submodule_leave_behind_shelve", crate::tr!("ui.shelve_and_commit_59841a"))
                 .style(components::ButtonStyle::Filled)
                 .on_click(theme, cx, answer(Some(shelve))),
         );

@@ -237,7 +237,7 @@ impl ActionBarView {
                     .gap_1()
                     .child(banner_label(theme, banner.label))
                     .child(
-                        components::Button::new(banner.abort_id, "Abort")
+                        components::Button::new(banner.abort_id, crate::tr!("ui.abort_6f3abb"))
                             .style(components::ButtonStyle::Danger)
                             .disabled_reason(sequencer_reason)
                             .on_click(theme, cx, |this, e: &ClickEvent, window, cx| {
@@ -252,7 +252,7 @@ impl ActionBarView {
                             }),
                     )
                     .child(
-                        components::Button::new(banner.continue_id, "Continue")
+                        components::Button::new(banner.continue_id, crate::tr!("ui.continue_2e0262"))
                             .style(components::ButtonStyle::Outlined)
                             .disabled_reason(
                                 sequencer_reason.or(rebase_has_unstaged_conflicts

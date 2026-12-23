@@ -39,7 +39,7 @@ pub(super) fn row_model(
 /// repository tab menus share it.
 pub(super) fn copy_path_entry(path: &std::path::Path) -> ContextMenuItem {
     ContextMenuItem::Entry {
-        label: "Copy worktree path".into(),
+        label: crate::tr!("ui.copy_worktree_path_31e270"),
         icon: Some("icons/copy.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -58,7 +58,7 @@ fn model(
     location_available: Option<bool>,
     stale: bool,
 ) -> ContextMenuModel {
-    let mut items = vec![ContextMenuItem::Header("Worktree".into())];
+    let mut items = vec![ContextMenuItem::Header(crate::tr!("ui.worktree_fad055").into())];
     items.push(ContextMenuItem::Label(
         components::ContextMenuText::path_single_line(
             crate::view::path_display::home_relative_display(path).to_string(),
@@ -66,7 +66,7 @@ fn model(
     ));
     items.push(ContextMenuItem::Separator);
     items.push(ContextMenuItem::Entry {
-        label: "Open in new tab".into(),
+        label: crate::tr!("ui.open_in_new_tab_71bf47"),
         icon: Some("icons/open_external.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -75,7 +75,7 @@ fn model(
         }),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Open folder location".into(),
+        label: crate::tr!("ui.open_folder_location_4a0767"),
         icon: Some("icons/folder.svg".into()),
         shortcut: None,
         disabled_reason: match location_available {
@@ -89,7 +89,7 @@ fn model(
     });
     if editor_available {
         items.push(ContextMenuItem::Entry {
-            label: "Open in code editor".into(),
+            label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
             icon: Some("icons/open_external.svg".into()),
             shortcut: Some(secondary_shortcut("Shift+E").into()),
             disabled_reason: None,
@@ -115,7 +115,7 @@ fn model(
     let extension_slot = menu.items.len();
     menu.items.push(ContextMenuItem::Separator);
     menu.items.push(ContextMenuItem::Entry {
-        label: "Remove worktree".into(),
+        label: crate::tr!("ui.remove_worktree_1f3657"),
         icon: Some("icons/trash.svg".into()),
         shortcut: None,
         disabled_reason: stale.then(|| STALE_WORKTREE_STATUS.into()),

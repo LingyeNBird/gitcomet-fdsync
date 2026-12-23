@@ -62,7 +62,7 @@ pub(super) fn model(
     push_group(&mut items, |items| {
         if !from_diff {
             items.push(ContextMenuItem::Entry {
-                label: "Open".into(),
+                label: crate::tr!("ui.open_cf9b77"),
                 icon: Some("icons/file.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -96,7 +96,7 @@ pub(super) fn model(
             .file_edits_are_unsaved_for(repo_id, path)
         {
             items.push(ContextMenuItem::Entry {
-                label: "Discard unsaved edits".into(),
+                label: crate::tr!("ui.discard_unsaved_edits_47c7e5"),
                 icon: Some("icons/undo.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -117,7 +117,7 @@ pub(super) fn model(
         // The working-tree file is on disk, so these OS actions only apply there.
         if matches!(source, FileSource::WorkingDirectory) {
             items.push(ContextMenuItem::Entry {
-                label: "Open file".into(),
+                label: crate::tr!("ui.open_file_f11b87"),
                 icon: Some("icons/open_external.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -127,7 +127,7 @@ pub(super) fn model(
                 }),
             });
             items.push(ContextMenuItem::Entry {
-                label: "Open file location".into(),
+                label: crate::tr!("ui.open_file_location_3e3e6f"),
                 icon: Some("icons/folder.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -142,7 +142,7 @@ pub(super) fn model(
             items.push(super::diff_editor::external_editor_entry(repo_id, path));
         }
         items.push(ContextMenuItem::Entry {
-            label: "File history".into(),
+            label: crate::tr!("ui.file_history_72a912"),
             icon: Some("icons/history.svg".into()),
             shortcut: None,
             disabled_reason: None,
@@ -155,7 +155,7 @@ pub(super) fn model(
         push_copy_path_entries(items, this, repo_id, path, None);
         if let Some(permalink) = file_permalink {
             items.push(ContextMenuItem::Entry {
-                label: "Copy file permalink".into(),
+                label: crate::tr!("ui.copy_file_permalink_225ae0"),
                 icon: Some("icons/copy.svg".into()),
                 shortcut: None,
                 disabled_reason: None,

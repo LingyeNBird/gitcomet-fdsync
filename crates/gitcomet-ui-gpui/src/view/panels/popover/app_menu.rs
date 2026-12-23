@@ -13,7 +13,7 @@ fn push_entry(
 ) {
     let ix = items.len();
     items.push(ContextMenuItem::Entry {
-        label: label.into(),
+        label: crate::menu_labels::tr_menu_label(label),
         icon: None,
         shortcut: shortcut.label().map(SharedString::from),
         disabled_reason: disabled_reason.map(Into::into),
@@ -65,7 +65,7 @@ fn add_repository_entries(
     for entry in add_repo_menu::ENTRIES {
         debug_selectors.insert(items.len(), format!("app_menu_{}", entry.id).into());
         items.push(ContextMenuItem::Entry {
-            label: entry.label.into(),
+            label: crate::menu_labels::tr_menu_label(entry.label),
             icon: None,
             shortcut: entry.shortcut.label().map(SharedString::from),
             disabled_reason: blocked_reason.map(Into::into),
@@ -363,7 +363,7 @@ pub(super) fn activate(
                 files: true,
                 directories: false,
                 multiple: false,
-                prompt: Some("Select patch file".into()),
+                prompt: Some(crate::tr!("ui.select_patch_file_199e4e")),
                 directory: None,
             });
             window

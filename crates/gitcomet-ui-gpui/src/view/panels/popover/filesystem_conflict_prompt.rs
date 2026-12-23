@@ -105,24 +105,24 @@ pub(super) fn panel(
             .items_center()
             .gap_1()
             .child(
-                components::Button::new("filesystem_conflict_skip", "Skip")
+                components::Button::new("filesystem_conflict_skip", crate::tr!("ui.skip_3da474"))
                     .style(components::ButtonStyle::Outlined)
                     .on_click(theme, cx, resolve(prompt_id, ConflictChoice::Skip)),
             )
             .when(prompt.can_merge, |buttons| {
                 buttons.child(
-                    components::Button::new("filesystem_conflict_merge", "Merge")
+                    components::Button::new("filesystem_conflict_merge", crate::tr!("ui.merge_ea8f0d"))
                         .style(components::ButtonStyle::Outlined)
                         .on_click(theme, cx, resolve(prompt_id, ConflictChoice::Merge)),
                 )
             })
             .child(
-                components::Button::new("filesystem_conflict_replace", "Replace")
+                components::Button::new("filesystem_conflict_replace", crate::tr!("ui.replace_a7cf7b"))
                     .style(components::ButtonStyle::Danger)
                     .on_click(theme, cx, resolve(prompt_id, ConflictChoice::Replace)),
             )
             .child(
-                components::Button::new("filesystem_conflict_keep_both", "Keep both")
+                components::Button::new("filesystem_conflict_keep_both", crate::tr!("ui.keep_both_60c801"))
                     .style(components::ButtonStyle::Filled)
                     .on_click(theme, cx, resolve(prompt_id, ConflictChoice::KeepBoth)),
             ),

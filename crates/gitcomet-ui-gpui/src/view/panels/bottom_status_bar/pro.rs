@@ -150,7 +150,7 @@ fn pro_badge(scale: UiScale) -> Div {
             gpui::linear_color_stop(gpui::rgb(0xffeaa4), 0.0),
             gpui::linear_color_stop(gpui::rgb(0xd89a2a), 1.0),
         ))
-        .child("PRO")
+        .child(crate::tr!("ui.pro_f3b218"))
 }
 
 fn offer(theme: AppTheme, scale: UiScale) -> Div {
@@ -173,7 +173,7 @@ fn offer(theme: AppTheme, scale: UiScale) -> Div {
                 .line_height(scale.ui_text(24.0))
                 .child(OFFER_DISCOUNT),
         )
-        .child("OFF");
+        .child(crate::tr!("ui.off_ad5048"));
     let details = div()
         .flex()
         .flex_col()

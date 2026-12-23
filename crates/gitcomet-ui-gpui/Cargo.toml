@@ -60,6 +60,7 @@ regex = { workspace = true }
 raw-window-handle = { workspace = true }
 rustc-hash = { workspace = true }
 rustfs-mimalloc = { workspace = true }
+rust-i18n = { workspace = true }
 resvg = { workspace = true }
 semver = { workspace = true }
 # Actions with data (extension commands, macOS menus) derive `JsonSchema`.

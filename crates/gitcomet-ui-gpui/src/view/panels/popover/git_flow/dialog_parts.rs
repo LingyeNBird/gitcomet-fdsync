@@ -155,7 +155,7 @@ pub(super) fn reserved_steps_section(
         .py_1()
         .flex()
         .flex_col()
-        .child(input_label(theme, "Steps").debug_selector(move || format!("{selector}_label")))
+        .child(input_label(theme, crate::tr!("ui.steps_cdde4f")).debug_selector(move || format!("{selector}_label")))
         .children(
             lines
                 .into_iter()
@@ -214,7 +214,7 @@ pub(super) fn blocker_row(
     }
     let repo_id = repo.id;
     div().flex().items_center().gap_2().child(text).child(
-        components::Button::new("git_flow_pull", "Pull").on_click(
+        components::Button::new("git_flow_pull", crate::tr!("ui.pull_5219eb")).on_click(
             theme,
             cx,
             move |this, _e, window, cx| {

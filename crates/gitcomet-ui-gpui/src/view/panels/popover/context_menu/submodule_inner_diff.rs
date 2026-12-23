@@ -14,11 +14,11 @@ pub(super) fn model(
         DiffTarget::CommitRange { path: None, .. } => "Nested diff".to_string(),
     };
     ContextMenuModel::new(vec![
-        ContextMenuItem::Header("Submodule diff".into()),
+        ContextMenuItem::Header(crate::tr!("ui.submodule_diff_6f39c1").into()),
         ContextMenuItem::Label(label.into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
-            label: "Open in submodule tab".into(),
+            label: crate::tr!("ui.open_in_submodule_tab_e97c2d"),
             icon: Some(crate::view::icons::SUBMODULE_ICON_PATH.into()),
             shortcut: None,
             disabled_reason: None,

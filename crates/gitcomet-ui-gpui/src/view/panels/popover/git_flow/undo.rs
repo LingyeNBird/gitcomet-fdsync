@@ -112,7 +112,7 @@ pub(in crate::view::panels::popover) fn panel(
         return dialog.render(
             theme,
             div(),
-            components::Button::new("git_flow_undo_close", "Close")
+            components::Button::new("git_flow_undo_close", crate::tr!("ui.close_bbfa77"))
                 .style(components::ButtonStyle::Filled)
                 .on_click(theme, cx, |this, _e, window, cx| {
                     this.close_popover_and_restore_focus(window, cx);
@@ -128,7 +128,7 @@ pub(in crate::view::panels::popover) fn panel(
             theme,
             cx,
         ),
-        components::Button::new("git_flow_undo_go", "Undo finish")
+        components::Button::new("git_flow_undo_go", crate::tr!("ui.undo_finish_7dd28c"))
             .style(components::ButtonStyle::Danger)
             .on_click(theme, cx, move |this, _e, window, cx| {
                 this.store

@@ -60,12 +60,12 @@ pub(crate) enum ExternalEditorError {
 impl fmt::Display for ExternalEditorError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::NotConfigured => write!(f, "External code editor is not configured"),
-            Self::EmptyCustomExecutable => write!(f, "Custom editor executable is empty"),
+            Self::NotConfigured => write!(f, "{}", crate::tr!("settings_ui.external_editor.error_not_configured")),
+            Self::EmptyCustomExecutable => write!(f, "{}", crate::tr!("settings_ui.external_editor.error_empty_executable")),
             Self::InvalidCustomArguments(err) => {
-                write!(f, "Invalid custom editor arguments: {err}")
+                write!(f, "{}", crate::tr!("settings_ui.external_editor.error_invalid_arguments", err = err))
             }
-            Self::NoTerminalLauncher => write!(f, "No supported terminal launcher was found"),
+            Self::NoTerminalLauncher => write!(f, "{}", crate::tr!("settings_ui.external_editor.error_no_terminal")),
             Self::Spawn(err) => write!(f, "{err}"),
         }
     }
@@ -163,6 +163,12 @@ struct PathEditorSpec {
 }
 
 const PATH_EDITOR_SPECS: &[PathEditorSpec] = &[
+    PathEditorSpec {
+        id: "antigravity",
+        label: "Antigravity",
+        names: &["antigravity", "agy"],
+        terminal: false,
+    },
     PathEditorSpec {
         id: "vscode",
         label: "Visual Studio Code",

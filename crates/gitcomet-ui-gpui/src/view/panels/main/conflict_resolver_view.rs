@@ -575,7 +575,7 @@ impl DiffRenderer {
         }
         let check = self.conflict_save_check(cx);
         let blocked = if self.conflict_save_pending() {
-            Some(SharedString::from("Saving conflict…"))
+            Some(crate::tr!("ui.saving_conflict_80e8e6"))
         } else if self.active_repo().is_some_and(RepoState::is_bare) {
             Some(SharedString::from(
                 gitcomet_core::domain::WORKING_TREE_REQUIRED_MESSAGE,
@@ -730,7 +730,7 @@ impl DiffRenderer {
             div()
                 .text_size(theme.ui_text(12.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("No conflicts in this file")
+                .child(crate::tr!("ui.no_conflicts_in_this_file_f4926f"))
                 .into_any_element()
         } else if unresolved > 0 {
             let noun = if unresolved == 1 {
@@ -755,7 +755,7 @@ impl DiffRenderer {
                 .id("conflict_resolver_status")
                 .text_size(theme.ui_text(12.0))
                 .text_color(theme.colors.status.success.foreground)
-                .child("✓ All conflicts resolved")
+                .child(crate::tr!("ui.all_conflicts_resolved_f4f8af"))
                 .gitcomet_tooltip(
                     theme,
                     progress_label
@@ -804,13 +804,13 @@ impl DiffRenderer {
                             div()
                                 .text_size(theme.ui_text(12.0))
                                 .text_color(theme.colors.status.danger.foreground)
-                                .child("markers remain"),
+                                .child(crate::tr!("ui.markers_remain_a0b32c")),
                         )
                     }),
             )
             .when(self.can_reload_resolution(), |footer| {
                 footer.child(
-                    components::Button::new("conflict_reload_disk", "Reload from disk…")
+                    components::Button::new("conflict_reload_disk", crate::tr!("ui.reload_from_disk_3da2cd"))
                         .style(components::ButtonStyle::Transparent)
                         .on_click(theme, cx, |this, _, window, cx| {
                             this.prompt_reload_resolution(window, cx);
@@ -818,7 +818,7 @@ impl DiffRenderer {
                 )
             })
             .child(
-                components::Button::new("conflict_reset_markers", "Reset conflict markers")
+                components::Button::new("conflict_reset_markers", crate::tr!("ui.reset_conflict_markers_f5e96c"))
                     .style(components::ButtonStyle::Transparent)
                     .disabled_when(
                         !has_current || self.conflict_resolver.reset_marker_snapshot().is_none(),
@@ -879,9 +879,9 @@ impl DiffRenderer {
         let repo = self.active_repo();
         match (repo, conflict_target_path) {
             (None, _) => {
-                components::empty_state(theme, "Resolve", "No repository.").into_any_element()
+                components::empty_state(theme, crate::tr!("ui.resolve_ac7f95"), crate::tr!("ui.no_repository_42cf61")).into_any_element()
             }
-            (_, None) => components::empty_state(theme, "Resolve", "No conflicted file selected.")
+            (_, None) => components::empty_state(theme, crate::tr!("ui.resolve_ac7f95"), crate::tr!("ui.no_conflicted_file_selected_840ae3"))
                 .into_any_element(),
             (Some(repo), Some(path)) => {
                 let title: SharedString =
@@ -1060,7 +1060,7 @@ impl DiffRenderer {
                                     .overflow_hidden()
                                     .p(px(1.0))
                                     .child(
-                                        components::Button::new("conflict_preview_text", "Text")
+                                        components::Button::new("conflict_preview_text", crate::tr!("ui.text_c3328c"))
                                             .borderless()
                                             .selected(preview_mode == ConflictResolverPreviewMode::Text)
                                             .on_click(theme, cx, |this, _e, _w, cx| {
@@ -1346,7 +1346,7 @@ impl DiffRenderer {
                             }.pr(scrollbar_gutter);
 
                             let top_body: AnyElement = if diff_len == 0 {
-                                components::empty_state(theme, "Inputs", "Stage data not available.")
+                                components::empty_state(theme, crate::tr!("ui.inputs_bbcf64"), crate::tr!("ui.stage_data_not_available_d4cfeb"))
                                     .into_any_element()
                             } else if is_rendered_preview_active {
                                 match preview_kind {
@@ -1356,7 +1356,7 @@ impl DiffRenderer {
                                         .render_conflict_resolver_markdown_preview(theme, cx),
                                     None | Some(RenderedPreviewKind::Diagram) => components::empty_state(
                                         theme,
-                                        "Preview",
+                                        crate::tr!("ui.preview_f1fbb2"),
                                         "Preview is not available for this file.",
                                     )
                                     .into_any_element(),
@@ -1429,13 +1429,13 @@ impl DiffRenderer {
                                         .gap_1()
                                         .text_size(theme.ui_text(12.0))
                                         .text_color(theme.colors.foreground.secondary)
-                                        .child("Resolved output")
+                                        .child(crate::tr!("ui.resolved_output_76b4f3"))
                                         .when(output_modified, |d| {
                                             d.child(
                                                 div()
                                                     .id("conflict_resolved_output_modified")
                                                     .text_color(theme.colors.status.warning.foreground)
-                                                    .child("[Modified]"),
+                                                    .child(crate::tr!("ui.modified_a2da66")),
                                             )
                                         }),
                                 )
@@ -1956,7 +1956,7 @@ impl DiffRenderer {
                                 Loadable::NotLoaded | Loadable::Loading if has_source => div()
                                     .text_size(theme.ui_text(12.0))
                                     .text_color(theme.colors.foreground.secondary)
-                                    .child("Processing preview...")
+                                    .child(crate::tr!("ui.processing_preview_683588"))
                                     .into_any_element(),
                                 Loadable::Error(error) => div()
                                     .text_size(theme.ui_text(12.0))
@@ -1966,12 +1966,12 @@ impl DiffRenderer {
                                 Loadable::Ready(None) if has_source => div()
                                     .text_size(theme.ui_text(12.0))
                                     .text_color(theme.colors.foreground.secondary)
-                                    .child("Preview unavailable.")
+                                    .child(crate::tr!("ui.preview_unavailable_34cdbc"))
                                     .into_any_element(),
                                 _ => div()
                                     .text_size(theme.ui_text(12.0))
                                     .text_color(theme.colors.foreground.secondary)
-                                    .child("(empty)")
+                                    .child(crate::tr!("ui.empty_48b2f0"))
                                     .into_any_element(),
                             }
                         }),

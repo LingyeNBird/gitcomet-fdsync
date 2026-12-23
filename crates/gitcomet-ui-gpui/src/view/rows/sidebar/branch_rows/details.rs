@@ -460,7 +460,7 @@ impl SidebarRowContext {
                 .child(
                     self.cut(head.clone(), primary)
                         .id(("sidebar_details_tracked_by", ix))
-                        .gitcomet_tooltip(theme, "Upstream of the current branch".into()),
+                        .gitcomet_tooltip(theme, crate::tr!("ui.upstream_of_the_current_branch_8e9f85")),
                 ),
             DetailLine::Stash { index, id } => row
                 .child(self.details_icon("icons/git_commit.svg", secondary))
@@ -501,7 +501,7 @@ impl SidebarRowContext {
                         secondary,
                     )
                     .id(("sidebar_details_head", ix))
-                    .gitcomet_tooltip(theme, "The commit it has checked out".into()),
+                    .gitcomet_tooltip(theme, crate::tr!("ui.the_commit_it_has_checked_out_722ac8")),
                 )
                 .child(
                     self.short_sha(id)

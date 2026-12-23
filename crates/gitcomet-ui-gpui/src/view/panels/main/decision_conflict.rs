@@ -208,7 +208,7 @@ impl DiffRenderer {
                             .text_size(theme.ui_text(18.0))
                             .font_weight(FontWeight::BOLD)
                             .text_color(theme.colors.status.warning.foreground)
-                            .child("Both sides deleted this file"),
+                            .child(crate::tr!("ui.both_sides_deleted_this_file_7c23f0")),
                     )
                     .child(
                         div()

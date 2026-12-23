@@ -17,7 +17,7 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(420.0))
-        .child(popover_title(theme, "Commit Changes"))
+        .child(popover_title(theme, crate::tr!("ui.commit_changes_96ee9b")))
         .child(super::popover_rule(theme).debug_selector(|| "commit_prompt_rule".to_owned()))
         .child(
             div()
@@ -42,7 +42,7 @@ pub(super) fn panel(
                         }),
                 )
                 .child(
-                    components::Button::new("commit_prompt_submit", "Commit")
+                    components::Button::new("commit_prompt_submit", crate::tr!("ui.commit_1a1873"))
                         .focus_handle(this.commit_prompt_focus.submit.clone())
                         .separated_end_slot(super::hotkey_hint(
                             theme,

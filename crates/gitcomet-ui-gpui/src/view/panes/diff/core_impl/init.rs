@@ -92,7 +92,7 @@ impl DiffRenderer {
         let conflict_resolver_input = cx.new(|cx| {
             let mut input = components::TextInput::new(
                 components::TextInputOptions {
-                    placeholder: "Resolve file contents…".into(),
+                    placeholder: crate::tr!("ui.resolve_file_contents_2ad769"),
                     multiline: true,
                     chrome: components::TextInputChrome::None,
                     tab: components::TextInputTab::Insert,
@@ -152,7 +152,7 @@ impl DiffRenderer {
         let diff_search_input = cx.new(|cx| {
             let mut input = components::TextInput::new(
                 components::TextInputOptions {
-                    placeholder: "Search diff".into(),
+                    placeholder: crate::tr!("ui.search_diff_5bce9f"),
                     multiline: true,
                     chrome: components::TextInputChrome::None,
                     ..Default::default()

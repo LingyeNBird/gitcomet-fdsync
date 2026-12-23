@@ -1269,7 +1269,7 @@ impl ToastHost {
                         .child(
                             div()
                                 .font_weight(FontWeight::BOLD)
-                                .child("Adding submodule…"),
+                                .child(crate::tr!("ui.adding_submodule_95adff")),
                         )
                         .child(
                             div()
@@ -1338,7 +1338,7 @@ impl ToastHost {
                     .child(
                         div()
                             .font_weight(FontWeight::BOLD)
-                            .child("Maintenance recommended"),
+                            .child(crate::tr!("ui.maintenance_recommended_0cd241")),
                     )
                     .child(
                         div()
@@ -2219,7 +2219,7 @@ impl Render for ToastHost {
                     .on_click(theme, cx, move |this, _e: &ClickEvent, _w, cx| {
                         this.dismiss_toast(toast_id, dismiss_behavior.clone(), cx);
                     })
-                    .gitcomet_tooltip(theme, "Dismiss notification".into());
+                    .gitcomet_tooltip(theme, crate::tr!("ui.dismiss_notification_dc83cd"));
 
                 let body = match &t.body {
                     ToastBody::Text {

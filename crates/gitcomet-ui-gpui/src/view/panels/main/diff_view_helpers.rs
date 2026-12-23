@@ -282,7 +282,7 @@ impl DiffRenderer {
                         controls::ControlActivation::Nested,
                         move |_, window, cx| copy_absolute_path(&path, window, cx),
                     )
-                    .gitcomet_tooltip(theme, "Copy absolute path".into()),
+                    .gitcomet_tooltip(theme, crate::tr!("ui.copy_absolute_path_b96d42")),
                 )
             })
     }
@@ -371,7 +371,7 @@ impl DiffRenderer {
                 div()
                     .text_size(theme.ui_text(14.0))
                     .font_weight(FontWeight::BOLD)
-                    .child("Select a file to view diff")
+                    .child(crate::tr!("ui.select_a_file_to_view_diff_a99a19"))
                     .into_any_element()
             })
     }
@@ -414,7 +414,7 @@ impl DiffRenderer {
                     );
                 }),
             )
-            .gitcomet_tooltip(theme, "Select this commit".into())
+            .gitcomet_tooltip(theme, crate::tr!("ui.select_this_commit_176722"))
             .into_any_element(),
         )
     }
@@ -466,7 +466,7 @@ impl DiffRenderer {
                 );
             }),
         )
-        .gitcomet_tooltip(theme, "Show file history".into());
+        .gitcomet_tooltip(theme, crate::tr!("ui.show_file_history_8900fc"));
 
         let back_btn = components::nav_arrow_button(
             "viewer_nav_back",
@@ -475,7 +475,7 @@ impl DiffRenderer {
             scale,
             (!can_back).then_some("There is no previous file version in your navigation history."),
         )
-        .tooltip("Back to previous file version")
+        .tooltip(crate::tr!("ui.back_to_previous_file_version_629d57"))
         .on_click(theme, cx, move |this, _e, _w, cx| {
             this.store.dispatch(Msg::ViewerNavBack { repo_id });
             cx.notify();
@@ -488,7 +488,7 @@ impl DiffRenderer {
             scale,
             (!can_forward).then_some("There is no next file version in your navigation history."),
         )
-        .tooltip("Forward to next file version")
+        .tooltip(crate::tr!("ui.forward_to_next_file_version_6e189f"))
         .on_click(theme, cx, move |this, _e, _w, cx| {
             this.store.dispatch(Msg::ViewerNavForward { repo_id });
             cx.notify();

@@ -1432,7 +1432,7 @@ impl PopoverHost {
                 if patch.is_blank() {
                     self.push_toast(
                         components::ToastKind::Error,
-                        "Patch is empty".to_string(),
+                        crate::tr_string!("ui.patch_is_empty_c4c6c0"),
                         cx,
                     );
                 } else {
@@ -1454,7 +1454,7 @@ impl PopoverHost {
                 if patch.is_blank() {
                     self.push_toast(
                         components::ToastKind::Error,
-                        "Patch is empty".to_string(),
+                        crate::tr_string!("ui.patch_is_empty_c4c6c0"),
                         cx,
                     );
                 } else {
@@ -1474,7 +1474,7 @@ impl PopoverHost {
                 } else {
                     self.push_toast(
                         components::ToastKind::Error,
-                        "Couldn't build patch for this hunk".to_string(),
+                        crate::tr_string!("ui.couldn_t_build_patch_for_this_hunk_084324"),
                         cx,
                     );
                 }
@@ -1485,7 +1485,7 @@ impl PopoverHost {
                 } else {
                     self.push_toast(
                         components::ToastKind::Error,
-                        "Couldn't build patch for this hunk".to_string(),
+                        crate::tr_string!("ui.couldn_t_build_patch_for_this_hunk_084324"),
                         cx,
                     );
                 }

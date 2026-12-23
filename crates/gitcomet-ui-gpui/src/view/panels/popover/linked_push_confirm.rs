@@ -50,12 +50,12 @@ pub(super) fn panel(
         .items_center()
         .gap_1()
         .child(
-            components::Button::new("linked_push_merge", "Pull with merge")
+            components::Button::new("linked_push_merge", crate::tr!("ui.pull_with_merge_88d6f4"))
                 .style(components::ButtonStyle::Outlined)
                 .on_click(theme, cx, answer(LinkedPushChoice::Merge)),
         )
         .child(
-            components::Button::new("linked_push_rebase", "Pull with rebase")
+            components::Button::new("linked_push_rebase", crate::tr!("ui.pull_with_rebase_e83829"))
                 .style(components::ButtonStyle::Filled)
                 .on_click(theme, cx, answer(LinkedPushChoice::Rebase)),
         );

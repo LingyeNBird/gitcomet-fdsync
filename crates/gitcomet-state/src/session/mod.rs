@@ -75,6 +75,7 @@ macro_rules! settings_struct {
             pub remote_markdown_image_policy: Option<String>,
             pub allowed_remote_protocols: Option<BTreeSet<String>>,
             pub check_for_updates_on_startup: Option<bool>,
+            pub ui_language: Option<String>,
             pub auto_save_file_edits: Option<bool>,
             pub open_next_file_after_last_change: Option<bool>,
             pub commit_message_auto_wrap: Option<bool>,
@@ -342,6 +343,8 @@ pub(crate) struct UiSessionFile {
     allowed_remote_protocols: Option<BTreeSet<String>>,
     #[serde(default, deserialize_with = "lenient")]
     check_for_updates_on_startup: Option<bool>,
+    #[serde(default, deserialize_with = "lenient")]
+    ui_language: Option<String>,
     #[serde(default, deserialize_with = "lenient")]
     auto_save_file_edits: Option<bool>,
     #[serde(default, deserialize_with = "lenient")]
@@ -669,6 +672,7 @@ fn ui_session_from_file(mut file: UiSessionFile) -> UiSession {
         remote_markdown_image_policy: file.remote_markdown_image_policy,
         allowed_remote_protocols: file.allowed_remote_protocols,
         check_for_updates_on_startup: file.check_for_updates_on_startup,
+        ui_language: file.ui_language,
         auto_save_file_edits: file.auto_save_file_edits,
         open_next_file_after_last_change: file.open_next_file_after_last_change,
         commit_message_auto_wrap: file.commit_message_auto_wrap,

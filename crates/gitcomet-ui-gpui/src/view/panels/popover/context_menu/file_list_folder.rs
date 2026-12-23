@@ -68,14 +68,14 @@ pub(super) fn model(
         action: collapse_action(!collapsed, false),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Expand all under here".into(),
+        label: crate::tr!("ui.expand_all_under_here_411e30"),
         icon: Some("icons/chevron_down.svg".into()),
         shortcut: None,
         disabled_reason: None,
         action: collapse_action(false, true),
     });
     items.push(ContextMenuItem::Entry {
-        label: "Collapse all under here".into(),
+        label: crate::tr!("ui.collapse_all_under_here_ce0c76"),
         icon: Some("icons/chevron_up.svg".into()),
         shortcut: None,
         disabled_reason: None,
@@ -103,7 +103,7 @@ pub(super) fn model(
                 }),
             });
             items.push(ContextMenuItem::Entry {
-                label: "Discard changes".into(),
+                label: crate::tr!("ui.discard_changes_fa8fc0"),
                 icon: Some("icons/refresh.svg".into()),
                 shortcut: None,
                 disabled_reason: empty.map(Into::into),
@@ -117,7 +117,7 @@ pub(super) fn model(
             });
             items.push(ContextMenuItem::Separator);
             items.push(ContextMenuItem::Entry {
-                label: "Open folder location".into(),
+                label: crate::tr!("ui.open_folder_location_4a0767"),
                 icon: Some("icons/folder.svg".into()),
                 shortcut: None,
                 disabled_reason: None,
@@ -128,7 +128,7 @@ pub(super) fn model(
             });
             if this.external_editor_available() {
                 items.push(ContextMenuItem::Entry {
-                    label: "Open in code editor".into(),
+                    label: crate::tr!("ui.open_in_code_editor_b5f8a1"),
                     icon: Some("icons/open_external.svg".into()),
                     shortcut: None,
                     disabled_reason: None,
@@ -164,7 +164,7 @@ pub(super) fn model(
         // Its paths are relative to the other worktree, which an absolute
         // path resolved against this repository would get wrong.
         items.push(ContextMenuItem::Entry {
-            label: "Copy relative path".into(),
+            label: crate::tr!("ui.copy_relative_path_755860"),
             icon: Some("icons/copy.svg".into()),
             shortcut: Some("C".into()),
             disabled_reason: None,

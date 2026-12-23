@@ -1150,7 +1150,7 @@ impl MainPaneView {
         }
 
         let Some(repo) = self.active_repo() else {
-            return div().child("No active repo");
+            return div().child(crate::tr!("ui.no_active_repo_f9f01f"));
         };
         let repo_id = repo.id;
         // Setups can outlive the state they were opened under (a merge or
@@ -1179,7 +1179,7 @@ impl MainPaneView {
                 (
                     ICommitEditorMode::Rebase,
                     Some(base),
-                    SharedString::from("Interactive Rebase"),
+                    crate::tr!("ui.interactive_rebase_8b0a0c"),
                     SharedString::from(format!("onto {base_display}")),
                     setup.entries.clone(),
                 )
@@ -1194,12 +1194,12 @@ impl MainPaneView {
                 (
                     ICommitEditorMode::CherryPick,
                     None,
-                    SharedString::from("Cherry-pick"),
+                    crate::tr!("ui.cherry_pick_1692fe"),
                     SharedString::from(format!("{count} commits")),
                     entries,
                 )
             } else {
-                return div().child("No interactive commit setup");
+                return div().child(crate::tr!("ui.no_interactive_commit_setup_002cad"));
             };
         let start_reason = start_disabled_reason(repo, &loading_state);
         let entry_content: gpui::AnyElement = match &loading_state {
@@ -1208,14 +1208,14 @@ impl MainPaneView {
                 .py_2()
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Preparing…")
+                .child(crate::tr!("ui.preparing_0b1d6c"))
                 .into_any_element(),
             Loadable::Loading => div()
                 .px_2()
                 .py_2()
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Loading commits…")
+                .child(crate::tr!("ui.loading_commits_2470eb"))
                 .into_any_element(),
             Loadable::Error(e) => div()
                 .px_2()
@@ -1313,7 +1313,7 @@ impl MainPaneView {
                 .py_2()
                 .text_size(theme.ui_text(14.0))
                 .text_color(theme.colors.foreground.secondary)
-                .child("Loading commits…")
+                .child(crate::tr!("ui.loading_commits_2470eb"))
                 .into_any_element(),
         };
 
@@ -1386,7 +1386,7 @@ impl MainPaneView {
                                         div()
                                             .text_size(theme.ui_text(12.0))
                                             .text_color(theme.colors.foreground.secondary)
-                                            .child("Auto Squash"),
+                                            .child(crate::tr!("ui.auto_squash_bab7e9")),
                                     )
                                     .child(
                                         components::Button::new(
@@ -1428,7 +1428,7 @@ impl MainPaneView {
                             .flex()
                             .gap_1()
                             .when(!entries_empty, |row| row.child(
-                                components::Button::new("irebase_reset", "Reset All")
+                                components::Button::new("irebase_reset", crate::tr!("ui.reset_all_58f5fb"))
                                     .style(components::ButtonStyle::Outlined)
                                     .disabled_when(!is_modified, "There are no plan changes to reset.")
                                     .on_click_handler(theme, ui_scale_percent, cx.listener(
@@ -1446,7 +1446,7 @@ impl MainPaneView {
                                     )),
                             ))
                             .child(
-                                components::Button::new("irebase_cancel", "Cancel")
+                                components::Button::new("irebase_cancel", crate::tr!("ui.cancel_77dfd2"))
                                     .style(components::ButtonStyle::Outlined)
                                     .on_click_handler(theme, ui_scale_percent, cx.listener(
                                         move |this, _e: &gpui::ClickEvent, _w, cx| {

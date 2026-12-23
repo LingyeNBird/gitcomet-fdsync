@@ -130,7 +130,7 @@ pub(super) fn panel(
             .items_center()
             .gap_1()
             .child(
-                components::Button::new("branch_exists_checkout_existing", "Checkout existing")
+                components::Button::new("branch_exists_checkout_existing", crate::tr!("ui.checkout_existing_249a6a"))
                     .style(components::ButtonStyle::Outlined)
                     .on_click(theme, cx, |this, _e, _w, cx| {
                         this.resolve_open_branch_exists_prompt(

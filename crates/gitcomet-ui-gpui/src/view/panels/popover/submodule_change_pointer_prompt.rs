@@ -14,13 +14,13 @@ pub(super) fn panel(
         .flex()
         .flex_col()
         .w(scaled_px(420.0))
-        .child(popover_title(theme, "Change submodule pointer"))
+        .child(popover_title(theme, crate::tr!("ui.change_submodule_pointer_9a85b4")))
         .child(super::popover_rule(theme))
         .child(super::popover_detail(
             theme,
             format!("Submodule: {}", path.display()),
         ))
-        .child(input_label(theme, "Target ref / branch / tag / commit"))
+        .child(input_label(theme, crate::tr!("ui.target_ref_branch_tag_commit_67cffe")))
         .child(
             div()
                 .px_2()
@@ -43,7 +43,7 @@ pub(super) fn panel(
                     }),
                 )
                 .child(
-                    components::Button::new("submodule_change_pointer_go", "Change")
+                    components::Button::new("submodule_change_pointer_go", crate::tr!("ui.change_64fbd9"))
                         .separated_end_slot(super::hotkey_hint(
                             theme,
                             "submodule_change_pointer_go_hint",
