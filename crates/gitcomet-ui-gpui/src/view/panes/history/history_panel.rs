@@ -1126,12 +1126,16 @@ impl HistoryView {
         let (scope_label, scope_tooltip): (SharedString, SharedString) = match &history_focus_label
         {
             Some(focused_on) => (
-                format!("Focus: {focused_on}").into(),
-                format!("Focused on {focused_on} · History mode: {history_mode_label}").into(),
+                crate::tr!("ctx.history_focus_label", target = focused_on),
+                crate::tr!(
+                    "ctx.history_focus_tooltip",
+                    target = focused_on,
+                    mode = history_mode_label
+                ),
             ),
             None => (
                 history_mode_label.clone(),
-                format!("History mode: {history_mode_label}").into(),
+                crate::tr!("ctx.history_mode_tooltip", mode = history_mode_label),
             ),
         };
         let scope_repo_id = self.active_repo_id();
@@ -1139,21 +1143,27 @@ impl HistoryView {
             .active_repo()
             .is_some_and(|repo| repo.history_state.indexed.error.is_some());
         let message_label: Option<SharedString> = if index_error {
-            Some("Full history unavailable · retry".into())
+            Some(crate::tr!("ctx.history_unavailable_retry"))
         } else if self.loading.status_visible(cx.background_executor().now()) {
             Some(
                 self.active_repo()
                     .filter(|repo| repo.history_state.indexed.loading)
                     .and_then(|repo| repo.history_state.indexed.progress.as_ref())
-                    .map(|progress| format!("Loading history · {} commits found", progress.matched))
-                    .unwrap_or_else(|| "Loading history…".to_owned())
-                    .into(),
+                    .map(|progress| {
+                        crate::tr!("ctx.history_loading_found", count = progress.matched)
+                    })
+                    .unwrap_or_else(|| crate::tr!("ctx.history_loading")),
             )
         } else {
             self.indexed
                 .presentation
                 .as_ref()
-                .map(|shown| format!("{} commits", shown.graph.projection.len()).into())
+                .map(|shown| {
+                    crate::tr!(
+                        "ctx.history_commits_count",
+                        count = shown.graph.projection.len()
+                    )
+                })
         };
 
         let scope_invoker: SharedString = "history_mode_header".into();
@@ -1165,8 +1175,8 @@ impl HistoryView {
         let author_label: SharedString = self
             .active_repo()
             .and_then(|r| r.history_state.history_author_filter.clone())
-            .unwrap_or_else(|| "Author".to_string())
-            .into();
+            .map(SharedString::from)
+            .unwrap_or_else(|| crate::tr!("ctx.history_author"));
         let author_invoker: SharedString = "history_author_filter_header".into();
         let author_anchor_bounds: Rc<RefCell<Option<Bounds<Pixels>>>> = Rc::new(RefCell::new(None));
         let author_anchor_bounds_for_prepaint = Rc::clone(&author_anchor_bounds);
@@ -1186,9 +1196,8 @@ impl HistoryView {
         let author_tooltip: SharedString = self
             .active_repo()
             .and_then(|r| r.history_state.history_author_filter.clone())
-            .map(|name| format!("Author filter: {name}"))
-            .unwrap_or_else(|| "Filter history by author".to_string())
-            .into();
+            .map(|name| crate::tr!("ctx.history_author_filter_named", name = name))
+            .unwrap_or_else(|| crate::tr!("ctx.history_author_filter_tooltip"));
 
         let ui_scale_percent = self.ui_scale_percent;
         let active_col_resize = self.history_col_resize;

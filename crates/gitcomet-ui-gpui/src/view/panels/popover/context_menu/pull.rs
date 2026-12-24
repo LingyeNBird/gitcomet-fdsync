@@ -1,15 +1,15 @@
 use super::*;
 use gitcomet_state::model::{AutoFetchStatus, RepoAutoFetchState};
 
-fn auto_fetch_status_text(enabled: bool, state: &RepoAutoFetchState) -> Option<&'static str> {
+fn auto_fetch_status_text(enabled: bool, state: &RepoAutoFetchState) -> Option<SharedString> {
     if !enabled {
-        return Some("Automatic fetch: Off");
+        return Some(crate::tr!("ctx.auto_fetch_off"));
     }
     match &state.status {
-        AutoFetchStatus::Idle => Some("Automatic fetch: Waiting"),
-        AutoFetchStatus::Running => Some("Fetching automatically…"),
+        AutoFetchStatus::Idle => Some(crate::tr!("ctx.auto_fetch_waiting")),
+        AutoFetchStatus::Running => Some(crate::tr!("ctx.auto_fetch_running")),
         AutoFetchStatus::Succeeded { .. } => None,
-        AutoFetchStatus::Failed { .. } => Some("Automatic fetch: Failed"),
+        AutoFetchStatus::Failed { .. } => Some(crate::tr!("ctx.auto_fetch_failed")),
     }
 }
 
@@ -21,7 +21,7 @@ pub(in super::super) fn auto_fetch_failure_description(
 
 pub(in super::super) fn auto_fetch_auth_recovery_hint(
     error: &gitcomet_core::error::Error,
-) -> Option<&'static str> {
+) -> Option<SharedString> {
     let gitcomet_core::error::ErrorKind::Git(failure) = error.kind() else {
         return None;
     };
@@ -33,9 +33,11 @@ pub(in super::super) fn auto_fetch_auth_recovery_hint(
         return None;
     };
     Some(match challenge.kind {
-        gitcomet_core::auth::GitAuthKind::HostVerification => "Use Fetch all to review the host.",
+        gitcomet_core::auth::GitAuthKind::HostVerification => {
+            crate::tr!("ctx.auto_fetch_review_host")
+        }
         gitcomet_core::auth::GitAuthKind::UsernamePassword
-        | gitcomet_core::auth::GitAuthKind::Passphrase => "Use Fetch all to sign in.",
+        | gitcomet_core::auth::GitAuthKind::Passphrase => crate::tr!("ctx.auto_fetch_sign_in"),
     })
 }
 
@@ -61,12 +63,9 @@ fn auto_fetch_status_items(
         }
     }
     if enabled && !state.paused_remotes.is_empty() {
+        let remotes = state.paused_remotes.join(", ");
         items.push(ContextMenuItem::Description(
-            format!(
-                "Paused for {} until Fetch all succeeds.",
-                state.paused_remotes.join(", ")
-            )
-            .into(),
+            crate::tr!("ctx.auto_fetch_paused_for", remotes = remotes).into(),
         ));
     } else if enabled
         && matches!(state.status, AutoFetchStatus::Failed { .. })
@@ -75,14 +74,14 @@ fn auto_fetch_status_items(
         let mut timestamp = String::new();
         format_datetime_into(&mut timestamp, at, format, timezone, show_timezone);
         items.push(ContextMenuItem::Label(
-            format!("Next attempt: {timestamp}").into(),
+            crate::tr!("ctx.auto_fetch_next_attempt", timestamp = timestamp).into(),
         ));
     }
     if let Some(at) = state.last_success_at {
         let mut timestamp = String::new();
         format_datetime_into(&mut timestamp, at, format, timezone, show_timezone);
         items.push(ContextMenuItem::Label(
-            format!("Last successful fetch: {timestamp}").into(),
+            crate::tr!("ctx.auto_fetch_last_success", timestamp = timestamp).into(),
         ));
     }
     items
@@ -118,8 +117,9 @@ pub(super) fn model(this: &PopoverHost) -> ContextMenuModel {
         }),
     };
 
+    let pull_title = crate::tr!("ctx.pull");
     let mut model = ContextMenuModel::new(vec![
-        ContextMenuItem::Header(super::action_menu_title("Pull", upstream).into()),
+        ContextMenuItem::Header(super::action_menu_title(pull_title.as_ref(), upstream).into()),
         ContextMenuItem::Separator,
         ContextMenuItem::Entry {
             label: crate::tr!("ui.pull_default_fcc00b"),

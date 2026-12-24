@@ -269,10 +269,10 @@ pub(super) fn push_copy_path_entries(
     });
 }
 
-fn action_menu_title(base: &'static str, upstream: Option<&Upstream>) -> SharedString {
+fn action_menu_title(base: &str, upstream: Option<&Upstream>) -> SharedString {
     match upstream {
         Some(upstream) => format!("{base} {}/{}", upstream.remote, upstream.branch).into(),
-        None => base.into(),
+        None => base.to_string().into(),
     }
 }
 

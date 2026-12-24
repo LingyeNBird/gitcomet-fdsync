@@ -5,6 +5,17 @@ use std::hash::{Hash, Hasher};
 
 pub(super) const CHANGED: &str = "The branch or destination changed. Reopen Push with tags.";
 
+pub(super) fn changed_message() -> SharedString {
+    crate::tr!("ctx.tag_push_changed")
+}
+
+pub(super) fn mode_label(mode: TagPushMode) -> SharedString {
+    match mode {
+        TagPushMode::FollowAnnotated => crate::tr!("ctx.push_with_annotated_tags"),
+        TagPushMode::All => crate::tr!("ctx.push_with_all_tags"),
+    }
+}
+
 pub(super) struct PendingTagPush {
     pub(super) original: TagPushRequest,
     opening: gitcomet_state::model::RepoLifetime,
@@ -93,7 +104,11 @@ impl PopoverHost {
                                 .matches_tag_request(&request)
                     })
         }) {
-            self.push_toast(components::ToastKind::Warning, CHANGED.into(), cx);
+            self.push_toast(
+                components::ToastKind::Warning,
+                changed_message().to_string(),
+                cx,
+            );
             return true;
         }
         self.store.dispatch(Msg::PushWithTags {
@@ -130,17 +145,24 @@ pub(super) fn summary(result: Option<&Loadable<Arc<TagPushPreview>>>) -> String 
     match result {
         Some(Loadable::Ready(preview)) => {
             let count = preview.new_tags.len();
-            let mut text = format!("{count} new {}", if count == 1 { "tag" } else { "tags" });
+            let mut text = if count == 1 {
+                crate::tr!("ctx.tag_push_new_tag_one", count = count).to_string()
+            } else {
+                crate::tr!("ctx.tag_push_new_tags", count = count).to_string()
+            };
             if !preview.conflicting_tags.is_empty() {
-                text.push_str(&format!(", {} conflicts", preview.conflicting_tags.len()));
+                let conflict_count = preview.conflicting_tags.len();
+                text.push_str(
+                    crate::tr!("ctx.tag_push_conflicts_suffix", count = conflict_count).as_ref(),
+                );
             }
             if !preview.rejected_branches.is_empty() {
-                text.push_str(" · branch rejected");
+                text.push_str(crate::tr!("ctx.tag_push_branch_rejected_suffix").as_ref());
             }
             text
         }
-        Some(Loadable::Error(_)) => "Preview unavailable".into(),
-        _ => "Checking tags…".into(),
+        Some(Loadable::Error(_)) => crate::tr!("ctx.tag_push_preview_unavailable").to_string(),
+        _ => crate::tr!("ctx.tag_push_checking").to_string(),
     }
 }
 
@@ -149,28 +171,38 @@ pub(super) fn tooltip(
     result: Option<&Loadable<Arc<TagPushPreview>>>,
 ) -> String {
     let mut text = match request.mode {
-        TagPushMode::FollowAnnotated => "Push this branch and missing annotated tags reachable from it. Lightweight tags are excluded.".to_string(),
-        TagPushMode::All => "Push this branch and all local tags, including lightweight tags and tags outside this branch.".to_string(),
+        TagPushMode::FollowAnnotated => crate::tr!("ctx.tag_push_annotated_desc").to_string(),
+        TagPushMode::All => crate::tr!("ctx.tag_push_all_desc").to_string(),
     };
-    text.push_str(&format!(
-        "\nDestination: {}/{}\n{}",
-        request.remote,
-        request.branch,
-        summary(result)
-    ));
+    let dest = crate::tr!(
+        "ctx.tag_push_destination",
+        remote = request.remote,
+        branch = request.branch
+    );
+    text.push_str(&format!("\n{dest}\n{}", summary(result)));
     if let Some(Loadable::Ready(preview)) = result {
         for name in preview.new_tags.iter().take(20) {
             text.push_str(&format!("\n{name}"));
         }
         if preview.new_tags.len() > 20 {
-            text.push_str(&format!("\n… and {} more.", preview.new_tags.len() - 20));
+            let more_count = preview.new_tags.len() - 20;
+            text.push_str(&format!(
+                "\n{}",
+                crate::tr!("ctx.tag_push_and_more", count = more_count)
+            ));
         }
         for name in preview.conflicting_tags.iter().take(20) {
-            text.push_str(&format!("\nConflict: {name}"));
+            text.push_str(&format!(
+                "\n{}",
+                crate::tr!("ctx.tag_push_conflict_item", name = name)
+            ));
         }
-        text.push_str("\nPreview only. The remote may change before the push.");
+        text.push_str(&format!("\n{}", crate::tr!("ctx.tag_push_preview_note")));
     } else if matches!(result, Some(Loadable::Error(_))) {
-        text.push_str("\nYou can still push; authentication will be requested if needed.");
+        text.push_str(&format!(
+            "\n{}",
+            crate::tr!("ctx.tag_push_preview_error_note")
+        ));
     }
     text
 }
@@ -288,13 +320,14 @@ pub(super) fn prompt_summary(
             let repo = this.state.repos.iter().find(|repo| repo.id == repo_id)?;
             let result = preview(repo, request);
             Some((
-                format!("{} · {}", request.mode.label(), summary(result)),
+                format!("{} · {}", mode_label(request.mode), summary(result)),
                 SharedString::from(tooltip(request, result)),
             ))
         })
         .unwrap_or_else(|| {
             if this.pending_tag_push.is_some() {
-                (CHANGED.to_owned(), SharedString::from(CHANGED))
+                let msg = changed_message();
+                (msg.to_string(), msg)
             } else {
                 Default::default()
             }
